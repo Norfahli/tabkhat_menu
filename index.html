@@ -23,6 +23,12 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--saf);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .rep{display:block;text-align:center;background:var(--oli);color:#fff;font-weight:700;border-radius:12px;padding:12px;margin:12px 0;text-decoration:none;font-size:16px}
+
+.card{border:0!important;background:transparent!important;overflow:visible!important;box-shadow:none!important}
+.card .ph{border-radius:14px;overflow:hidden;border:2px solid var(--line);color:transparent!important}
+.card[aria-pressed=true] .ph{border-color:var(--oli);box-shadow:0 0 0 3px light-dark(#dfe6c6,#3b4128)}
+.card.none .ph{color:#fff!important;font-size:13px}
+.card .nm{padding:6px 4px 0}.card .ct{padding:0 4px 4px}
 </style>
 </head>
 <body>
