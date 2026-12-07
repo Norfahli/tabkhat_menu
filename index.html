@@ -22,6 +22,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--saf);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rep{display:block;text-align:center;background:var(--oli);color:#fff;font-weight:700;border-radius:12px;padding:12px;margin:12px 0;text-decoration:none;font-size:16px}
 </style>
 </head>
 <body>
@@ -119,7 +120,8 @@ function body(){
  const {opts,lun}=options(slot),q=(st.q||"").trim();
  const shown=lock?opts:opts.filter(o=>!q||o.name.includes(q)||o.cuisine.includes(q));
  const dots=b.slots.map((s,j)=>`<button data-go="${j}" aria-label="${esc(s[1])}" class="${j===i?"cur ":""}${appr(s[0])?"ok":st.pick[s[0]]?"pick":""}"></button>`).join("");
- document.getElementById("main").innerHTML=`<div class="prog"><span class="lbl">${an(i+1)} من ${an(b.slots.length)}</span><div class="dots">${dots}</div></div>
+ const rep=(D.reports||{})[b.id];
+ document.getElementById("main").innerHTML=`${rep&&blockDone(b)?`<a class="rep" href="${rep}">📄 افتح تقرير الطبخ لهاليومين</a>`:""}<div class="prog"><span class="lbl">${an(i+1)} من ${an(b.slots.length)}</span><div class="dots">${dots}</div></div>
  <section class="slot"><h2>${esc(t)}</h2>${sub?`<div class="sub">${esc(sub)}</div>`:""}
  ${lock?`<div class="locked">✓ معتمد: ${esc(lock)}</div>`:`<div class="search"><input id="q" type="search" placeholder="ابحث عن أكلة أو مطبخ…" value="${esc(q)}" aria-label="بحث"></div>`}
  ${lun&&!lock?`<div class="sub">الأكلات اللي بتمشي مع «${esc(lun.name)}» طالعة أول</div>`:""}
