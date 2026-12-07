@@ -130,6 +130,7 @@ main{padding-top:12px}
 <a class="go" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">إرسال</a>
 </div></div>
 
+<script src="img.js?v=3"></script>
 <script>
 {
 const NONE="بدي خيارات جديدة";
@@ -182,9 +183,9 @@ function bar(){
  go.href="https://t.me/share/url?url="+encodeURIComponent(location.href.split("#")[0])+"&text="+encodeURIComponent(text(b));
 }
 function render(){folds();body();bar()}
-function hydrate(){document.querySelectorAll("img[data-n]").forEach(async im=>{const n=im.dataset.n;let u=D.fixed[n]||ICACHE[n];const q=D.queries[n];
- if(!u&&q){try{const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=600&gsrsearch="+encodeURIComponent(q+" food filetype:bitmap"));const j=await r.json();const p=j.query&&Object.values(j.query.pages)[0];u=p&&p.imageinfo&&p.imageinfo[0].thumburl;if(u){ICACHE[n]=u;try{localStorage.setItem("img-cache",JSON.stringify(ICACHE))}catch(e){}}}catch(e){}}
- if(u&&/^https:\/\//.test(u)){im.onerror=()=>{im.hidden=true;delete ICACHE[n]};im.src=u;im.hidden=false}})}
+function hydrate(){document.querySelectorAll("img[data-n]").forEach(async im=>{const n=im.dataset.n;let u=D.fixed[n];
+ if(!u&&window.pickImg)u=await pickImg(D.queries[n]);
+ if(u&&/^https:\/\//.test(u)){im.onerror=()=>{im.hidden=true};im.src=u;im.hidden=false}})}
 
 document.addEventListener("click",e=>{
  const f=e.target.closest(".fold");if(f){st.b=f.dataset.b;st.q="";save();render();scrollTo({top:0});return}

@@ -77,6 +77,7 @@ label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transpa
 </head>
 <body>
 <div class="wrap" id="app"><div class="err">عم حمّل التقرير…</div></div>
+<script src="../img.js?v=3"></script>
 <script>
 const id=new URLSearchParams(location.search).get("r")||"w20261213-b1";
 const KEY="rep-"+id;let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
@@ -126,7 +127,7 @@ function counts(){document.querySelectorAll("details.sec").forEach(det=>{const c
 function sendLink(){const lines=D.dishes.map((d,j)=>`${d.name}: ${S["r"+j]?"★".repeat(S["r"+j])+"☆".repeat(5-S["r"+j]):"ما انقيّمت"}`);
  const t="⭐ تقييم "+D.title+"\n"+lines.join("\n");const a=document.getElementById("send");if(a)a.href="https://t.me/share/url?url="+encodeURIComponent(location.href)+"&text="+encodeURIComponent(t)}
 const IC={};try{Object.assign(IC,JSON.parse(localStorage.getItem("img-cache")||"{}"))}catch(e){}
-async function look(q){if(IC[q])return IC[q];try{const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=600&gsrsearch="+encodeURIComponent(q+" food filetype:bitmap"));const j=await r.json();const p=j.query&&Object.values(j.query.pages)[0];const u=p&&p.imageinfo&&p.imageinfo[0].thumburl;if(u){IC[q]=u;try{localStorage.setItem("img-cache",JSON.stringify(IC))}catch(e){}}return u}catch(e){}}
+async function look(q){return window.pickImg?pickImg(q):null}
 function images(){document.querySelectorAll(".im").forEach(async e=>{let u=e.dataset.img;if(!u&&e.dataset.q)u=await look(e.dataset.q);if(u)e.style.backgroundImage=`url("${u}")`})}
 document.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();progress();counts()});
 document.addEventListener("click",e=>{
