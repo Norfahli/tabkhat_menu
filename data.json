@@ -1,517 +1,808 @@
 {
- "BF": [
-  {
-   "name": "منمن تركي",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "menemen dish"
-  },
-  {
-   "name": "تشلبر: بيض على لبن بالتوم",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "cilbir eggs yogurt"
-  },
-  {
-   "name": "بوريتو فطور بيض ودجاج",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "breakfast burrito"
-  },
-  {
-   "name": "توست أفوكادو وبيض",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "avocado toast egg"
-  },
-  {
-   "name": "شكشوكة",
-   "cuisine": "مغربي",
-   "new": false,
-   "img": "",
-   "q": "shakshuka"
-  },
-  {
-   "name": "أومليت خضار بالفرن",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "vegetable frittata"
-  },
-  {
-   "name": "ساندويش تونة بخبز أسمر",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "tuna sandwich"
-  },
-  {
-   "name": "رول ديك رومي وجبنة",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "turkey cheese wrap"
-  },
-  {
-   "name": "شوفان منقوع بالزبادي والتوت",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "overnight oats"
-  },
-  {
-   "name": "شوفان باللبن والموز والعسل",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "oatmeal banana"
-  },
-  {
-   "name": "زبادي يوناني مع فواكه وغرانولا",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "yogurt granola fruit bowl"
-  },
-  {
-   "name": "جبنة قريش مع فواكه وعسل",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "cottage cheese fruit"
-  },
-  {
-   "name": "بان كيك شوفان وموز",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "banana pancakes"
-  },
-  {
-   "name": "سموذي لبن وموز وشوفان",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "banana smoothie"
-  },
-  {
-   "name": "ويڤوس رانتشيروس",
-   "cuisine": "مكسيكي",
-   "new": true,
-   "img": "",
-   "q": "huevos rancheros"
-  }
- ],
- "FISH": [
-  {
-   "name": "سلمون بالفرن بالليمون مع بطاطا",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "baked salmon lemon"
-  },
-  {
-   "name": "بول رز وسلمون",
-   "cuisine": "ياباني",
-   "new": false,
-   "img": "",
-   "q": "salmon rice bowl"
-  },
-  {
-   "name": "بلطي بالفرن بالليمون والأعشاب",
-   "cuisine": "إيطالي",
-   "new": true,
-   "img": "",
-   "q": "baked tilapia"
-  },
-  {
-   "name": "سمك بالليمون والكزبرة مع بطاطا",
-   "cuisine": "مكسيكي",
-   "new": true,
-   "img": "",
-   "q": "baked fish cilantro lime"
-  },
-  {
-   "name": "سمك مشوي بالأعشاب اليونانية",
-   "cuisine": "يوناني",
-   "new": true,
-   "img": "",
-   "q": "grilled fish greek"
-  },
-  {
-   "name": "تاكو سمك بالفرن",
-   "cuisine": "مكسيكي",
-   "new": true,
-   "img": "",
-   "q": "fish tacos"
-  }
- ],
- "CH_MAIN": [
-  {
-   "name": "سوفلاكي دجاج مع رز",
-   "cuisine": "يوناني",
-   "new": false,
-   "img": "",
-   "q": "chicken souvlaki"
-  },
-  {
-   "name": "دجاج بيكاتا بالليمون مع معكرونة",
-   "cuisine": "إيطالي",
-   "new": false,
-   "img": "",
-   "q": "chicken piccata"
-  },
-  {
-   "name": "فاهيتا دجاج مع رز",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "chicken fajitas"
-  },
-  {
-   "name": "إنشيلادا دجاج بالفرن",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "chicken enchiladas"
-  },
-  {
-   "name": "بوريتو بول دجاج",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "burrito bowl"
-  },
-  {
-   "name": "إزمير كفتة دجاج بالفرن",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "izmir kofte"
-  },
-  {
-   "name": "أضنة دجاج",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "adana kebab"
-  },
-  {
-   "name": "إسكندر دجاج",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "iskender kebab"
-  },
-  {
-   "name": "ستيك صدر دجاج بالليمون والزعتر",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "grilled chicken breast"
-  },
-  {
-   "name": "دجاج كامل بالفرن بالأعشاب",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "roast chicken"
-  },
-  {
-   "name": "دجاج بالكريمة والفطر مع معكرونة",
-   "cuisine": "إيطالي",
-   "new": false,
-   "img": "",
-   "q": "creamy chicken mushroom pasta"
-  },
-  {
-   "name": "دجاج بالكاجو مع رز",
-   "cuisine": "صيني",
-   "new": false,
-   "img": "",
-   "q": "cashew chicken"
-  },
-  {
-   "name": "كاري دجاج خفيف بالزبادي",
-   "cuisine": "هندي",
-   "new": false,
-   "img": "",
-   "q": "chicken curry"
-  },
-  {
-   "name": "برياني دجاج",
-   "cuisine": "هندي",
-   "new": false,
-   "img": "",
-   "q": "chicken biryani"
-  },
-  {
-   "name": "طاجين دجاج بالليمون والزيتون",
-   "cuisine": "مغربي",
-   "new": false,
-   "img": "",
-   "q": "chicken tagine olives lemon"
-  }
- ],
- "CH_DIN": [
-  {
-   "name": "سلطة يونانية بصدر دجاج",
-   "cuisine": "يوناني",
-   "new": false,
-   "img": "",
-   "q": "greek salad chicken"
-  },
-  {
-   "name": "سلطة سيزر بالدجاج",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "chicken caesar salad"
-  },
-  {
-   "name": "سلطة كوب بالدجاج والبيض",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "cobb salad"
-  },
-  {
-   "name": "سلطة مكسيكية بالدجاج والذرة",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "mexican chicken corn salad"
-  },
-  {
-   "name": "لفائف خس بالدجاج",
-   "cuisine": "صيني",
-   "new": false,
-   "img": "",
-   "q": "chicken lettuce wraps"
-  },
-  {
-   "name": "كساديا دجاج بالإير فراير",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "chicken quesadilla"
-  },
-  {
-   "name": "راب دجاج مشوي بصوص لبن",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "grilled chicken wrap"
-  },
-  {
-   "name": "بيتزا خبز رقيق بالدجاج",
-   "cuisine": "إيطالي",
-   "new": false,
-   "img": "",
-   "q": "chicken pizza"
-  },
-  {
-   "name": "بطاطا محشية بالفرن بالدجاج",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "stuffed baked potato"
-  }
- ],
- "MEAT_MAIN": [
-  {
-   "name": "سوفلاكي لحم مع رز",
-   "cuisine": "يوناني",
-   "new": false,
-   "img": "",
-   "q": "souvlaki plate"
-  },
-  {
-   "name": "لحم بيكاتا مع بطاطا مهروسة",
-   "cuisine": "إيطالي",
-   "new": false,
-   "img": "",
-   "q": "veal piccata"
-  },
-  {
-   "name": "إزمير كفتة لحمة بالفرن",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "izmir kofte"
-  },
-  {
-   "name": "كباب تركي بالفرن",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "turkish kebab"
-  },
-  {
-   "name": "إسكندر لحمة",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "iskender kebab"
-  },
-  {
-   "name": "إنشيلادا لحم بالفرن",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "beef enchiladas"
-  },
-  {
-   "name": "فاهيتا لحم مع رز",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "beef fajitas"
-  },
-  {
-   "name": "ستيك غنم مع بطاطا بالفرن",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "lamb chops potatoes"
-  },
-  {
-   "name": "لحم روستو بالفرن مع خضار",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "roast beef"
-  },
-  {
-   "name": "لازانيا لحمة",
-   "cuisine": "إيطالي",
-   "new": false,
-   "img": "",
-   "q": "lasagna"
-  },
-  {
-   "name": "لحم بالكاجو والفليفلة",
-   "cuisine": "صيني",
-   "new": false,
-   "img": "",
-   "q": "beef stir fry peppers"
-  },
-  {
-   "name": "برياني لحم",
-   "cuisine": "هندي",
-   "new": false,
-   "img": "",
-   "q": "mutton biryani"
-  }
- ],
- "MEAT_DIN": [
-  {
-   "name": "تاكو لحمة مفرومة",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "ground beef tacos"
-  },
-  {
-   "name": "راب سوفلاكي لحم",
-   "cuisine": "يوناني",
-   "new": true,
-   "img": "",
-   "q": "gyro pita"
-  },
-  {
-   "name": "ساندويش ستيك خفيف",
-   "cuisine": "غربي",
-   "new": true,
-   "img": "",
-   "q": "steak sandwich"
-  },
-  {
-   "name": "سلطة ستيك",
-   "cuisine": "غربي",
-   "new": true,
-   "img": "",
-   "q": "steak salad"
-  },
-  {
-   "name": "لفائف خس باللحمة",
-   "cuisine": "صيني",
-   "new": true,
-   "img": "",
-   "q": "beef lettuce wraps"
-  },
-  {
-   "name": "كساديا لحم",
-   "cuisine": "مكسيكي",
-   "new": true,
-   "img": "",
-   "q": "beef quesadilla"
-  },
-  {
-   "name": "سلطة تاكو باللحمة",
-   "cuisine": "مكسيكي",
-   "new": true,
-   "img": "",
-   "q": "taco salad"
-  }
- ],
- "SAL": [
-  {
-   "name": "سلطة يونانية",
-   "cuisine": "يوناني",
-   "new": false,
-   "img": "",
-   "q": "greek salad"
-  },
-  {
-   "name": "جرجير بالليمون",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "arugula salad"
-  },
-  {
-   "name": "سيزر خفيفة",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "caesar salad"
-  },
-  {
-   "name": "سلطة كوب",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "cobb salad"
-  },
-  {
-   "name": "سلطة ذرة مكسيكية",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "mexican corn salad"
-  },
-  {
-   "name": "سلطة تركية بالبندورة والبقدونس",
-   "cuisine": "تركي",
-   "new": true,
-   "img": "",
-   "q": "coban salatasi"
-  },
-  {
-   "name": "سلطة خضرا بالليمون",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "green salad"
-  }
- ],
  "week": "w20261213",
  "title": "منيو أسبوع ١٣ – ١٨ كانون الأول",
+ "updated": "2026-12-07",
+ "rule": "هالشهر: بلا سوري وشامي، والأجنبي أول",
+ "lists": {
+  "BF": [
+   {
+    "name": "أومليت خضار بالفرن",
+    "cuisine": "غربي",
+    "protein": "بيض",
+    "tag": ""
+   },
+   {
+    "name": "توست أفوكادو وبيض",
+    "cuisine": "غربي",
+    "protein": "بيض",
+    "tag": ""
+   },
+   {
+    "name": "ساندويش تونة بخبز أسمر",
+    "cuisine": "غربي",
+    "protein": "سمك",
+    "tag": ""
+   },
+   {
+    "name": "رول ديك رومي وجبنة بخبز أسمر",
+    "cuisine": "غربي",
+    "protein": "ديك رومي",
+    "tag": ""
+   },
+   {
+    "name": "بوريتو فطور بيض ودجاج",
+    "cuisine": "مكسيكي",
+    "protein": "بيض",
+    "tag": ""
+   },
+   {
+    "name": "منمن تركي بالبندورة والفليفلة",
+    "cuisine": "تركي",
+    "protein": "بيض",
+    "tag": ""
+   },
+   {
+    "name": "تشلبر: بيض مسلوق على لبن بالتوم",
+    "cuisine": "تركي",
+    "protein": "بيض",
+    "tag": ""
+   },
+   {
+    "name": "شكشوكة",
+    "cuisine": "مغربي",
+    "protein": "بيض",
+    "tag": ""
+   },
+   {
+    "name": "شوفان باللبن والموز والعسل",
+    "cuisine": "صحي",
+    "protein": "نباتي",
+    "tag": ""
+   },
+   {
+    "name": "زبادي يوناني مع فواكه وغرانولا",
+    "cuisine": "صحي",
+    "protein": "ألبان",
+    "tag": ""
+   },
+   {
+    "name": "بان كيك شوفان وموز",
+    "cuisine": "صحي",
+    "protein": "نباتي",
+    "tag": ""
+   },
+   {
+    "name": "سموذي لبن وموز وشوفان",
+    "cuisine": "صحي",
+    "protein": "نباتي",
+    "tag": ""
+   },
+   {
+    "name": "شوفان منقوع بالزبادي اليوناني والتوت",
+    "cuisine": "صحي",
+    "protein": "ألبان",
+    "tag": ""
+   },
+   {
+    "name": "جبنة قريش مع فواكه وعسل وجوز",
+    "cuisine": "صحي",
+    "protein": "ألبان",
+    "tag": ""
+   },
+   {
+    "name": "ويڤوس رانتشيروس",
+    "cuisine": "مكسيكي",
+    "protein": "بيض",
+    "tag": "ما جربناها"
+   },
+   {
+    "name": "بيض مخفوق بالجبنة والبصل الأخضر مع توست",
+    "cuisine": "غربي",
+    "protein": "بيض",
+    "tag": "جديد"
+   },
+   {
+    "name": "بيض بنديكت خفيف بالديك الرومي",
+    "cuisine": "غربي",
+    "protein": "بيض",
+    "tag": "جديد"
+   },
+   {
+    "name": "توست فرنسي بالقرفة مع زبادي",
+    "cuisine": "غربي",
+    "protein": "بيض",
+    "tag": "جديد"
+   },
+   {
+    "name": "رول تورتيلا بالتونة والبيض",
+    "cuisine": "غربي",
+    "protein": "سمك",
+    "tag": "جديد"
+   },
+   {
+    "name": "كساديا فطور بيض وجبنة",
+    "cuisine": "مكسيكي",
+    "protein": "بيض",
+    "tag": "جديد"
+   },
+   {
+    "name": "تاكو فطور بيض وأفوكادو",
+    "cuisine": "مكسيكي",
+    "protein": "بيض",
+    "tag": "جديد"
+   },
+   {
+    "name": "سجق تركي مع بيض",
+    "cuisine": "تركي",
+    "protein": "بيض",
+    "tag": "جديد"
+   },
+   {
+    "name": "صحن بروتين: بيض وجبنة وديك رومي وخضار",
+    "cuisine": "صحي",
+    "protein": "بيض",
+    "tag": "جديد"
+   }
+  ],
+  "FISH": [
+   {
+    "name": "سلمون بالفرن بالليمون",
+    "cuisine": "غربي",
+    "protein": "سمك",
+    "tag": ""
+   },
+   {
+    "name": "هامور مشوي بصوص الليمون الخفيف",
+    "cuisine": "غربي",
+    "protein": "سمك",
+    "tag": "جديد"
+   },
+   {
+    "name": "سلمون مشوي بالعسل والخردل",
+    "cuisine": "غربي",
+    "protein": "سمك",
+    "tag": "جديد"
+   },
+   {
+    "name": "فيليه سمك بقشرة الأعشاب بالفرن",
+    "cuisine": "غربي",
+    "protein": "سمك",
+    "tag": "جديد"
+   },
+   {
+    "name": "سمك بالصلصة الإيطالية (أكوا بازا)",
+    "cuisine": "إيطالي",
+    "protein": "سمك",
+    "tag": "جديد"
+   },
+   {
+    "name": "بلطي بالفرن بالليمون والأعشاب",
+    "cuisine": "إيطالي",
+    "protein": "سمك",
+    "tag": "جديد"
+   },
+   {
+    "name": "سمك بالليمون والكزبرة",
+    "cuisine": "مكسيكي",
+    "protein": "سمك",
+    "tag": "جديد"
+   },
+   {
+    "name": "دنيس كامل بالفرن بالليمون والأعشاب",
+    "cuisine": "يوناني",
+    "protein": "سمك",
+    "tag": "جديد"
+   },
+   {
+    "name": "سمك تندوري بالفرن",
+    "cuisine": "هندي",
+    "protein": "سمك",
+    "tag": "جديد"
+   }
+  ],
+  "CH_MAIN": [
+   {
+    "name": "ستيك صدر دجاج بالليمون والزعتر",
+    "cuisine": "غربي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "دجاج كامل بالفرن بالأعشاب",
+    "cuisine": "غربي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "دجاج بالكريمة والفطر مع معكرونة",
+    "cuisine": "إيطالي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "دجاج بيكاتا بالليمون",
+    "cuisine": "إيطالي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "فاهيتا دجاج",
+    "cuisine": "مكسيكي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "بوريتو بول دجاج",
+    "cuisine": "مكسيكي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "إنشيلادا دجاج بالفرن",
+    "cuisine": "مكسيكي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "سوفلاكي دجاج بالليمون والتوم",
+    "cuisine": "يوناني",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "أضنة دجاج",
+    "cuisine": "تركي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "إسكندر دجاج",
+    "cuisine": "تركي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "إزمير كفتة دجاج بالفرن",
+    "cuisine": "تركي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "دجاج بالكاجو",
+    "cuisine": "صيني",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "برياني دجاج",
+    "cuisine": "هندي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "كاري دجاج خفيف بالزبادي",
+    "cuisine": "هندي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "طاجين دجاج بالليمون والزيتون",
+    "cuisine": "مغربي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "كبسة دجاج",
+    "cuisine": "خليجي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "مندي دجاج",
+    "cuisine": "خليجي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "صدر دجاج محشي بالجبنة بالفرن",
+    "cuisine": "غربي",
+    "protein": "دجاج",
+    "tag": "جديد"
+   },
+   {
+    "name": "دجاج بارميجانا بالفرن",
+    "cuisine": "إيطالي",
+    "protein": "دجاج",
+    "tag": "جديد"
+   },
+   {
+    "name": "بوريتو دجاج بالفرن",
+    "cuisine": "مكسيكي",
+    "protein": "دجاج",
+    "tag": "جديد"
+   },
+   {
+    "name": "دجاج بالليمون والأوريغانو مع بطاطا يونانية",
+    "cuisine": "يوناني",
+    "protein": "دجاج",
+    "tag": "جديد"
+   },
+   {
+    "name": "شيش دجاج تركي مع برغل تركي",
+    "cuisine": "تركي",
+    "protein": "دجاج",
+    "tag": "جديد"
+   }
+  ],
+  "CH_DIN": [
+   {
+    "name": "سلطة سيزر بصدر دجاج مشوي",
+    "cuisine": "غربي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "بطاطا محشية بالفرن بالدجاج",
+    "cuisine": "غربي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "شوربة خضار بالدجاج",
+    "cuisine": "غربي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "سلطة كوب بالدجاج والبيض",
+    "cuisine": "غربي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "بيتزا خبز عربي بالدجاج",
+    "cuisine": "إيطالي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "كساديا دجاج بالإير فراير",
+    "cuisine": "مكسيكي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "سلطة مكسيكية بالدجاج والذرة",
+    "cuisine": "مكسيكي",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "سلطة يونانية مع صدر دجاج مشوي",
+    "cuisine": "يوناني",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "لفائف خس بالدجاج",
+    "cuisine": "صيني",
+    "protein": "دجاج",
+    "tag": ""
+   },
+   {
+    "name": "ساندويش سلطة دجاج بالزبادي بخبز أسمر",
+    "cuisine": "غربي",
+    "protein": "دجاج",
+    "tag": "جديد"
+   },
+   {
+    "name": "بطاطا حلوة محشية دجاج بالفرن",
+    "cuisine": "غربي",
+    "protein": "دجاج",
+    "tag": "جديد"
+   },
+   {
+    "name": "سلطة معكرونة باردة بالدجاج والخضار",
+    "cuisine": "إيطالي",
+    "protein": "دجاج",
+    "tag": "جديد"
+   },
+   {
+    "name": "تاكو دجاج مشوي بالخس",
+    "cuisine": "مكسيكي",
+    "protein": "دجاج",
+    "tag": "جديد"
+   },
+   {
+    "name": "بيتا يونانية بالدجاج والتزاتزيكي",
+    "cuisine": "يوناني",
+    "protein": "دجاج",
+    "tag": "جديد"
+   },
+   {
+    "name": "سلطة دجاج آسيوية بالخس والجزر والسمسم",
+    "cuisine": "صيني",
+    "protein": "دجاج",
+    "tag": "جديد"
+   }
+  ],
+  "MEAT_MAIN": [
+   {
+    "name": "ستيك غنم مع بطاطا بالفرن",
+    "cuisine": "غربي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "لحم روستو بالفرن",
+    "cuisine": "غربي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "لازانيا لحمة",
+    "cuisine": "إيطالي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "لحم بيكاتا بالليمون",
+    "cuisine": "إيطالي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "فاهيتا لحم",
+    "cuisine": "مكسيكي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "إنشيلادا لحم بالفرن",
+    "cuisine": "مكسيكي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "سوفلاكي لحم",
+    "cuisine": "يوناني",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "كباب تركي لحمة",
+    "cuisine": "تركي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "إسكندر لحمة",
+    "cuisine": "تركي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "إزمير كفتة لحمة بالفرن",
+    "cuisine": "تركي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "لحم بالكاجو والفليفلة",
+    "cuisine": "صيني",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "برياني لحم",
+    "cuisine": "هندي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "مندي لحم",
+    "cuisine": "خليجي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "رولات لحم محشية بالجبنة والخضار",
+    "cuisine": "غربي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "لحم بارميجانا بالفرن",
+    "cuisine": "إيطالي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "بوريتو لحم بالفرن",
+    "cuisine": "مكسيكي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "كليفتيكو: غنم بالفرن مع بطاطا يونانية",
+    "cuisine": "يوناني",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "شيش كباب لحم تركي مع برغل تركي",
+    "cuisine": "تركي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   }
+  ],
+  "MEAT_DIN": [
+   {
+    "name": "تاكو لحمة مفرومة",
+    "cuisine": "مكسيكي",
+    "protein": "لحمة",
+    "tag": ""
+   },
+   {
+    "name": "رول ستيك بالخس وصوص الزبادي",
+    "cuisine": "غربي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "سلطة ستيك",
+    "cuisine": "غربي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "توستادا لحمة مفرومة بالفرن",
+    "cuisine": "مكسيكي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "كساديا لحم",
+    "cuisine": "مكسيكي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "سلطة تاكو باللحمة",
+    "cuisine": "مكسيكي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "بيتا يونانية باللحمة والتزاتزيكي",
+    "cuisine": "يوناني",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "صحن لحمة مشوية مع سلطة يونانية",
+    "cuisine": "يوناني",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "كفتة لحمة مشوية بالفرن مع سلطة وزبادي",
+    "cuisine": "تركي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   },
+   {
+    "name": "شيش كباب لحم مع سلطة",
+    "cuisine": "تركي",
+    "protein": "لحمة",
+    "tag": "جديد"
+   }
+  ],
+  "SAL": [
+   {
+    "name": "جرجير بالليمون",
+    "cuisine": "غربي",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "سلطة ذرة مكسيكية",
+    "cuisine": "مكسيكي",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "سلطة يونانية",
+    "cuisine": "يوناني",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "سيزر خفيفة",
+    "cuisine": "غربي",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "سلطة كوب",
+    "cuisine": "غربي",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "سلطة خضرا بالليمون",
+    "cuisine": "غربي",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "سلطة تركية بالبندورة والبقدونس",
+    "cuisine": "تركي",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "سلطة خيار بالزبادي (جاجيك)",
+    "cuisine": "تركي",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "كول سلو خفيف بالزبادي",
+    "cuisine": "غربي",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "سلطة أفوكادو وبندورة",
+    "cuisine": "مكسيكي",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "سلطة خس وخيار بالليمون والنعناع",
+    "cuisine": "غربي",
+    "protein": "",
+    "tag": ""
+   },
+   {
+    "name": "سلطة فاصولياء مكسيكية",
+    "cuisine": "مكسيكي",
+    "protein": "",
+    "tag": ""
+   }
+  ]
+ },
+ "blocks": [
+  {
+   "id": "b1",
+   "t": "الأحد والاثنين",
+   "slots": [
+    [
+     "sun_bf",
+     "فطور الأحد",
+     "يومي، نص ساعة",
+     "BF"
+    ],
+    [
+     "sun_din",
+     "عشا الأحد: سمك",
+     "مع بطاطا وسلطة",
+     "FISH"
+    ],
+    [
+     "mon_bf",
+     "فطور الاثنين",
+     "يومي، نص ساعة",
+     "BF"
+    ],
+    [
+     "mon_lun",
+     "غدا الاثنين للشغل: دجاج",
+     "بينطبخ الأحد",
+     "CH_MAIN"
+    ],
+    [
+     "mon_din",
+     "عشا الاثنين: دجاج",
+     "من نفس دجاج الغدا",
+     "CH_DIN",
+     "mon_lun"
+    ],
+    [
+     "sm_sal",
+     "سلطة الأحد والاثنين",
+     "",
+     "SAL"
+    ]
+   ]
+  },
+  {
+   "id": "b2",
+   "t": "الثلاثاء والأربعاء",
+   "slots": [
+    [
+     "tue_bf",
+     "فطور الثلاثاء",
+     "يومي، نص ساعة",
+     "BF"
+    ],
+    [
+     "wed_bf",
+     "فطور الأربعاء",
+     "يومي، نص ساعة",
+     "BF"
+    ],
+    [
+     "tw_lun",
+     "غدا الثلاثاء والأربعاء: لحمة",
+     "بيكفي يومين",
+     "MEAT_MAIN"
+    ],
+    [
+     "tw_din",
+     "عشا الثلاثاء والأربعاء: لحمة",
+     "بيكفي يومين، ومن نفس لحمة الغدا",
+     "MEAT_DIN",
+     "tw_lun"
+    ],
+    [
+     "tw_sal",
+     "سلطة الثلاثاء والأربعاء",
+     "",
+     "SAL"
+    ]
+   ]
+  },
+  {
+   "id": "b3",
+   "t": "الخميس والجمعة",
+   "slots": [
+    [
+     "thu_bf",
+     "فطور الخميس",
+     "يومي، نص ساعة",
+     "BF"
+    ],
+    [
+     "fri_bf",
+     "فطور الجمعة",
+     "يومي، نص ساعة",
+     "BF"
+    ],
+    [
+     "tf_lun",
+     "غدا الخميس والجمعة: لحمة",
+     "بيكفي يومين",
+     "MEAT_MAIN"
+    ],
+    [
+     "tf_din",
+     "عشا الخميس والجمعة: لحمة",
+     "بيكفي يومين، ومن نفس لحمة الغدا",
+     "MEAT_DIN",
+     "tf_lun"
+    ],
+    [
+     "tf_sal",
+     "سلطة الخميس والجمعة",
+     "",
+     "SAL"
+    ]
+   ]
+  }
+ ],
+ "approved": {
+  "sun_bf": "توست أفوكادو وبيض",
+  "mon_bf": "بان كيك شوفان وموز",
+  "mon_lun": "ستيك صدر دجاج بالليمون والزعتر",
+  "mon_din": "سلطة سيزر بصدر دجاج مشوي",
+  "sm_sal": "جرجير بالليمون",
+  "tw_lun": "لازانيا لحمة",
+  "tw_sal": "سلطة ذرة مكسيكية",
+  "thu_bf": "شوفان منقوع بالزبادي اليوناني والتوت",
+  "tf_lun": "فاهيتا لحم"
+ },
  "fixed": {
   "منمن تركي": "https://commons.wikimedia.org/wiki/Special:FilePath/Menemen_in_pan.jpg?width=600",
   "بوريتو فطور بيض ودجاج": "https://commons.wikimedia.org/wiki/Special:FilePath/Breakfast_burritos.jpg?width=600",
@@ -520,6 +811,150 @@
   "بان كيك شوفان وموز": "https://commons.wikimedia.org/wiki/Special:FilePath/Banana_on_pancake.jpg?width=600",
   "سوفلاكي دجاج مع رز": "https://commons.wikimedia.org/wiki/Special:FilePath/Greek_chicken_souvlaki_merida.jpg?width=600",
   "دجاج بيكاتا بالليمون مع معكرونة": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_piccata.jpg?width=600",
-  "فاهيتا دجاج مع رز": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_fajitas.jpg?width=600"
+  "فاهيتا دجاج مع رز": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_fajitas.jpg?width=600",
+  "منمن تركي بالبندورة والفليفلة": "https://commons.wikimedia.org/wiki/Special:FilePath/Menemen_in_pan.jpg?width=600",
+  "سوفلاكي دجاج بالليمون والتوم": "https://commons.wikimedia.org/wiki/Special:FilePath/Greek_chicken_souvlaki_merida.jpg?width=600",
+  "شوفان منقوع بالزبادي اليوناني والتوت": "https://commons.wikimedia.org/wiki/Special:FilePath/Protein_overnight_oats.jpg?width=600",
+  "فاهيتا دجاج": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_fajitas.jpg?width=600",
+  "دجاج بيكاتا بالليمون": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_piccata.jpg?width=600"
+ },
+ "queries": {
+  "منمن تركي": "menemen dish",
+  "تشلبر: بيض على لبن بالتوم": "cilbir eggs yogurt",
+  "بوريتو فطور بيض ودجاج": "breakfast burrito",
+  "توست أفوكادو وبيض": "avocado toast egg",
+  "شكشوكة": "shakshuka",
+  "أومليت خضار بالفرن": "vegetable frittata",
+  "ساندويش تونة بخبز أسمر": "tuna sandwich",
+  "رول ديك رومي وجبنة": "turkey cheese wrap",
+  "شوفان منقوع بالزبادي والتوت": "overnight oats",
+  "شوفان باللبن والموز والعسل": "oatmeal banana",
+  "زبادي يوناني مع فواكه وغرانولا": "yogurt granola fruit bowl",
+  "جبنة قريش مع فواكه وعسل": "cottage cheese fruit",
+  "بان كيك شوفان وموز": "banana pancakes",
+  "سموذي لبن وموز وشوفان": "banana smoothie",
+  "ويڤوس رانتشيروس": "huevos rancheros",
+  "سلمون بالفرن بالليمون مع بطاطا": "baked salmon lemon",
+  "بول رز وسلمون": "salmon rice bowl",
+  "بلطي بالفرن بالليمون والأعشاب": "baked tilapia",
+  "سمك بالليمون والكزبرة مع بطاطا": "baked fish cilantro lime",
+  "سمك مشوي بالأعشاب اليونانية": "grilled fish greek",
+  "تاكو سمك بالفرن": "fish tacos",
+  "سوفلاكي دجاج مع رز": "chicken souvlaki",
+  "دجاج بيكاتا بالليمون مع معكرونة": "chicken piccata",
+  "فاهيتا دجاج مع رز": "chicken fajitas",
+  "إنشيلادا دجاج بالفرن": "chicken enchiladas",
+  "بوريتو بول دجاج": "burrito bowl",
+  "إزمير كفتة دجاج بالفرن": "izmir kofte",
+  "أضنة دجاج": "adana kebab",
+  "إسكندر دجاج": "iskender kebab",
+  "ستيك صدر دجاج بالليمون والزعتر": "grilled chicken breast",
+  "دجاج كامل بالفرن بالأعشاب": "roast chicken",
+  "دجاج بالكريمة والفطر مع معكرونة": "creamy chicken mushroom pasta",
+  "دجاج بالكاجو مع رز": "cashew chicken",
+  "كاري دجاج خفيف بالزبادي": "chicken curry",
+  "برياني دجاج": "chicken biryani",
+  "طاجين دجاج بالليمون والزيتون": "chicken tagine olives lemon",
+  "سلطة يونانية بصدر دجاج": "greek salad chicken",
+  "سلطة سيزر بالدجاج": "chicken caesar salad",
+  "سلطة كوب بالدجاج والبيض": "cobb salad",
+  "سلطة مكسيكية بالدجاج والذرة": "mexican chicken corn salad",
+  "لفائف خس بالدجاج": "chicken lettuce wraps",
+  "كساديا دجاج بالإير فراير": "chicken quesadilla",
+  "راب دجاج مشوي بصوص لبن": "grilled chicken wrap",
+  "بيتزا خبز رقيق بالدجاج": "chicken pizza",
+  "بطاطا محشية بالفرن بالدجاج": "stuffed baked potato",
+  "سوفلاكي لحم مع رز": "souvlaki plate",
+  "لحم بيكاتا مع بطاطا مهروسة": "veal piccata",
+  "إزمير كفتة لحمة بالفرن": "izmir kofte",
+  "كباب تركي بالفرن": "turkish kebab",
+  "إسكندر لحمة": "iskender kebab",
+  "إنشيلادا لحم بالفرن": "beef enchiladas",
+  "فاهيتا لحم مع رز": "beef fajitas",
+  "ستيك غنم مع بطاطا بالفرن": "lamb chops potatoes",
+  "لحم روستو بالفرن مع خضار": "roast beef",
+  "لازانيا لحمة": "lasagna",
+  "لحم بالكاجو والفليفلة": "beef stir fry peppers",
+  "برياني لحم": "mutton biryani",
+  "تاكو لحمة مفرومة": "ground beef tacos",
+  "راب سوفلاكي لحم": "gyro pita",
+  "ساندويش ستيك خفيف": "steak sandwich",
+  "سلطة ستيك": "steak salad",
+  "لفائف خس باللحمة": "beef lettuce wraps",
+  "كساديا لحم": "beef quesadilla",
+  "سلطة تاكو باللحمة": "taco salad",
+  "سلطة يونانية": "greek salad",
+  "جرجير بالليمون": "arugula salad",
+  "سيزر خفيفة": "caesar salad",
+  "سلطة كوب": "cobb salad",
+  "سلطة ذرة مكسيكية": "mexican corn salad",
+  "سلطة تركية بالبندورة والبقدونس": "coban salatasi",
+  "سلطة خضرا بالليمون": "green salad",
+  "هامور مشوي بصوص الليمون الخفيف مع بطاطا": "grilled grouper lemon",
+  "سلمون مشوي بالعسل والخردل مع بطاطا": "honey mustard salmon",
+  "فيليه سمك بقشرة الأعشاب بالفرن": "herb crusted fish fillet",
+  "سمك بالصلصة الإيطالية (أكوا بازا)": "acqua pazza fish",
+  "سمك تندوري بالفرن": "tandoori fish",
+  "دنيس كامل بالفرن بالليمون والأعشاب": "baked sea bream lemon",
+  "بيض مخفوق بالجبنة والبصل الأخضر مع توست": "scrambled eggs toast",
+  "كساديا فطور بيض وجبنة": "breakfast quesadilla",
+  "سجق تركي مع بيض": "sucuklu yumurta",
+  "تاكو فطور بيض وأفوكادو": "breakfast tacos egg",
+  "بيض بنديكت خفيف بالديك الرومي": "eggs benedict",
+  "توست فرنسي بالقرفة مع زبادي": "french toast",
+  "رول تورتيلا بالتونة والبيض": "egg wrap",
+  "صحن بروتين: بيض وجبنة وديك رومي وخضار": "protein snack box eggs cheese",
+  "بيتا يونانية باللحمة والتزاتزيكي": "gyro pita tzatziki",
+  "كفتة لحمة مشوية بالفرن مع سلطة وزبادي": "kofta salad yogurt",
+  "رول ستيك بالخس وصوص الزبادي": "steak wrap",
+  "توستادا لحمة مفرومة بالفرن": "beef tostada",
+  "شيش كباب لحم مع سلطة": "shish kebab salad",
+  "صحن لحمة مشوية مع سلطة يونانية": "grilled beef greek salad plate",
+  "سلطة خيار بالزبادي (جاجيك)": "cacik yogurt cucumber",
+  "كول سلو خفيف بالزبادي": "coleslaw",
+  "سلطة أفوكادو وبندورة": "avocado tomato salad",
+  "سلطة خس وخيار بالليمون والنعناع": "lettuce cucumber salad",
+  "سلطة فاصولياء مكسيكية": "mexican bean salad",
+  "بطاطا حلوة محشية دجاج بالفرن": "stuffed sweet potato",
+  "لحم بارميجانا بالفرن": "veal parmigiana",
+  "رول ديك رومي وجبنة بخبز أسمر": "turkey cheese wrap",
+  "دجاج بارميجانا بالفرن": "chicken parmigiana",
+  "سلطة معكرونة باردة بالدجاج والخضار": "pasta salad chicken",
+  "شوربة خضار بالدجاج": "chicken vegetable soup",
+  "جبنة قريش مع فواكه وعسل وجوز": "cottage cheese fruit",
+  "تشلبر: بيض مسلوق على لبن بالتوم": "cilbir",
+  "صدر دجاج محشي بالجبنة بالفرن": "stuffed chicken breast",
+  "شوفان منقوع بالزبادي اليوناني والتوت": "overnight oats",
+  "مندي لحم": "mandi rice meat",
+  "سلمون مشوي بالعسل والخردل": "honey mustard salmon",
+  "سمك بالليمون والكزبرة": "baked fish cilantro lime",
+  "شيش كباب لحم تركي مع برغل تركي": "shish kebab",
+  "فاهيتا دجاج": "chicken fajitas",
+  "رولات لحم محشية بالجبنة والخضار": "beef roulade",
+  "بيتزا خبز عربي بالدجاج": "chicken flatbread pizza",
+  "بوريتو لحم بالفرن": "beef burrito",
+  "دجاج بيكاتا بالليمون": "chicken piccata",
+  "دجاج بالليمون والأوريغانو مع بطاطا يونانية": "greek lemon chicken potatoes",
+  "منمن تركي بالبندورة والفليفلة": "menemen",
+  "دجاج بالكاجو": "cashew chicken",
+  "لحم بيكاتا بالليمون": "veal piccata",
+  "هامور مشوي بصوص الليمون الخفيف": "grilled grouper",
+  "مندي دجاج": "chicken mandi",
+  "بيتا يونانية بالدجاج والتزاتزيكي": "chicken gyro pita",
+  "ساندويش سلطة دجاج بالزبادي بخبز أسمر": "chicken salad sandwich",
+  "كبسة دجاج": "kabsa chicken",
+  "سلمون بالفرن بالليمون": "baked salmon lemon",
+  "لحم روستو بالفرن": "roast beef",
+  "سلطة يونانية مع صدر دجاج مشوي": "greek salad chicken",
+  "كباب تركي لحمة": "turkish kebab",
+  "بوريتو دجاج بالفرن": "chicken burrito",
+  "سوفلاكي لحم": "souvlaki",
+  "سلطة سيزر بصدر دجاج مشوي": "chicken caesar salad",
+  "فاهيتا لحم": "beef fajitas",
+  "سلطة دجاج آسيوية بالخس والجزر والسمسم": "asian chicken salad",
+  "كليفتيكو: غنم بالفرن مع بطاطا يونانية": "kleftiko",
+  "شيش دجاج تركي مع برغل تركي": "tavuk sis",
+  "تاكو دجاج مشوي بالخس": "chicken tacos",
+  "سوفلاكي دجاج بالليمون والتوم": "chicken souvlaki"
  }
 }

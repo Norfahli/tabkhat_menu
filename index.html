@@ -8,684 +8,160 @@
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE warm family kitchen, quick taps on a phone
-   IDEA a printed weekly menu card you tick with a pencil
-   PICTURE the menu itself: one card per meal slot, dishes as tickable rows
-   COLOUR olive #5f6b2e lead, paprika #b8461f accent, flour #fbf6ee; night #1a1611
-   TYPE Reem Kufi titles, Tajawal body; LAYOUT one column, sticky day tabs, send bar fixed bottom */
-:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#1a1611);--card:light-dark(#fff,#262019);--ink:light-dark(#2b1d14,#f1e6d8);--mut:light-dark(#7a6658,#b8a493);--line:light-dark(#eadfd2,#3a2f26);--oli:#5f6b2e;--pap:#b8461f;--saf:#e9a23b}
+   IDEA a printed weekly menu in three folds (two days each), ticked off fold by fold
+   PICTURE the dish cards themselves, real photos, one meal slot per screen
+   COLOUR olive #5f6b2e lead, paprika #b8461f accent, approved green #3f8f55, flour #fbf6ee; night #1a1611
+   TYPE Reem Kufi titles, Tajawal body; LAYOUT sticky header with 3 fold tabs, one slot per screen, prev/next + send bar */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#1a1611);--card:light-dark(#fff,#262019);--ink:light-dark(#2b1d14,#f1e6d8);--mut:light-dark(#7a6658,#b8a493);--line:light-dark(#eadfd2,#3a2f26);--oli:#5f6b2e;--pap:#b8461f;--saf:#e9a23b;--ok:#3f8f55}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
 h1,h2{font-family:"Reem Kufi",Tajawal,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,14px)}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--saf);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,14px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--oli);color:#fbf6ee;padding:22px 0 18px}
-.hero h1{font-size:clamp(28px,6vw,40px)}
-.hero p{margin:6px 0 0;opacity:.92;font-size:15px}
-.who{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.pill{min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fbf6ee}
-.pill[aria-pressed=true]{background:#fbf6ee;color:var(--oli);font-weight:700;border-color:#fbf6ee}
-.x-tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scroll-snap-type:x mandatory}
-.tab{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);scroll-snap-align:start;white-space:nowrap}
-.tab[aria-selected=true]{background:var(--pap);border-color:var(--pap);color:#fff;font-weight:700}
-.tab .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-inline-start:6px;vertical-align:middle}
-.tab.ok .d{background:#5aa469}
+header{position:sticky;top:0;z-index:5;background:var(--oli);color:#fbf6ee;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+header .wrap{padding-top:12px;padding-bottom:10px}
+header h1{font-size:clamp(20px,5vw,28px)}
+header .rule{font-size:12px;opacity:.85;margin-top:2px}
+.folds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.fold{min-height:52px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fbf6ee;padding:4px 6px;line-height:1.25;font-size:14px}
+.fold small{display:block;font-size:11px;opacity:.85}
+.fold[aria-selected=true]{background:#fbf6ee;color:var(--oli);font-weight:700;border-color:#fbf6ee}
+.fold.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.fold.done[aria-selected=true]{outline:3px solid #fbf6ee}
 </style>
-<header class="hero"><div class="wrap">
-<h1>منيو أسبوع ١٣ – ١٨ كانون الأول</h1>
-<p>اختار أكلة لكل خانة بـ «التالي» و«السابق»، وبالآخر اضغط «إرسال» وبتنبعت عالغروب لتنعمل خطة الأسبوع.</p>
+<header><div class="wrap">
+<h1 id="ttl">منيو الأسبوع</h1>
+<div class="rule" id="rule"></div>
+<div class="folds" id="folds" role="tablist"></div>
 </div></header>
-<div class="step wrap" id="step"></div>
 
 <style>
-main{padding-top:6px}
-.step{display:flex;align-items:center;gap:10px;padding-top:12px}
-.step .lbl{flex:1;font-size:14px;color:var(--mut)}
-.dots{display:flex;gap:4px;flex-wrap:wrap;padding:6px 0 0}
-.dots i{width:14px;height:6px;border-radius:3px;background:var(--line)}
-.dots i.ok{background:#5aa469}.dots i.cur{background:var(--pap)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;padding:0 12px 12px}
-.card{position:relative;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);cursor:pointer;display:flex;flex-direction:column}
-.card input{position:absolute;opacity:0;pointer-events:none}
-.card .ph{aspect-ratio:4/3;background:linear-gradient(135deg,#b8461f,#e9a23b);display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:12px;font-weight:700}
-.card .ph img{position:absolute;inset:0;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+main{padding-top:12px}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.prog .lbl{font-size:14px;color:var(--mut);white-space:nowrap}
+.dots{display:flex;gap:4px;flex:1}
+.dots button{flex:1;height:8px;border:0;border-radius:4px;background:var(--line);padding:0;min-width:0}
+.dots .ok{background:var(--ok)}.dots .pick{background:var(--saf)}.dots .cur{outline:2px solid var(--pap);outline-offset:1px}
+.slot h2{font-size:22px}
+.slot .sub{color:var(--mut);font-size:13px;margin:2px 0 8px}
+.locked{background:light-dark(#e6f2e8,#1f3325);border:1.5px solid var(--ok);border-radius:12px;padding:10px 12px;margin:8px 0 12px;font-weight:700;color:light-dark(#24543a,#bfe6c9)}
+.search{display:flex;gap:8px;margin:6px 0 10px}
+.search input{flex:1;min-height:44px;font-size:16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);padding:6px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.card{position:relative;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);cursor:pointer;display:flex;flex-direction:column;text-align:start;padding:0}
+.card .ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#b8461f,#e9a23b);display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:12px;font-weight:700}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .nm{padding:8px 10px 2px;font-weight:700;font-size:15px;line-height:1.3}
-.card .ct{padding:0 10px 8px;font-size:12px;color:var(--mut)}
-.card:has(input:checked){border-color:var(--oli);box-shadow:0 0 0 3px light-dark(#dfe6c6,#3b4128)}
-.card:has(input:checked)::after{content:"✓";position:absolute;top:8px;inset-inline-start:8px;background:var(--oli);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700}
-.card .new{position:absolute;top:8px;inset-inline-end:8px;font-size:11px;background:var(--saf);color:#2b1d14;border-radius:8px;padding:0 6px;font-weight:700}
-.card a{font-size:12px;color:var(--pap);font-weight:700;text-decoration:none;padding:0 10px 10px}
-.card.none .ph{background:var(--line);color:var(--ink);align-items:center;justify-content:center;text-align:center}
-.nav{display:flex;gap:10px;padding:4px 0 16px}
-.nav button{flex:1;min-height:52px;border-radius:26px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
+.card .ct{padding:0 10px 10px;font-size:12px;color:var(--mut)}
+.card .tg{position:absolute;top:8px;inset-inline-end:8px;font-size:11px;background:var(--saf);color:#2b1d14;border-radius:8px;padding:0 6px;font-weight:700;z-index:1}
+.card .mt{position:absolute;bottom:8px;inset-inline-end:8px;font-size:11px;background:var(--oli);color:#fff;border-radius:8px;padding:1px 6px;font-weight:700;z-index:1}
+.card[aria-pressed=true]{border-color:var(--oli);box-shadow:0 0 0 3px light-dark(#dfe6c6,#3b4128)}
+.card[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;inset-inline-start:8px;background:var(--oli);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;z-index:1}
+.card.appr{border-color:var(--ok)}.card.appr::after{background:var(--ok)!important}
+.card:disabled{opacity:.35;cursor:default;filter:grayscale(.7)}
+.card.none .ph{background:var(--line);color:var(--ink);align-items:center;justify-content:center;text-align:center;font-size:14px}
+.empty{padding:30px 10px;text-align:center;color:var(--mut)}
+.nav{display:flex;gap:10px;margin:14px 0 8px}
+.nav button{flex:1;min-height:52px;border-radius:26px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
 .nav .nx{background:var(--oli);border-color:var(--oli);color:#fff}
 .nav button:disabled{opacity:.4}
-.slot{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
-.slot h2{font-size:19px;padding:12px 14px 2px}
-.slot .sub{color:var(--mut);font-size:13px;padding:0 14px 8px}
-.opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);min-height:52px;cursor:pointer}
-.opt input{width:20px;height:20px;accent-color:var(--oli);flex:none}
-.opt .n{flex:1}
-.opt .c{font-size:12px;color:var(--mut);margin-inline-start:6px}
-.opt .new{font-size:11px;background:var(--saf);color:#2b1d14;border-radius:8px;padding:0 6px;margin-inline-start:6px;font-weight:700}
-.opt a{color:var(--pap);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;padding:8px 4px}
-.opt:has(input:checked){background:light-dark(#eef1e2,#2f3322)}
-.opt.none .n{color:var(--mut)}
-.empty{padding:30px 14px;text-align:center;color:var(--mut)}
 </style>
-<main class="wrap" id="main"></main>
+<main class="wrap" id="main"><div class="empty">عم حمّل المنيو…</div></main>
 
 <style>
-.bar{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bar{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
 .bar .wrap{display:flex;gap:8px;align-items:center}
 .bar .s{flex:1;font-size:13px;color:var(--mut)}
-.go{min-height:48px;padding:10px 20px;border-radius:24px;background:var(--pap);color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.go{min-height:48px;padding:10px 18px;border-radius:24px;background:var(--pap);color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
 .go[aria-disabled=true]{opacity:.45;pointer-events:none}
-.cp{min-height:48px;padding:10px 14px;border-radius:24px;border:1.5px solid var(--line);background:transparent;white-space:nowrap}
+.go.done{background:var(--ok)}
 </style>
 <div class="bar"><div class="wrap">
-<span class="s" id="stat">اختار اسمك فوق</span>
-<button class="cp" id="copy">نسخ</button>
+<span class="s" id="stat"></span>
 <a class="go" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">إرسال</a>
 </div></div>
 
-<script type="application/json" id="menu-data">{
- "BF": [
-  {
-   "name": "منمن تركي",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "menemen dish"
-  },
-  {
-   "name": "تشلبر: بيض على لبن بالتوم",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "cilbir eggs yogurt"
-  },
-  {
-   "name": "بوريتو فطور بيض ودجاج",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "breakfast burrito"
-  },
-  {
-   "name": "توست أفوكادو وبيض",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "avocado toast egg"
-  },
-  {
-   "name": "شكشوكة",
-   "cuisine": "مغربي",
-   "new": false,
-   "img": "",
-   "q": "shakshuka"
-  },
-  {
-   "name": "أومليت خضار بالفرن",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "vegetable frittata"
-  },
-  {
-   "name": "ساندويش تونة بخبز أسمر",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "tuna sandwich"
-  },
-  {
-   "name": "رول ديك رومي وجبنة",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "turkey cheese wrap"
-  },
-  {
-   "name": "شوفان منقوع بالزبادي والتوت",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "overnight oats"
-  },
-  {
-   "name": "شوفان باللبن والموز والعسل",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "oatmeal banana"
-  },
-  {
-   "name": "زبادي يوناني مع فواكه وغرانولا",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "yogurt granola fruit bowl"
-  },
-  {
-   "name": "جبنة قريش مع فواكه وعسل",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "cottage cheese fruit"
-  },
-  {
-   "name": "بان كيك شوفان وموز",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "banana pancakes"
-  },
-  {
-   "name": "سموذي لبن وموز وشوفان",
-   "cuisine": "صحي",
-   "new": false,
-   "img": "",
-   "q": "banana smoothie"
-  },
-  {
-   "name": "ويڤوس رانتشيروس",
-   "cuisine": "مكسيكي",
-   "new": true,
-   "img": "",
-   "q": "huevos rancheros"
-  }
- ],
- "FISH": [
-  {
-   "name": "سلمون بالفرن بالليمون مع بطاطا",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "baked salmon lemon"
-  },
-  {
-   "name": "بول رز وسلمون",
-   "cuisine": "ياباني",
-   "new": false,
-   "img": "",
-   "q": "salmon rice bowl"
-  },
-  {
-   "name": "بلطي بالفرن بالليمون والأعشاب",
-   "cuisine": "إيطالي",
-   "new": true,
-   "img": "",
-   "q": "baked tilapia"
-  },
-  {
-   "name": "سمك بالليمون والكزبرة مع بطاطا",
-   "cuisine": "مكسيكي",
-   "new": true,
-   "img": "",
-   "q": "baked fish cilantro lime"
-  },
-  {
-   "name": "سمك مشوي بالأعشاب اليونانية",
-   "cuisine": "يوناني",
-   "new": true,
-   "img": "",
-   "q": "grilled fish greek"
-  },
-  {
-   "name": "تاكو سمك بالفرن",
-   "cuisine": "مكسيكي",
-   "new": true,
-   "img": "",
-   "q": "fish tacos"
-  }
- ],
- "CH_MAIN": [
-  {
-   "name": "سوفلاكي دجاج مع رز",
-   "cuisine": "يوناني",
-   "new": false,
-   "img": "",
-   "q": "chicken souvlaki"
-  },
-  {
-   "name": "دجاج بيكاتا بالليمون مع معكرونة",
-   "cuisine": "إيطالي",
-   "new": false,
-   "img": "",
-   "q": "chicken piccata"
-  },
-  {
-   "name": "فاهيتا دجاج مع رز",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "chicken fajitas"
-  },
-  {
-   "name": "إنشيلادا دجاج بالفرن",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "chicken enchiladas"
-  },
-  {
-   "name": "بوريتو بول دجاج",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "burrito bowl"
-  },
-  {
-   "name": "إزمير كفتة دجاج بالفرن",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "izmir kofte"
-  },
-  {
-   "name": "أضنة دجاج",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "adana kebab"
-  },
-  {
-   "name": "إسكندر دجاج",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "iskender kebab"
-  },
-  {
-   "name": "ستيك صدر دجاج بالليمون والزعتر",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "grilled chicken breast"
-  },
-  {
-   "name": "دجاج كامل بالفرن بالأعشاب",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "roast chicken"
-  },
-  {
-   "name": "دجاج بالكريمة والفطر مع معكرونة",
-   "cuisine": "إيطالي",
-   "new": false,
-   "img": "",
-   "q": "creamy chicken mushroom pasta"
-  },
-  {
-   "name": "دجاج بالكاجو مع رز",
-   "cuisine": "صيني",
-   "new": false,
-   "img": "",
-   "q": "cashew chicken"
-  },
-  {
-   "name": "كاري دجاج خفيف بالزبادي",
-   "cuisine": "هندي",
-   "new": false,
-   "img": "",
-   "q": "chicken curry"
-  },
-  {
-   "name": "برياني دجاج",
-   "cuisine": "هندي",
-   "new": false,
-   "img": "",
-   "q": "chicken biryani"
-  },
-  {
-   "name": "طاجين دجاج بالليمون والزيتون",
-   "cuisine": "مغربي",
-   "new": false,
-   "img": "",
-   "q": "chicken tagine olives lemon"
-  }
- ],
- "CH_DIN": [
-  {
-   "name": "سلطة يونانية بصدر دجاج",
-   "cuisine": "يوناني",
-   "new": false,
-   "img": "",
-   "q": "greek salad chicken"
-  },
-  {
-   "name": "سلطة سيزر بالدجاج",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "chicken caesar salad"
-  },
-  {
-   "name": "سلطة كوب بالدجاج والبيض",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "cobb salad"
-  },
-  {
-   "name": "سلطة مكسيكية بالدجاج والذرة",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "mexican chicken corn salad"
-  },
-  {
-   "name": "لفائف خس بالدجاج",
-   "cuisine": "صيني",
-   "new": false,
-   "img": "",
-   "q": "chicken lettuce wraps"
-  },
-  {
-   "name": "كساديا دجاج بالإير فراير",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "chicken quesadilla"
-  },
-  {
-   "name": "راب دجاج مشوي بصوص لبن",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "grilled chicken wrap"
-  },
-  {
-   "name": "بيتزا خبز رقيق بالدجاج",
-   "cuisine": "إيطالي",
-   "new": false,
-   "img": "",
-   "q": "chicken pizza"
-  },
-  {
-   "name": "بطاطا محشية بالفرن بالدجاج",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "stuffed baked potato"
-  }
- ],
- "MEAT_MAIN": [
-  {
-   "name": "سوفلاكي لحم مع رز",
-   "cuisine": "يوناني",
-   "new": false,
-   "img": "",
-   "q": "souvlaki plate"
-  },
-  {
-   "name": "لحم بيكاتا مع بطاطا مهروسة",
-   "cuisine": "إيطالي",
-   "new": false,
-   "img": "",
-   "q": "veal piccata"
-  },
-  {
-   "name": "إزمير كفتة لحمة بالفرن",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "izmir kofte"
-  },
-  {
-   "name": "كباب تركي بالفرن",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "turkish kebab"
-  },
-  {
-   "name": "إسكندر لحمة",
-   "cuisine": "تركي",
-   "new": false,
-   "img": "",
-   "q": "iskender kebab"
-  },
-  {
-   "name": "إنشيلادا لحم بالفرن",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "beef enchiladas"
-  },
-  {
-   "name": "فاهيتا لحم مع رز",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "beef fajitas"
-  },
-  {
-   "name": "ستيك غنم مع بطاطا بالفرن",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "lamb chops potatoes"
-  },
-  {
-   "name": "لحم روستو بالفرن مع خضار",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "roast beef"
-  },
-  {
-   "name": "لازانيا لحمة",
-   "cuisine": "إيطالي",
-   "new": false,
-   "img": "",
-   "q": "lasagna"
-  },
-  {
-   "name": "لحم بالكاجو والفليفلة",
-   "cuisine": "صيني",
-   "new": false,
-   "img": "",
-   "q": "beef stir fry peppers"
-  },
-  {
-   "name": "برياني لحم",
-   "cuisine": "هندي",
-   "new": false,
-   "img": "",
-   "q": "mutton biryani"
-  }
- ],
- "MEAT_DIN": [
-  {
-   "name": "تاكو لحمة مفرومة",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "ground beef tacos"
-  },
-  {
-   "name": "راب سوفلاكي لحم",
-   "cuisine": "يوناني",
-   "new": true,
-   "img": "",
-   "q": "gyro pita"
-  },
-  {
-   "name": "ساندويش ستيك خفيف",
-   "cuisine": "غربي",
-   "new": true,
-   "img": "",
-   "q": "steak sandwich"
-  },
-  {
-   "name": "سلطة ستيك",
-   "cuisine": "غربي",
-   "new": true,
-   "img": "",
-   "q": "steak salad"
-  },
-  {
-   "name": "لفائف خس باللحمة",
-   "cuisine": "صيني",
-   "new": true,
-   "img": "",
-   "q": "beef lettuce wraps"
-  },
-  {
-   "name": "كساديا لحم",
-   "cuisine": "مكسيكي",
-   "new": true,
-   "img": "",
-   "q": "beef quesadilla"
-  },
-  {
-   "name": "سلطة تاكو باللحمة",
-   "cuisine": "مكسيكي",
-   "new": true,
-   "img": "",
-   "q": "taco salad"
-  }
- ],
- "SAL": [
-  {
-   "name": "سلطة يونانية",
-   "cuisine": "يوناني",
-   "new": false,
-   "img": "",
-   "q": "greek salad"
-  },
-  {
-   "name": "جرجير بالليمون",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "arugula salad"
-  },
-  {
-   "name": "سيزر خفيفة",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "caesar salad"
-  },
-  {
-   "name": "سلطة كوب",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "cobb salad"
-  },
-  {
-   "name": "سلطة ذرة مكسيكية",
-   "cuisine": "مكسيكي",
-   "new": false,
-   "img": "",
-   "q": "mexican corn salad"
-  },
-  {
-   "name": "سلطة تركية بالبندورة والبقدونس",
-   "cuisine": "تركي",
-   "new": true,
-   "img": "",
-   "q": "coban salatasi"
-  },
-  {
-   "name": "سلطة خضرا بالليمون",
-   "cuisine": "غربي",
-   "new": false,
-   "img": "",
-   "q": "green salad"
-  }
- ],
- "week": "w20261213",
- "title": "منيو أسبوع ١٣ – ١٨ كانون الأول",
- "fixed": {
-  "منمن تركي": "https://commons.wikimedia.org/wiki/Special:FilePath/Menemen_in_pan.jpg?width=600",
-  "بوريتو فطور بيض ودجاج": "https://commons.wikimedia.org/wiki/Special:FilePath/Breakfast_burritos.jpg?width=600",
-  "توست أفوكادو وبيض": "https://commons.wikimedia.org/wiki/Special:FilePath/Avocado_toast_with_eggs_(28508171495).jpg?width=600",
-  "شوفان منقوع بالزبادي والتوت": "https://commons.wikimedia.org/wiki/Special:FilePath/Protein_overnight_oats.jpg?width=600",
-  "بان كيك شوفان وموز": "https://commons.wikimedia.org/wiki/Special:FilePath/Banana_on_pancake.jpg?width=600",
-  "سوفلاكي دجاج مع رز": "https://commons.wikimedia.org/wiki/Special:FilePath/Greek_chicken_souvlaki_merida.jpg?width=600",
-  "دجاج بيكاتا بالليمون مع معكرونة": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_piccata.jpg?width=600",
-  "فاهيتا دجاج مع رز": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_fajitas.jpg?width=600"
- }
-}</script>
 <script>
 {
-let BF=[],FISH=[],CH_MAIN=[],CH_DIN=[],MEAT_MAIN=[],MEAT_DIN=[],SAL=[],WEEK="w";
-const IMG={},QQ={};
-let ICACHE={};try{ICACHE=JSON.parse(localStorage.getItem('img-cache')||'{}')}catch(e){}
-function hydrate(){document.querySelectorAll('img[data-n]').forEach(async im=>{const n=im.dataset.n;let u=IMG[n]||ICACHE[n];if(!u&&QQ[n]){try{const r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=600&gsrsearch='+encodeURIComponent(QQ[n]+' food filetype:bitmap'));const j=await r.json();const p=j.query&&Object.values(j.query.pages)[0];u=p&&p.imageinfo&&p.imageinfo[0].thumburl;if(u){ICACHE[n]=u;try{localStorage.setItem('img-cache',JSON.stringify(ICACHE))}catch(e){}}}catch(e){}}if(u&&/^https:\/\//.test(u)){im.src=u;im.hidden=false}})}
-function boot(D){
- const conv=a=>a.map(o=>{if(o.img)IMG[o.name]=o.img;if(o.q)QQ[o.name]=o.q;return [o.name,o.cuisine,o.new?1:0]});
- Object.assign(IMG,D.fixed||{});
- BF=conv(D.BF);FISH=conv(D.FISH);CH_MAIN=conv(D.CH_MAIN);CH_DIN=conv(D.CH_DIN);MEAT_MAIN=conv(D.MEAT_MAIN);MEAT_DIN=conv(D.MEAT_DIN);SAL=conv(D.SAL);WEEK=D.week;document.querySelector(".hero h1").textContent=D.title;
-const DAYS=[
- {id:"sun",t:"الأحد والاثنين",slots:[["sun_bf","فطور الأحد","يومي، نص ساعة",BF],["sun_din","عشا الأحد: سمك","مع بطاطا وسلطة",FISH],["mon_bf","فطور الاثنين","يومي، نص ساعة",BF],["mon_lun","غدا الاثنين للشغل: دجاج","بينطبخ الأحد",CH_MAIN],["mon_din","عشا الاثنين: دجاج","من نفس دجاج الغدا",CH_DIN],["sm_sal","سلطة الأحد والاثنين","",SAL]]},
- {id:"tue",t:"الثلاثاء والأربعاء",slots:[["tue_bf","فطور الثلاثاء","يومي، نص ساعة",BF],["wed_bf","فطور الأربعاء","يومي، نص ساعة",BF],["tw_lun","غدا الثلاثاء والأربعاء: لحمة","بيكفي يومين",MEAT_MAIN],["tw_din","عشا الثلاثاء والأربعاء","بيكفي يومين",MEAT_DIN],["tw_sal","سلطة الثلاثاء والأربعاء","",SAL]]},
- {id:"thu",t:"الخميس والجمعة",slots:[["thu_bf","فطور الخميس","يومي، نص ساعة",BF],["fri_bf","فطور الجمعة","يومي، نص ساعة",BF],["tf_lun","غدا الخميس والجمعة: لحمة","بيكفي يومين",MEAT_MAIN],["tf_din","عشا الخميس والجمعة","بيكفي يومين",MEAT_DIN],["tf_sal","سلطة الخميس والجمعة","",SAL]]}
-];
-const SLOTS=DAYS.flatMap(d=>d.slots);
 const NONE="بدي خيارات جديدة";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const AR="٠١٢٣٤٥٦٧٨٩",an=n=>String(n).replace(/\d/g,d=>AR[d]);
-let st={who:"العيلة",day:"sun",p:{}};
-try{const x=JSON.parse(localStorage.getItem("menu-"+WEEK)||"null");if(x&&x.p){st=x;st.who="العيلة"}}catch(e){}
-const save=()=>{try{localStorage.setItem("menu-"+WEEK,JSON.stringify(st))}catch(e){}};
-const mine=()=>st.p[st.who]||(st.p[st.who]={});
+let D,st,ICACHE={};
+try{ICACHE=JSON.parse(localStorage.getItem("img-cache")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("menu2-"+D.week,JSON.stringify(st))}catch(e){}};
+const block=()=>D.blocks.find(b=>b.id===st.b);
+const appr=k=>D.approved[k];
+const val=k=>appr(k)||st.pick[k];
+const blockDone=b=>b.slots.every(s=>appr(s[0]));
+const findItem=n=>{for(const l of Object.values(D.lists))for(const o of l)if(o.name===n)return o};
 
-let cur=0;try{cur=+(localStorage.getItem("menu-cur-"+WEEK)||0)||0}catch(e){}
-function tabs(){
- const P=st.who?mine():{};
- document.getElementById("step").innerHTML=`<div style="flex:1"><div class="lbl">خانة ${an(cur+1)} من ${an(SLOTS.length)}</div><div class="dots">${SLOTS.map((x,i)=>`<i class="${i===cur?"cur":P[x[0]]?"ok":""}"></i>`).join("")}</div></div>`;
+function options(slot){
+ const [k,,,list,lunchKey]=slot;let opts=D.lists[list].slice();
+ const lun=lunchKey&&findItem(val(lunchKey));
+ if(lun){opts.sort((a,b)=>(b.cuisine===lun.cuisine)-(a.cuisine===lun.cuisine))}
+ return {opts,lun};
+}
+function folds(){
+ document.getElementById("folds").innerHTML=D.blocks.map(b=>{const n=b.slots.filter(s=>val(s[0])).length,done=blockDone(b);
+  return `<button class="fold${done?" done":""}" role="tab" data-b="${b.id}" aria-selected="${st.b===b.id}">${esc(b.t)}<small>${done?"✓ معتمد، التقرير جاهز":an(n)+" من "+an(b.slots.length)}</small></button>`}).join("");
 }
 function body(){
- const P=st.who?mine():{};
- if(!st.who){document.getElementById("main").innerHTML=`<div class="empty">اختار اسمك فوق لتبلّش</div>`;return}
- const [k,t,sub,opts]=SLOTS[cur],day=DAYS.find(d=>d.slots.some(x=>x[0]===k));
- document.getElementById("main").innerHTML=`<section class="slot"><div class="sub" style="padding-top:12px">${esc(day.t)}</div><h2 style="padding-top:2px">${esc(t)}</h2>${sub?`<div class="sub">${esc(sub)}</div>`:""}<div class="grid">${opts.map(o=>`<label class="card"><input type="radio" name="${k}" value="${esc(o[0])}" ${P[k]===o[0]?"checked":""}><div class="ph" style="position:relative">${esc(o[1])}<img data-n="${esc(o[0])}" alt="" hidden loading="lazy"></div>${o[2]?'<span class="new">جديد</span>':""}<div class="nm">${esc(o[0])}</div><div class="ct">${esc(o[1])}</div><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(o[0])}" target="_blank" rel="noopener">صور أكتر ↗</a></label>`).join("")}<label class="card none"><input type="radio" name="${k}" value="${NONE}" ${P[k]===NONE?"checked":""}><div class="ph">ما في شي بيعجبني<br>بدي خيارات جديدة</div></label></div></section><div class="nav"><button class="pv" ${cur===0?"disabled":""}>→ السابق</button><button class="nx">${cur===SLOTS.length-1?"خلصت ✓":"التالي ←"}</button></div>`;
+ const b=block(),slot=b.slots[st.i[b.id]||0],[k,t,sub]=slot,i=st.i[b.id]||0,lock=appr(k);
+ const {opts,lun}=options(slot),q=(st.q||"").trim();
+ const shown=lock?opts:opts.filter(o=>!q||o.name.includes(q)||o.cuisine.includes(q));
+ const dots=b.slots.map((s,j)=>`<button data-go="${j}" aria-label="${esc(s[1])}" class="${j===i?"cur ":""}${appr(s[0])?"ok":st.pick[s[0]]?"pick":""}"></button>`).join("");
+ document.getElementById("main").innerHTML=`<div class="prog"><span class="lbl">${an(i+1)} من ${an(b.slots.length)}</span><div class="dots">${dots}</div></div>
+ <section class="slot"><h2>${esc(t)}</h2>${sub?`<div class="sub">${esc(sub)}</div>`:""}
+ ${lock?`<div class="locked">✓ معتمد: ${esc(lock)}</div>`:`<div class="search"><input id="q" type="search" placeholder="ابحث عن أكلة أو مطبخ…" value="${esc(q)}" aria-label="بحث"></div>`}
+ ${lun&&!lock?`<div class="sub">الأكلات اللي بتمشي مع «${esc(lun.name)}» طالعة أول</div>`:""}
+ <div class="grid">${shown.map(o=>{const on=val(k)===o.name;return `<button class="card${lock&&on?" appr":""}" data-k="${k}" data-v="${esc(o.name)}" aria-pressed="${on}" ${lock&&!on?"disabled":""}><div class="ph">${esc(o.cuisine)}<img data-n="${esc(o.name)}" alt="" hidden loading="lazy"></div>${o.tag?`<span class="tg">${esc(o.tag)}</span>`:""}${lun&&o.cuisine===lun.cuisine?'<span class="mt">بيمشي مع الغدا</span>':""}<div class="nm">${esc(o.name)}</div><div class="ct">${esc(o.cuisine)}</div></button>`}).join("")}
+ ${lock?"":`<button class="card none" data-k="${k}" data-v="${NONE}" aria-pressed="${val(k)===NONE}"><div class="ph">ما في شي بيعجبني<br>بدي خيارات جديدة</div></button>`}</div>
+ ${shown.length||lock?"":`<div class="empty">ما في نتيجة للبحث</div>`}</section>
+ <div class="nav"><button class="pv" ${i===0?"disabled":""}>→ السابق</button><button class="nx">${i===b.slots.length-1?"خلصت هاليومين ✓":"التالي ←"}</button></div>`;
+ const qi=document.getElementById("q");if(qi){qi.addEventListener("input",e=>{st.q=e.target.value;save();const p=e.target.selectionStart;body();const n=document.getElementById("q");n.focus();n.setSelectionRange(p,p)})}
+ hydrate();
 }
-function text(){
- const P=mine(),L=[`🍽️ اختيارات ${document.querySelector(".hero h1").textContent}`];
- for(const d of DAYS){L.push("",`▪️ ${d.t}`);for(const [k,t] of d.slots)L.push(`${t}: ${P[k]||"—"}`)}
- return L.join("\n");
-}
+function text(b){return [`🍽️ ${D.title}`,`▪️ ${b.t}`,...b.slots.map(s=>`${s[1]}: ${val(s[0])||"—"}${appr(s[0])?" (معتمد)":""}`)].join("\n")}
 function bar(){
- document.querySelectorAll(".pill").forEach(b=>b.setAttribute("aria-pressed",b.dataset.who===st.who));
- const go=document.getElementById("go"),s=document.getElementById("stat");
- if(!st.who){go.setAttribute("aria-disabled","true");s.textContent="اختار اسمك فوق";return}
- const P=mine(),n=SLOTS.filter(x=>P[x[0]]).length;
- s.textContent=`${an(n)} من ${an(SLOTS.length)} خانة`;
+ const b=block(),go=document.getElementById("go"),s=document.getElementById("stat");
+ if(blockDone(b)){go.textContent="✓ معتمد";go.className="go done";go.setAttribute("aria-disabled","true");s.textContent=`${b.t}: كل شي معتمد، والتقرير جاهز`;return}
+ const open=b.slots.filter(x=>!appr(x[0])),n=open.filter(x=>st.pick[x[0]]).length;
+ go.className="go";go.textContent=`إرسال ${b.t}`;
+ s.textContent=`${an(n)} من ${an(open.length)} خانة مختارة`;
  go.setAttribute("aria-disabled",n?"false":"true");
- go.href="https://t.me/share/url?url="+encodeURIComponent(location.href.split("#")[0])+"&text="+encodeURIComponent(text());
+ go.href="https://t.me/share/url?url="+encodeURIComponent(location.href.split("#")[0])+"&text="+encodeURIComponent(text(b));
 }
-function render(){tabs();body();bar();hydrate()}
+function render(){folds();body();bar()}
+function hydrate(){document.querySelectorAll("img[data-n]").forEach(async im=>{const n=im.dataset.n;let u=D.fixed[n]||ICACHE[n];const q=D.queries[n];
+ if(!u&&q){try{const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=600&gsrsearch="+encodeURIComponent(q+" food filetype:bitmap"));const j=await r.json();const p=j.query&&Object.values(j.query.pages)[0];u=p&&p.imageinfo&&p.imageinfo[0].thumburl;if(u){ICACHE[n]=u;try{localStorage.setItem("img-cache",JSON.stringify(ICACHE))}catch(e){}}}catch(e){}}
+ if(u&&/^https:\/\//.test(u)){im.onerror=()=>{im.hidden=true;delete ICACHE[n]};im.src=u;im.hidden=false}})}
+
 document.addEventListener("click",e=>{
- const p=e.target.closest(".pill");if(p){st.who=p.dataset.who;save();render();return}
- if(e.target.closest(".nx")){if(cur<SLOTS.length-1){cur++;try{localStorage.setItem("menu-cur-"+WEEK,cur)}catch(x){}render();scrollTo({top:0})}else{document.getElementById("go").focus()}return}
- if(e.target.closest(".pv")){if(cur>0){cur--;try{localStorage.setItem("menu-cur-"+WEEK,cur)}catch(x){}render();scrollTo({top:0})}return}
+ const f=e.target.closest(".fold");if(f){st.b=f.dataset.b;st.q="";save();render();scrollTo({top:0});return}
+ const d=e.target.closest("[data-go]");if(d){st.i[st.b]=+d.dataset.go;st.q="";save();render();return}
+ const c=e.target.closest(".card");if(c&&!c.disabled&&!appr(c.dataset.k)){const k=c.dataset.k;st.pick[k]=st.pick[k]===c.dataset.v?undefined:c.dataset.v;if(!st.pick[k])delete st.pick[k];save();render();return}
+ const b=block(),i=st.i[b.id]||0;
+ if(e.target.closest(".nx")){if(i<b.slots.length-1){st.i[b.id]=i+1;st.q="";save();render();scrollTo({top:0})}else{const nb=D.blocks.find(x=>!blockDone(x)&&x.id!==b.id);document.getElementById("go").focus();if(nb&&blockDone(b)){st.b=nb.id;save();render()}}return}
+ if(e.target.closest(".pv")&&i>0){st.i[b.id]=i-1;st.q="";save();render();scrollTo({top:0})}
 });
-document.addEventListener("change",e=>{
- if(e.target.matches(".card input")&&st.who){mine()[e.target.name]=e.target.value;save();tabs();bar()}
-});
-document.getElementById("copy").addEventListener("click",async e=>{
- if(!st.who)return;try{await navigator.clipboard.writeText(text());e.target.textContent="انتسخ ✓"}catch(err){e.target.textContent="ما زبط"}setTimeout(()=>e.target.textContent="نسخ",2000);
-});
-render();
+function boot(data){
+ D=data;document.getElementById("ttl").textContent=D.title;document.getElementById("rule").textContent=D.rule||"";
+ st={b:(D.blocks.find(b=>!blockDone(b))||D.blocks[0]).id,i:{},pick:{},q:""};
+ try{const x=JSON.parse(localStorage.getItem("menu2-"+D.week)||"null");if(x&&x.pick)st=Object.assign(st,x,{q:""})}catch(e){}
+ for(const k in D.approved)delete st.pick[k];
+ for(const b of D.blocks)if(st.i[b.id]==null){const j=b.slots.findIndex(s=>!appr(s[0]));st.i[b.id]=j<0?0:j}
+ render();
 }
-fetch("data.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(boot).catch(()=>boot(JSON.parse(document.getElementById("menu-data").textContent)));
+fetch("data.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(boot).catch(()=>{document.getElementById("main").innerHTML='<div class="empty">ما قدرت حمّل المنيو، حدّث الصفحة</div>'});
 }
 </script>
 </body>
