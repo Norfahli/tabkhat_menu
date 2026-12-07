@@ -30,7 +30,7 @@
     "tag": ""
    },
    {
-    "name": "إنجليش مافن ببيض وجبنة وديك رومي",
+    "name": "بيض مخفوق بالجبنة والبصل الأخضر مع توست أسمر",
     "cuisine": "غربي",
     "protein": "بيض",
     "tag": ""
@@ -42,9 +42,21 @@
     "tag": ""
    },
    {
+    "name": "توست فرنسي بالقرفة مع زبادي يوناني",
+    "cuisine": "غربي",
+    "protein": "بيض",
+    "tag": ""
+   },
+   {
     "name": "رول تورتيلا بالتونة والبيض",
     "cuisine": "غربي",
     "protein": "سمك",
+    "tag": ""
+   },
+   {
+    "name": "إنجليش مافن ببيض وجبنة وديك رومي",
+    "cuisine": "غربي",
+    "protein": "ديك رومي",
     "tag": ""
    },
    {
@@ -75,6 +87,12 @@
     "name": "تشلبر: بيض مسلوق على لبن بالتوم",
     "cuisine": "تركي",
     "protein": "بيض",
+    "tag": ""
+   },
+   {
+    "name": "سجق تركي مع بيض (سوجوكلو يومورتا)",
+    "cuisine": "تركي",
+    "protein": "لحمة",
     "tag": ""
    },
    {
@@ -128,7 +146,7 @@
    {
     "name": "صحن بروتين: بيض وجبنة وديك رومي وخضار",
     "cuisine": "صحي",
-    "protein": "بيض",
+    "protein": "ديك رومي",
     "tag": ""
    },
    {
@@ -136,24 +154,6 @@
     "cuisine": "مكسيكي",
     "protein": "بيض",
     "tag": "ما جربناها"
-   },
-   {
-    "name": "بيض مخفوق بالجبنة والبصل الأخضر مع توست",
-    "cuisine": "غربي",
-    "protein": "بيض",
-    "tag": "جديد"
-   },
-   {
-    "name": "توست فرنسي بالقرفة مع زبادي",
-    "cuisine": "غربي",
-    "protein": "بيض",
-    "tag": "جديد"
-   },
-   {
-    "name": "سجق تركي مع بيض",
-    "cuisine": "تركي",
-    "protein": "بيض",
-    "tag": "جديد"
    }
   ],
   "FISH": [
@@ -168,54 +168,6 @@
     "cuisine": "يوناني",
     "protein": "سمك",
     "tag": ""
-   },
-   {
-    "name": "هامور مشوي بصوص الليمون الخفيف",
-    "cuisine": "غربي",
-    "protein": "سمك",
-    "tag": "جديد"
-   },
-   {
-    "name": "سلمون مشوي بالعسل والخردل",
-    "cuisine": "غربي",
-    "protein": "سمك",
-    "tag": "جديد"
-   },
-   {
-    "name": "فيليه سمك بقشرة الأعشاب بالفرن",
-    "cuisine": "غربي",
-    "protein": "سمك",
-    "tag": "جديد"
-   },
-   {
-    "name": "سمك بالصلصة الإيطالية (أكوا بازا)",
-    "cuisine": "إيطالي",
-    "protein": "سمك",
-    "tag": "جديد"
-   },
-   {
-    "name": "بلطي بالفرن بالليمون والأعشاب",
-    "cuisine": "إيطالي",
-    "protein": "سمك",
-    "tag": "جديد"
-   },
-   {
-    "name": "سمك بالليمون والكزبرة",
-    "cuisine": "مكسيكي",
-    "protein": "سمك",
-    "tag": "جديد"
-   },
-   {
-    "name": "دنيس كامل بالفرن بالليمون والأعشاب",
-    "cuisine": "يوناني",
-    "protein": "سمك",
-    "tag": "جديد"
-   },
-   {
-    "name": "سمك تندوري بالفرن",
-    "cuisine": "هندي",
-    "protein": "سمك",
-    "tag": "جديد"
    }
   ],
   "CH_MAIN": [
@@ -436,6 +388,48 @@
     "cuisine": "صيني",
     "protein": "دجاج",
     "tag": ""
+   },
+   {
+    "name": "سلطة تونة بالخضار والليمون",
+    "cuisine": "غربي",
+    "protein": "سمك",
+    "tag": "بيمشي مع أي غدا"
+   },
+   {
+    "name": "سلطة نيسواز بالتونة والبيض",
+    "cuisine": "غربي",
+    "protein": "سمك",
+    "tag": "بيمشي مع أي غدا"
+   },
+   {
+    "name": "لفائف خس بالتونة",
+    "cuisine": "غربي",
+    "protein": "سمك",
+    "tag": "بيمشي مع أي غدا"
+   },
+   {
+    "name": "رول تورتيلا بالديك الرومي والخضار",
+    "cuisine": "مكسيكي",
+    "protein": "ديك رومي",
+    "tag": "بيمشي مع أي غدا"
+   },
+   {
+    "name": "سلطة يونانية بالحلوم المشوي",
+    "cuisine": "يوناني",
+    "protein": "جبنة",
+    "tag": "بيمشي مع أي غدا"
+   },
+   {
+    "name": "بول رز وسلمون",
+    "cuisine": "ياباني",
+    "protein": "سمك",
+    "tag": "بيمشي مع أي غدا"
+   },
+   {
+    "name": "بوكي بول تونة مع رز",
+    "cuisine": "ياباني",
+    "protein": "سمك",
+    "tag": "بيمشي مع أي غدا"
    }
   ],
   "MEAT_MAIN": [
@@ -556,126 +550,120 @@
     "tag": ""
    },
    {
-    "name": "رول ستيك بالخس وصوص الزبادي",
+    "name": "سلطة تونة بالخضار والليمون",
     "cuisine": "غربي",
-    "protein": "لحمة",
-    "tag": "جديد"
+    "protein": "سمك",
+    "tag": "بيمشي مع أي غدا"
    },
    {
-    "name": "سلطة ستيك",
+    "name": "سلطة نيسواز بالتونة والبيض",
     "cuisine": "غربي",
-    "protein": "لحمة",
-    "tag": "جديد"
+    "protein": "سمك",
+    "tag": "بيمشي مع أي غدا"
    },
    {
-    "name": "كساديا لحم",
+    "name": "لفائف خس بالتونة",
+    "cuisine": "غربي",
+    "protein": "سمك",
+    "tag": "بيمشي مع أي غدا"
+   },
+   {
+    "name": "رول تورتيلا بالديك الرومي والخضار",
     "cuisine": "مكسيكي",
-    "protein": "لحمة",
-    "tag": "جديد"
+    "protein": "ديك رومي",
+    "tag": "بيمشي مع أي غدا"
    },
    {
-    "name": "سلطة تاكو باللحمة",
-    "cuisine": "مكسيكي",
-    "protein": "لحمة",
-    "tag": "جديد"
-   },
-   {
-    "name": "بيتا يونانية باللحمة والتزاتزيكي",
+    "name": "سلطة يونانية بالحلوم المشوي",
     "cuisine": "يوناني",
-    "protein": "لحمة",
-    "tag": "جديد"
+    "protein": "جبنة",
+    "tag": "بيمشي مع أي غدا"
    },
    {
-    "name": "صحن لحمة مشوية مع سلطة يونانية",
-    "cuisine": "يوناني",
-    "protein": "لحمة",
-    "tag": "جديد"
+    "name": "بول رز وسلمون",
+    "cuisine": "ياباني",
+    "protein": "سمك",
+    "tag": "بيمشي مع أي غدا"
    },
    {
-    "name": "كفتة لحمة مشوية بالفرن مع سلطة وزبادي",
-    "cuisine": "تركي",
-    "protein": "لحمة",
-    "tag": "جديد"
-   },
-   {
-    "name": "شيش كباب لحم مع سلطة",
-    "cuisine": "تركي",
-    "protein": "لحمة",
-    "tag": "جديد"
+    "name": "بوكي بول تونة مع رز",
+    "cuisine": "ياباني",
+    "protein": "سمك",
+    "tag": "بيمشي مع أي غدا"
    }
   ],
   "SAL": [
    {
     "name": "جرجير بالليمون",
     "cuisine": "غربي",
-    "protein": "",
+    "protein": "خضار",
     "tag": ""
    },
    {
     "name": "سلطة ذرة مكسيكية",
     "cuisine": "مكسيكي",
-    "protein": "",
-    "tag": ""
-   },
-   {
-    "name": "سلطة يونانية",
-    "cuisine": "يوناني",
-    "protein": "",
+    "protein": "خضار",
     "tag": ""
    },
    {
     "name": "سيزر خفيفة",
     "cuisine": "غربي",
-    "protein": "",
-    "tag": ""
+    "protein": "خضار",
+    "tag": "ما جربناها"
    },
    {
     "name": "سلطة كوب",
     "cuisine": "غربي",
-    "protein": "",
-    "tag": ""
+    "protein": "خضار",
+    "tag": "ما جربناها"
    },
    {
     "name": "سلطة خضرا بالليمون",
     "cuisine": "غربي",
-    "protein": "",
-    "tag": ""
-   },
-   {
-    "name": "سلطة تركية بالبندورة والبقدونس",
-    "cuisine": "تركي",
-    "protein": "",
-    "tag": ""
-   },
-   {
-    "name": "سلطة خيار بالزبادي (جاجيك)",
-    "cuisine": "تركي",
-    "protein": "",
-    "tag": ""
+    "protein": "خضار",
+    "tag": "ما جربناها"
    },
    {
     "name": "كول سلو خفيف بالزبادي",
     "cuisine": "غربي",
-    "protein": "",
-    "tag": ""
-   },
-   {
-    "name": "سلطة أفوكادو وبندورة",
-    "cuisine": "مكسيكي",
-    "protein": "",
-    "tag": ""
+    "protein": "خضار",
+    "tag": "ما جربناها"
    },
    {
     "name": "سلطة خس وخيار بالليمون والنعناع",
     "cuisine": "غربي",
-    "protein": "",
-    "tag": ""
+    "protein": "خضار",
+    "tag": "ما جربناها"
+   },
+   {
+    "name": "سلطة أفوكادو وبندورة",
+    "cuisine": "مكسيكي",
+    "protein": "خضار",
+    "tag": "ما جربناها"
    },
    {
     "name": "سلطة فاصولياء مكسيكية",
     "cuisine": "مكسيكي",
-    "protein": "",
-    "tag": ""
+    "protein": "خضار",
+    "tag": "ما جربناها"
+   },
+   {
+    "name": "سلطة يونانية",
+    "cuisine": "يوناني",
+    "protein": "خضار",
+    "tag": "ما جربناها"
+   },
+   {
+    "name": "سلطة تركية بالبندورة والبقدونس",
+    "cuisine": "تركي",
+    "protein": "خضار",
+    "tag": "ما جربناها"
+   },
+   {
+    "name": "سلطة خيار بالزبادي (جاجيك)",
+    "cuisine": "تركي",
+    "protein": "خضار",
+    "tag": "ما جربناها"
    }
   ]
  },
@@ -1022,7 +1010,67 @@
   "تشلبر: بيض مسلوق على لبن بالتوم": "https://images.unsplash.com/photo-1762638896659-71c459861a45?auto=format&fit=crop&w=600&q=70",
   "سجق تركي مع بيض": "https://images.unsplash.com/photo-1769706722493-36e1f9f6dc10?auto=format&fit=crop&w=600&q=70",
   "بوريك جبنة بالفرن مع بيض مسلوق": "https://images.pexels.com/photos/38356213/pexels-photo-38356213.jpeg?auto=compress&cs=tinysrgb&w=600",
-  "إنجليش مافن ببيض وجبنة وديك رومي": "https://images.unsplash.com/photo-1767425315674-26de4751638f?auto=format&fit=crop&w=600&q=70"
+  "إنجليش مافن ببيض وجبنة وديك رومي": "https://images.unsplash.com/photo-1767425315674-26de4751638f?auto=format&fit=crop&w=600&q=70",
+  "سلطة كابريزي مع بيضة عيون وأفوكادو": "https://images.pexels.com/photos/39413228/pexels-photo-39413228.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "صحن بيض وجبنة ولبن مع خبز وبندورة": "https://images.pexels.com/photos/36518848/pexels-photo-36518848.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "بيض عيون مع أفوكادو وخضار": "https://images.pexels.com/photos/11121828/pexels-photo-11121828.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "ساندويش أفوكادو وتونة وبيض": "https://images.pexels.com/photos/4491395/pexels-photo-4491395.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "بيض عيون مع جرجير وخضار": "https://images.pexels.com/photos/13689979/pexels-photo-13689979.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "زبدية فطور بيض وأفوكادو": "https://images.pexels.com/photos/33376829/pexels-photo-33376829.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "صحن جبنة وبيض مسلوق وجوز وتوت": "https://images.pexels.com/photos/5605632/pexels-photo-5605632.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "فطور مكسيكي: بيض مخفوق مع فاصولياء وتورتيلا": "https://images.pexels.com/photos/28525191/pexels-photo-28525191.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "توست بيضة عيون مع خضرا": "https://images.pexels.com/photos/39852875/pexels-photo-39852875.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "فطور بيض ونقانق دجاج مع توست أسمر": "https://images.pexels.com/photos/12824422/pexels-photo-12824422.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "صدر دجاج مشوي مع بطاطا وسلطة": "https://images.pexels.com/photos/15532964/pexels-photo-15532964.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "ستيك لحم مع رز وبطاطا": "https://images.pexels.com/photos/26860289/pexels-photo-26860289.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "دجاج مشوي مع خضار وفيتا": "https://images.pexels.com/photos/2442900/pexels-photo-2442900.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "لحم مشوي مع فليفلة وبندورة بالمقلاة": "https://images.pexels.com/photos/36934956/pexels-photo-36934956.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "دجاج بالفرن مع جزر وبندورة مشوية": "https://images.pexels.com/photos/13289926/pexels-photo-13289926.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "لحم بالفرن مع خضار مشوية": "https://images.pexels.com/photos/17205235/pexels-photo-17205235.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "دجاج مع رز بري وفطر": "https://images.pexels.com/photos/6111928/pexels-photo-6111928.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "شرائح لحم بالأعشاب والصوص مع رز بري": "https://images.pexels.com/photos/299347/pexels-photo-299347.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "دجاج مشوي مع هليون وبندورة": "https://images.pexels.com/photos/2418486/pexels-photo-2418486.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "فيليه لحم مع بطاطا غراتان خفيفة": "https://images.pexels.com/photos/13322847/pexels-photo-13322847.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "ستير فراي دجاج بالخضار مع رز": "https://images.pexels.com/photos/13065209/pexels-photo-13065209.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "ستير فراي لحم بالخضار مع رز": "https://images.pexels.com/photos/20500494/pexels-photo-20500494.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "دجاج بالصويا والسمسم مع رز": "https://images.pexels.com/photos/13294530/pexels-photo-13294530.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "لحم بالصويا والسمسم مع رز": "https://images.pexels.com/photos/15059719/pexels-photo-15059719.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "نودلز دجاج بالسمسم": "https://images.pexels.com/photos/39303250/pexels-photo-39303250.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "زبدية رز كورية باللحمة": "https://images.pexels.com/photos/6364096/pexels-photo-6364096.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "دجاج تندوري بالفرن مع رز": "https://images.pexels.com/photos/36097084/pexels-photo-36097084.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "سيخ كباب هندي بالفرن مع رز": "https://images.pexels.com/photos/38579060/pexels-photo-38579060.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "مانتي دجاج باللبن": "https://images.pexels.com/photos/37206712/pexels-photo-37206712.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "مانتي لحمة باللبن": "https://images.pexels.com/photos/37206712/pexels-photo-37206712.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "بيدا تركية بالدجاج": "https://images.pexels.com/photos/5639365/pexels-photo-5639365.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "بيدا تركية باللحمة المفرومة": "https://images.pexels.com/photos/5639365/pexels-photo-5639365.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "سباغيتي بصلصة الدجاج المفروم": "https://images.pexels.com/photos/6287496/pexels-photo-6287496.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "سباغيتي بولونيز": "https://images.pexels.com/photos/10067951/pexels-photo-10067951.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "دجاج بالفليفلة والبصل": "https://images.pexels.com/photos/32371267/pexels-photo-32371267.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "ستيك لحم بالفليفلة والبصل": "https://images.pexels.com/photos/37723419/pexels-photo-37723419.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "صحن جيرو دجاج مع سلطة وبطاطا": "https://images.pexels.com/photos/37964348/pexels-photo-37964348.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "صحن جيرو لحم مع سلطة وبطاطا": "https://images.pexels.com/photos/38150502/pexels-photo-38150502.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "صدر دجاج مشوي مع خضار طازة": "https://images.pexels.com/photos/1247677/pexels-photo-1247677.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "سلطة دجاج بالسمسم والليمون": "https://images.pexels.com/photos/1860205/pexels-photo-1860205.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "سلطة نودلز بالدجاج والزيتون والبندورة": "https://images.pexels.com/photos/28752808/pexels-photo-28752808.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "بوكي بول دجاج بالسمسم والأفوكادو": "https://images.pexels.com/photos/38594621/pexels-photo-38594621.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "سلطة داكوس يونانية بالفيتا": "https://images.pexels.com/photos/726001/pexels-photo-726001.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "صحن يوناني خفيف: دجاج مشوي وتزاتزيكي وسلطة": "https://images.pexels.com/photos/39412326/pexels-photo-39412326.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "تاكو لحمة بالغواكامولي والصلصة": "https://images.pexels.com/photos/38932103/pexels-photo-38932103.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "صحن لحمة مشوية مع سلطات متوسطية": "https://images.pexels.com/photos/36984961/pexels-photo-36984961.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "ستير فراي دجاج وجزر خفيف": "https://images.pexels.com/photos/15059717/pexels-photo-15059717.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "بيض مسلوق مع سلطة أفوكادو وجرجير": "https://images.pexels.com/photos/13689977/pexels-photo-13689977.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "بيض مخفوق بالجبنة والبصل الأخضر مع توست أسمر": "https://images.unsplash.com/photo-1733105666420-729679827ba1?auto=format&fit=crop&w=600&q=70",
+  "سجق تركي مع بيض (سوجوكلو يومورتا)": "https://images.unsplash.com/photo-1769706722493-36e1f9f6dc10?auto=format&fit=crop&w=600&q=70",
+  "توست فرنسي بالقرفة مع زبادي يوناني": "https://images.pexels.com/photos/10232459/pexels-photo-10232459.jpeg?auto=compress&cs=tinysrgb&w=600"
+ },
+ "hidden": {
+  "BF": 8,
+  "FISH": 2,
+  "CH_MAIN": 4,
+  "CH_DIN": 9,
+  "MEAT_MAIN": 9,
+  "MEAT_DIN": 5,
+  "SAL": 0
  },
  "queries": {
   "منمن تركي": "menemen dish",

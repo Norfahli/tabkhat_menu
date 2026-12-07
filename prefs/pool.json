@@ -2,6 +2,134 @@
  "updated": "2026-12-07",
  "pool": [
   {
+   "meal": "غدا",
+   "name": "هامور مشوي بصوص الليمون الخفيف",
+   "cuisine": "غربي",
+   "protein": "سمك",
+   "img": "https://images.unsplash.com/photo-1763867641066-cd26a5f11105?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "غدا",
+   "name": "سلمون مشوي بالعسل والخردل",
+   "cuisine": "غربي",
+   "protein": "سمك",
+   "img": "https://images.unsplash.com/photo-1771384552858-feb0574f958d?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "غدا",
+   "name": "فيليه سمك بقشرة الأعشاب بالفرن",
+   "cuisine": "غربي",
+   "protein": "سمك",
+   "img": "https://images.unsplash.com/photo-1676300185165-3f543c1fcb72?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "غدا",
+   "name": "سمك بالصلصة الإيطالية (أكوا بازا)",
+   "cuisine": "إيطالي",
+   "protein": "سمك",
+   "img": "https://images.unsplash.com/photo-1776097633704-6666ffafc58d?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "غدا",
+   "name": "سمك تندوري بالفرن",
+   "cuisine": "هندي",
+   "protein": "سمك",
+   "img": "https://images.unsplash.com/photo-1725393325387-07f0d4951528?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "غدا",
+   "name": "دنيس كامل بالفرن بالليمون والأعشاب",
+   "cuisine": "يوناني",
+   "protein": "سمك",
+   "img": "https://images.unsplash.com/photo-1644784643137-b9073dd262f6?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "غدا",
+   "name": "بلطي بالفرن بالليمون والأعشاب",
+   "cuisine": "إيطالي",
+   "protein": "سمك",
+   "img": "https://images.unsplash.com/photo-1665401015549-712c0dc5ef85?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "غدا",
+   "name": "سمك بالليمون والكزبرة",
+   "cuisine": "مكسيكي",
+   "protein": "سمك",
+   "img": "https://images.unsplash.com/photo-1765265432611-17d3f2da2d5d?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "عشا",
+   "name": "بيتا يونانية باللحمة والتزاتزيكي",
+   "cuisine": "يوناني",
+   "protein": "لحمة",
+   "img": "https://images.unsplash.com/photo-1745126009946-1b35b1a16fec?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "عشا",
+   "name": "كفتة لحمة مشوية بالفرن مع سلطة وزبادي",
+   "cuisine": "تركي",
+   "protein": "لحمة",
+   "img": "https://images.pexels.com/photos/20739336/pexels-photo-20739336.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
+  },
+  {
+   "meal": "عشا",
+   "name": "رول ستيك بالخس وصوص الزبادي",
+   "cuisine": "غربي",
+   "protein": "لحمة",
+   "img": "https://images.unsplash.com/photo-1719282431987-2382e77e5a1b?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "عشا",
+   "name": "شيش كباب لحم مع سلطة",
+   "cuisine": "تركي",
+   "protein": "لحمة",
+   "img": "https://images.pexels.com/photos/25463404/pexels-photo-25463404.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
+  },
+  {
+   "meal": "عشا",
+   "name": "صحن لحمة مشوية مع سلطة يونانية",
+   "cuisine": "يوناني",
+   "protein": "لحمة",
+   "img": "https://images.unsplash.com/photo-1683315445782-48b2459c234d?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "عشا",
+   "name": "سلطة ستيك",
+   "cuisine": "غربي",
+   "protein": "لحمة",
+   "img": "https://images.unsplash.com/photo-1683315445555-ffe780c7a585?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "عشا",
+   "name": "كساديا لحم",
+   "cuisine": "مكسيكي",
+   "protein": "لحمة",
+   "img": "https://images.unsplash.com/photo-1719957770167-bb66133ba808?auto=format&fit=crop&w=600&q=70",
+   "prep": 0
+  },
+  {
+   "meal": "عشا",
+   "name": "سلطة تاكو باللحمة",
+   "cuisine": "مكسيكي",
+   "protein": "لحمة",
+   "img": "",
+   "prep": 0
+  },
+  {
    "meal": "فطور",
    "name": "سلطة كابريزي مع بيضة عيون وأفوكادو",
    "cuisine": "إيطالي",
@@ -86,266 +214,304 @@
    "name": "صدر دجاج مشوي مع بطاطا وسلطة",
    "cuisine": "غربي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/15532964/pexels-photo-15532964.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/15532964/pexels-photo-15532964.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "ستيك لحم مع رز وبطاطا",
    "cuisine": "غربي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/26860289/pexels-photo-26860289.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/26860289/pexels-photo-26860289.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "دجاج مشوي مع خضار وفيتا",
    "cuisine": "يوناني",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/2442900/pexels-photo-2442900.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/2442900/pexels-photo-2442900.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "لحم مشوي مع فليفلة وبندورة بالمقلاة",
    "cuisine": "مكسيكي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/36934956/pexels-photo-36934956.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/36934956/pexels-photo-36934956.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "دجاج بالفرن مع جزر وبندورة مشوية",
    "cuisine": "غربي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/13289926/pexels-photo-13289926.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/13289926/pexels-photo-13289926.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "لحم بالفرن مع خضار مشوية",
    "cuisine": "غربي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/17205235/pexels-photo-17205235.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/17205235/pexels-photo-17205235.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "دجاج مع رز بري وفطر",
    "cuisine": "غربي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/6111928/pexels-photo-6111928.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/6111928/pexels-photo-6111928.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "شرائح لحم بالأعشاب والصوص مع رز بري",
    "cuisine": "غربي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/299347/pexels-photo-299347.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/299347/pexels-photo-299347.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "دجاج مشوي مع هليون وبندورة",
    "cuisine": "غربي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/2418486/pexels-photo-2418486.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/2418486/pexels-photo-2418486.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "فيليه لحم مع بطاطا غراتان خفيفة",
    "cuisine": "غربي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/13322847/pexels-photo-13322847.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/13322847/pexels-photo-13322847.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "ستير فراي دجاج بالخضار مع رز",
    "cuisine": "صيني",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/13065209/pexels-photo-13065209.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/13065209/pexels-photo-13065209.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "ستير فراي لحم بالخضار مع رز",
    "cuisine": "صيني",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/20500494/pexels-photo-20500494.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/20500494/pexels-photo-20500494.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "دجاج بالصويا والسمسم مع رز",
    "cuisine": "صيني",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/13294530/pexels-photo-13294530.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/13294530/pexels-photo-13294530.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "لحم بالصويا والسمسم مع رز",
    "cuisine": "صيني",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/15059719/pexels-photo-15059719.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/15059719/pexels-photo-15059719.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "نودلز دجاج بالسمسم",
    "cuisine": "صيني",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/39303250/pexels-photo-39303250.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/39303250/pexels-photo-39303250.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "زبدية رز كورية باللحمة",
    "cuisine": "ياباني",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/6364096/pexels-photo-6364096.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/6364096/pexels-photo-6364096.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "دجاج تندوري بالفرن مع رز",
    "cuisine": "هندي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/36097084/pexels-photo-36097084.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/36097084/pexels-photo-36097084.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "سيخ كباب هندي بالفرن مع رز",
    "cuisine": "هندي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/38579060/pexels-photo-38579060.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/38579060/pexels-photo-38579060.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "مانتي دجاج باللبن",
    "cuisine": "تركي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/37206712/pexels-photo-37206712.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/37206712/pexels-photo-37206712.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "مانتي لحمة باللبن",
    "cuisine": "تركي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/37206712/pexels-photo-37206712.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/37206712/pexels-photo-37206712.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "بيدا تركية بالدجاج",
    "cuisine": "تركي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/5639365/pexels-photo-5639365.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/5639365/pexels-photo-5639365.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "بيدا تركية باللحمة المفرومة",
    "cuisine": "تركي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/5639365/pexels-photo-5639365.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/5639365/pexels-photo-5639365.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "سباغيتي بصلصة الدجاج المفروم",
    "cuisine": "إيطالي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/6287496/pexels-photo-6287496.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/6287496/pexels-photo-6287496.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "سباغيتي بولونيز",
    "cuisine": "إيطالي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/10067951/pexels-photo-10067951.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/10067951/pexels-photo-10067951.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "دجاج بالفليفلة والبصل",
    "cuisine": "مكسيكي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/32371267/pexels-photo-32371267.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/32371267/pexels-photo-32371267.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "ستيك لحم بالفليفلة والبصل",
    "cuisine": "غربي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/37723419/pexels-photo-37723419.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/37723419/pexels-photo-37723419.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "صحن جيرو دجاج مع سلطة وبطاطا",
    "cuisine": "يوناني",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/37964348/pexels-photo-37964348.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/37964348/pexels-photo-37964348.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "غدا",
    "name": "صحن جيرو لحم مع سلطة وبطاطا",
    "cuisine": "يوناني",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/38150502/pexels-photo-38150502.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/38150502/pexels-photo-38150502.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "عشا",
    "name": "صدر دجاج مشوي مع خضار طازة",
    "cuisine": "غربي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/1247677/pexels-photo-1247677.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/1247677/pexels-photo-1247677.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "عشا",
    "name": "سلطة دجاج بالسمسم والليمون",
    "cuisine": "صيني",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/1860205/pexels-photo-1860205.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/1860205/pexels-photo-1860205.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "عشا",
    "name": "سلطة نودلز بالدجاج والزيتون والبندورة",
    "cuisine": "إيطالي",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/28752808/pexels-photo-28752808.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/28752808/pexels-photo-28752808.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "عشا",
    "name": "بوكي بول دجاج بالسمسم والأفوكادو",
    "cuisine": "ياباني",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/38594621/pexels-photo-38594621.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/38594621/pexels-photo-38594621.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "عشا",
    "name": "سلطة داكوس يونانية بالفيتا",
    "cuisine": "يوناني",
    "protein": "جبنة",
-   "img": "https://images.pexels.com/photos/726001/pexels-photo-726001.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/726001/pexels-photo-726001.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "عشا",
    "name": "صحن يوناني خفيف: دجاج مشوي وتزاتزيكي وسلطة",
    "cuisine": "يوناني",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/39412326/pexels-photo-39412326.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/39412326/pexels-photo-39412326.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "عشا",
    "name": "تاكو لحمة بالغواكامولي والصلصة",
    "cuisine": "مكسيكي",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/38932103/pexels-photo-38932103.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/38932103/pexels-photo-38932103.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "عشا",
    "name": "صحن لحمة مشوية مع سلطات متوسطية",
    "cuisine": "يوناني",
    "protein": "لحمة",
-   "img": "https://images.pexels.com/photos/36984961/pexels-photo-36984961.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/36984961/pexels-photo-36984961.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "عشا",
    "name": "ستير فراي دجاج وجزر خفيف",
    "cuisine": "صيني",
    "protein": "دجاج",
-   "img": "https://images.pexels.com/photos/15059717/pexels-photo-15059717.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/15059717/pexels-photo-15059717.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   },
   {
    "meal": "عشا",
    "name": "بيض مسلوق مع سلطة أفوكادو وجرجير",
    "cuisine": "غربي",
    "protein": "بيض",
-   "img": "https://images.pexels.com/photos/13689977/pexels-photo-13689977.jpeg?auto=compress&cs=tinysrgb&w=600"
+   "img": "https://images.pexels.com/photos/13689977/pexels-photo-13689977.jpeg?auto=compress&cs=tinysrgb&w=600",
+   "prep": 0
   }
  ]
 }

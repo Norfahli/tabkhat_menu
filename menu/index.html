@@ -68,6 +68,7 @@ button{cursor:pointer}
 .legend span{display:flex;align-items:center;gap:5px}.legend .hd{position:static;display:inline-block;border:0;box-shadow:none;width:10px;height:10px}
 .card.cap{opacity:.38}.card.cap .ct:after{content:" · في وحدة تقيلة بهاليومين"}
 .home{display:inline-block;color:#fbf6ee;opacity:.85;font-size:12.5px;text-decoration:none;margin-bottom:2px}
+.hid{font-size:11.5px;color:var(--mut);margin:2px 0 4px}
 </style>
 </head>
 <body>
@@ -138,6 +139,7 @@ main{padding-top:12px}
 
 <script src="../img.js?v=3"></script>
 <script>
+const an=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 {
 const NONE="بدي خيارات جديدة";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -172,7 +174,7 @@ function body(){
  document.getElementById("main").innerHTML=`${rep&&blockDone(b)?`<a class="rep" href="../${rep}">📄 افتح تقرير الطبخ لهاليومين</a>`:""}<div class="prog"><span class="lbl">${an(i+1)} من ${an(b.slots.length)}</span><div class="dots">${dots}</div></div>
  <section class="slot"><h2>${esc(t)}</h2>${sub?`<div class="sub">${esc(sub)}</div>`:""}
  ${lock?`<div class="locked">✓ معتمد: ${esc(lock)}</div>`:`<div class="search"><input id="q" type="search" placeholder="ابحث عن أكلة أو مطبخ…" value="${esc(q)}" aria-label="بحث"></div>`}
- <div class="legend"><span><i class="hd g"></i>خفيف</span><span><i class="hd y"></i>معتدل</span><span><i class="hd r"></i>تقيل، وحدة بس بكل يومين</span></div>
+ ${(D.hidden||{})[slot[3]]?`<div class="hid">+ ${an((D.hidden||{})[slot[3]])} أصناف شامية مخفية لحد ٧ كانون الثاني</div>`:""}<div class="legend"><span><i class="hd g"></i>خفيف</span><span><i class="hd y"></i>معتدل</span><span><i class="hd r"></i>تقيل، وحدة بس بكل يومين</span></div>
  ${lun&&!lock?`<div class="sub">الأكلات اللي بتمشي مع «${esc(lun.name)}» طالعة أول</div>`:""}
  <div class="grid">${shown.map(o=>{const on=val(k)===o.name;return `<button class="card${lock&&on?" appr":""}${!lock&&!on&&H(o.name)==="r"&&redsIn(b,k)?" cap":""}" data-k="${k}" data-v="${esc(o.name)}" aria-pressed="${on}" ${(lock&&!on)||(!lock&&!on&&H(o.name)==="r"&&redsIn(b,k))?"disabled":""}><div class="ph">${esc(o.cuisine)}<span class="hd ${H(o.name)}"></span><img data-n="${esc(o.name)}" alt="" hidden loading="lazy"></div>${o.tag?`<span class="tg">${esc(o.tag)}</span>`:""}${lun&&o.cuisine===lun.cuisine?'<span class="mt">بيمشي مع الغدا</span>':""}<div class="nm">${esc(o.name)}</div><div class="ct">${esc(o.cuisine)}</div></button>`}).join("")}
  ${lock?"":`<button class="card none" data-k="${k}" data-v="${NONE}" aria-pressed="${val(k)===NONE}"><div class="ph">ما في شي بيعجبني<br>بدي خيارات جديدة</div></button>`}</div>
