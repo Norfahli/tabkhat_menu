@@ -62,6 +62,11 @@ button{cursor:pointer}
 .card .ct{display:block;font-size:9.5px!important;padding:0 1px!important;height:1.5em;overflow:hidden;width:var(--cw)}
 .card .tg,.card .mt{font-size:9px!important;padding:0 4px!important}
 .card[aria-pressed=true]::after{width:22px!important;height:22px!important;top:5px!important;font-size:12px}
+.hd{position:absolute;bottom:6px;inset-inline-start:6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;z-index:2;box-shadow:0 0 0 1px #0003}
+.hd.g{background:#4caf50}.hd.y{background:#f2b632}.hd.r{background:#e2523d}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin:4px 0 10px}
+.legend span{display:flex;align-items:center;gap:5px}.legend .hd{position:static;display:inline-block;border:0;box-shadow:none;width:10px;height:10px}
+.card.cap{opacity:.38}.card.cap .ct:after{content:" · في وحدة تقيلة بهاليومين"}
 </style>
 </head>
 <body>
@@ -155,6 +160,8 @@ function folds(){
  document.getElementById("folds").innerHTML=D.blocks.map(b=>{const n=b.slots.filter(s=>val(s[0])).length,done=blockDone(b);
   return `<button class="fold${done?" done":""}" role="tab" data-b="${b.id}" aria-selected="${st.b===b.id}">${esc(b.t)}<small>${done?"✓ معتمد، التقرير جاهز":an(n)+" من "+an(b.slots.length)}</small></button>`}).join("");
 }
+function H(n){const h=D.health||{};return (h.r||[]).includes(n)?"r":(h.g||[]).includes(n)?"g":"y"}
+function redsIn(b,except){return b.slots.filter(s=>s[0]!==except).map(s=>val(s[0])).filter(v=>v&&H(v)==="r").length}
 function body(){
  const b=block(),slot=b.slots[st.i[b.id]||0],[k,t,sub]=slot,i=st.i[b.id]||0,lock=appr(k);
  const {opts,lun}=options(slot),q=(st.q||"").trim();
@@ -164,8 +171,9 @@ function body(){
  document.getElementById("main").innerHTML=`${rep&&blockDone(b)?`<a class="rep" href="${rep}">📄 افتح تقرير الطبخ لهاليومين</a>`:""}<div class="prog"><span class="lbl">${an(i+1)} من ${an(b.slots.length)}</span><div class="dots">${dots}</div></div>
  <section class="slot"><h2>${esc(t)}</h2>${sub?`<div class="sub">${esc(sub)}</div>`:""}
  ${lock?`<div class="locked">✓ معتمد: ${esc(lock)}</div>`:`<div class="search"><input id="q" type="search" placeholder="ابحث عن أكلة أو مطبخ…" value="${esc(q)}" aria-label="بحث"></div>`}
+ <div class="legend"><span><i class="hd g"></i>خفيف</span><span><i class="hd y"></i>معتدل</span><span><i class="hd r"></i>تقيل، وحدة بس بكل يومين</span></div>
  ${lun&&!lock?`<div class="sub">الأكلات اللي بتمشي مع «${esc(lun.name)}» طالعة أول</div>`:""}
- <div class="grid">${shown.map(o=>{const on=val(k)===o.name;return `<button class="card${lock&&on?" appr":""}" data-k="${k}" data-v="${esc(o.name)}" aria-pressed="${on}" ${lock&&!on?"disabled":""}><div class="ph">${esc(o.cuisine)}<img data-n="${esc(o.name)}" alt="" hidden loading="lazy"></div>${o.tag?`<span class="tg">${esc(o.tag)}</span>`:""}${lun&&o.cuisine===lun.cuisine?'<span class="mt">بيمشي مع الغدا</span>':""}<div class="nm">${esc(o.name)}</div><div class="ct">${esc(o.cuisine)}</div></button>`}).join("")}
+ <div class="grid">${shown.map(o=>{const on=val(k)===o.name;return `<button class="card${lock&&on?" appr":""}${!lock&&!on&&H(o.name)==="r"&&redsIn(b,k)?" cap":""}" data-k="${k}" data-v="${esc(o.name)}" aria-pressed="${on}" ${(lock&&!on)||(!lock&&!on&&H(o.name)==="r"&&redsIn(b,k))?"disabled":""}><div class="ph">${esc(o.cuisine)}<span class="hd ${H(o.name)}"></span><img data-n="${esc(o.name)}" alt="" hidden loading="lazy"></div>${o.tag?`<span class="tg">${esc(o.tag)}</span>`:""}${lun&&o.cuisine===lun.cuisine?'<span class="mt">بيمشي مع الغدا</span>':""}<div class="nm">${esc(o.name)}</div><div class="ct">${esc(o.cuisine)}</div></button>`}).join("")}
  ${lock?"":`<button class="card none" data-k="${k}" data-v="${NONE}" aria-pressed="${val(k)===NONE}"><div class="ph">ما في شي بيعجبني<br>بدي خيارات جديدة</div></button>`}</div>
  ${shown.length||lock?"":`<div class="empty">ما في نتيجة للبحث</div>`}</section>
  <div class="nav"><button class="pv" ${i===0?"disabled":""}>→ السابق</button><button class="nx">${i===b.slots.length-1?"خلصت هاليومين ✓":"التالي ←"}</button></div>`;

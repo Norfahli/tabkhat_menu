@@ -61,6 +61,8 @@ label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transpa
 .ing li{font-size:13px;background:var(--bg);border-radius:10px;padding:3px 10px}
 .ing li span{color:var(--mut)}
 .step .n{flex:0 0 22px;font-weight:700;color:var(--acc);font-size:14px;text-align:center}
+.por{margin:8px 16px 0;font-size:13.5px;background:var(--accs);border-radius:12px;padding:7px 12px}
+.por b{color:var(--acc)}
 .tip{margin:10px 16px 0;background:var(--warms);border-radius:12px;padding:9px 12px;font-size:13.5px}
 .yt{margin:10px 16px 14px;display:flex;flex-wrap:wrap;gap:8px}
 .yt a{font-size:13px;color:var(--warm);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:3px 12px}
@@ -106,6 +108,7 @@ function render(){
  D.dishes.forEach((d,j)=>{
   const body=`<div class="im hero" data-q="${esc(d.q)}" data-img="${esc(d.img)}"></div>
   <div class="hd"><div class="slot">${esc(d.slot)}</div><div class="meta">⏱ ${esc(d.time)} · ${esc(d.effort)} · ${esc(d.cuisine)}</div></div>
+  ${d.portion?`<div class="por">🍽 <b>الحصة</b> · ${esc(d.portion)}</div>`:""}
   <h4>المكونات</h4><ul class="ing">${d.ing.map(x=>`<li>${esc(x[0])} <span>${esc(x[1])}</span></li>`).join("")}</ul>
   <h4>الخطوات</h4><div class="list">${d.steps.map((s,i)=>item("d"+j+"_"+i,`<span style="display:flex;gap:8px"><span class="n step">${an(i+1)}</span><span>${esc(s)}</span></span>`)).join("")}</div>
   ${d.tip?`<div class="tip">💡 ${esc(d.tip)}</div>`:""}
