@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
- --bg:light-dark(#faf6f0,#17140f);--card:light-dark(#fff,#221d17);--ink:light-dark(#2e2620,#efe7dc);--mut:light-dark(#8c7f72,#a39585);
- --line:light-dark(#eee3d6,#352d24);--acc:light-dark(#5f6b3a,#9fb06a);--accs:light-dark(#eef1e2,#2c3120);--warm:light-dark(#b5651d,#e0a15a);--warms:light-dark(#fff4e3,#33271a)}
+ --bg:#faf6f0;--card:#fff;--ink:#2e2620;--mut:#8c7f72;
+ --line:#eee3d6;--acc:#5f6b3a;--accs:#eef1e2;--warm:#b5651d;--warms:#fff4e3}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,system-ui,sans-serif}
 .wrap{max-width:640px;margin:0 auto;padding:16px 14px 80px}
@@ -48,7 +48,7 @@ label.it input:checked:after{content:"✓";color:#fff;font-size:15px;font-weight
 label.it .tx{flex:1;min-width:0}
 label.it .q{display:block;font-size:13px;color:var(--mut)}
 label.it .for{font-size:11px;color:var(--mut);white-space:nowrap;margin-top:3px}
-label.it:has(input:checked) .tx{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
+label.it.done .tx,label.it:has(input:checked) .tx{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
 label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transparent}
 .when{display:inline-block;font-size:11.5px;color:var(--warm);font-weight:600}
 .dish .hero{height:170px;border-radius:0}
@@ -78,6 +78,12 @@ label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transpa
 .reset{display:block;margin:22px auto 0;background:none;border:0;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .home{color:var(--mut);font-size:12.5px;text-decoration:none}
 .err{text-align:center;color:var(--mut);padding:40px 10px}
+
+/* light + dark colours through a media query, so older browsers keep them */
+:root{--bg:#faf6f0;--card:#fff;--ink:#2e2620;--mut:#8c7f72;--line:#eee3d6;--acc:#5f6b3a;--accs:#eef1e2;--warm:#b5651d;--warms:#fff4e3}
+@media (prefers-color-scheme:dark){:root{--bg:#17140f;--card:#221d17;--ink:#efe7dc;--mut:#a39585;--line:#352d24;--acc:#9fb06a;--accs:#2c3120;--warm:#e0a15a;--warms:#33271a}}
+:root[data-theme=light]{--bg:#faf6f0;--card:#fff;--ink:#2e2620;--mut:#8c7f72;--line:#eee3d6;--acc:#5f6b3a;--accs:#eef1e2;--warm:#b5651d;--warms:#fff4e3}
+:root[data-theme=dark]{--bg:#17140f;--card:#221d17;--ink:#efe7dc;--mut:#a39585;--line:#352d24;--acc:#9fb06a;--accs:#2c3120;--warm:#e0a15a;--warms:#33271a}
 </style>
 </head>
 <body>
@@ -91,7 +97,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const an=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 let D;
-function item(k,html,cls=""){return `<label class="it ${cls}"><input type="checkbox" data-k="${k}" ${S[k]?"checked":""}><span class="tx">${html}</span></label>`}
+function item(k,html,cls=""){return `<label class="it ${cls}${S[k]?" done":""}"><input type="checkbox" data-k="${k}" ${S[k]?"checked":""}><span class="tx">${html}</span></label>`}
 function sec(id,num,title,sub,keys,body,open){
  const d=keys.filter(k=>S[k]).length;
  return `<details class="sec" id="${id}" ${open?"open":""}><summary><span class="num">${num}</span><h2>${title}${sub?`<small>${sub}</small>`:""}</h2>${keys.length?`<span class="cnt ${d===keys.length?"done":""}" data-c="${id}">${d===keys.length?"✓ خلص":an(d)+" / "+an(keys.length)}</span>`:""}</summary>${body}</details>`}
@@ -142,7 +148,7 @@ async function sendRating(){const a=document.getElementById("send");a.textConten
 const IC={};try{Object.assign(IC,JSON.parse(localStorage.getItem("img-cache")||"{}"))}catch(e){}
 async function look(q){return window.pickImg?pickImg(q):null}
 function images(){document.querySelectorAll(".im").forEach(async e=>{let u=e.dataset.img;if(!u&&e.dataset.q)u=await look(e.dataset.q);if(u)e.style.backgroundImage=`url("${u}")`})}
-document.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();progress();counts()});
+document.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;const L=e.target.closest("label.it");if(L)L.classList.toggle("done",e.target.checked);save();progress();counts()});
 document.addEventListener("click",e=>{
  const s=e.target.closest(".stars button");if(s){const j=s.dataset.j,v=+s.dataset.v;S["r"+j]=S["r"+j]===v?0:v;save();
   s.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v<=S["r"+j]));sendLink();return}

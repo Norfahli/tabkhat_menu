@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>طبخات الأسبوع</title><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@600;700&display=swap">
-<style>:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#1a1611);--card:light-dark(#fff,#262019);--ink:light-dark(#2b1d14,#f1e6d8);--mut:light-dark(#7a6658,#b8a493);--line:light-dark(#eadfd2,#3a2f26);--oli:#5f6b2e;--pap:#b8461f;--ok:#3f8f55}
+<style>:root{color-scheme:light dark;--bg:#fbf6ee;--card:#fff;--ink:#2b1d14;--mut:#7a6658;--line:#eadfd2;--oli:#5f6b2e;--pap:#b8461f;--ok:#3f8f55}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Cairo,system-ui,sans-serif}
 header{background:var(--oli);color:#fbf6ee}
@@ -14,9 +14,15 @@ main{max-width:560px;margin:0 auto;padding:16px}
 
 .nav{display:grid;gap:12px}
 .nav a{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit}
-.nav .ic{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:light-dark(#eef1e2,#2c3120)}
+.nav .ic{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:var(--ld1)}
 .nav b{display:block;font-size:17px}.nav small{color:var(--mut);font-size:12.5px;line-height:1.4;display:block}
 .nav .ar{margin-inline-start:auto;color:var(--mut);font-size:20px}
+
+/* light + dark colours through a media query, so older browsers keep them */
+:root{--bg:#fbf6ee;--card:#fff;--ink:#2b1d14;--mut:#7a6658;--line:#eadfd2;--ld1:#eef1e2}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1611;--card:#262019;--ink:#f1e6d8;--mut:#b8a493;--line:#3a2f26;--ld1:#2c3120}}
+:root[data-theme=light]{--bg:#fbf6ee;--card:#fff;--ink:#2b1d14;--mut:#7a6658;--line:#eadfd2;--ld1:#eef1e2}
+:root[data-theme=dark]{--bg:#1a1611;--card:#262019;--ink:#f1e6d8;--mut:#b8a493;--line:#3a2f26;--ld1:#2c3120}
 </style></head><body>
 <header><div class="hw"><h1>طبخات الأسبوع</h1><div class="sub">كل شي عن أكل العيلة بمكان واحد</div></div></header>
 <main><nav class="nav">
