@@ -73,6 +73,7 @@ label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transpa
 .stars button{background:none;border:0;font-size:22px;padding:0 1px;color:var(--line);cursor:pointer}
 .stars button.on{color:var(--warm)}
 .send{display:block;text-align:center;margin:12px 0 0;background:var(--acc);color:#fff;text-decoration:none;border-radius:12px;padding:11px;font-weight:700}
+.send{width:100%;border:0;font:inherit;font-weight:700;cursor:pointer}.send.ok{background:var(--accs);color:var(--acc)}
 .send.off{opacity:.45;pointer-events:none}
 .reset{display:block;margin:22px auto 0;background:none;border:0;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .err{text-align:center;color:var(--mut);padding:40px 10px}
@@ -116,8 +117,8 @@ function render(){
   ${d.yt&&d.yt.length?`<div class="yt">${d.yt.map(y=>`<a href="${esc(y[1])}" target="_blank" rel="noopener">▶ ${esc(y[0])}</a>`).join("")}</div>`:""}`;
   h+=sec("d"+j,an(d.n),esc(d.name),"",secKeys["d"+j],body,isOpen("d"+j)).replace('class="sec"','class="sec dish"');
  });
- h+=sec("rt","⭐","بعد الأكل","قيّموا كل طبخة، والتقييم بيوصل للبوت لحالو وبيرتّب الأكلات",[],
-  `<div class="rate">${D.dishes.map((d,j)=>`<div class="r"><b>${esc(d.name)}</b><span class="stars" data-j="${j}">${[1,2,3,4,5].map(v=>`<button data-j="${j}" data-v="${v}" class="${(S["r"+j]||0)>=v?"on":""}" aria-label="${v}">★</button>`).join("")}</span></div>`).join("")}<a class="send" id="send" target="_blank" rel="noopener">حفظ التقييم</a></div>`,S.open_rt);
+ h+=sec("rt","⭐","بعد الأكل","قيّموا كل طبخة واضغطوا حفظ، والتقييم بيوصلني وبيرتّب الأكلات",[],
+  `<div class="rate">${D.dishes.map((d,j)=>`<div class="r"><b>${esc(d.name)}</b><span class="stars" data-j="${j}">${[1,2,3,4,5].map(v=>`<button data-j="${j}" data-v="${v}" class="${(S["r"+j]||0)>=v?"on":""}" aria-label="${v}">★</button>`).join("")}</span></div>`).join("")}<button class="send" id="send" type="button">حفظ التقييم</button></div>`,S.open_rt);
  h+=`<button class="reset" id="reset">ابدأ من جديد (مسح كل العلامات)</button>`;
  document.getElementById("app").innerHTML=h;
  window.__all=all;progress();images();sendLink();
@@ -128,9 +129,13 @@ function counts(){document.querySelectorAll("details.sec").forEach(det=>{const c
  const ins=det.querySelectorAll("input[type=checkbox]"),d=[...ins].filter(i=>i.checked).length;
  c.textContent=d===ins.length?"✓ خلص":an(d)+" / "+an(ins.length);c.classList.toggle("done",d===ins.length);
  if(d===ins.length&&det.open&&det.dataset.auto!=="1"){det.dataset.auto="1";setTimeout(()=>{det.open=false;const nx=det.nextElementSibling;if(nx&&nx.tagName==="DETAILS"&&!nx.open){nx.open=true;nx.scrollIntoView({behavior:"smooth",block:"start"})}},350)}})}
-function sendLink(){const digits=D.dishes.map((d,j)=>S["r"+j]||0).join("");const a=document.getElementById("send");
- if(a){a.href="https://t.me/Nour_cooks_bot?start="+("r_"+id.replace(/[^A-Za-z0-9]/g,"")+"_"+digits).slice(0,64);a.classList.toggle("off",!/[1-5]/.test(digits))}}
- const t="⭐ تقييم "+D.title+"\n"+lines.join("\n");const a=document.getElementById("send");if(a)a.href="https://t.me/share/url?url="+encodeURIComponent(location.href)+"&text="+encodeURIComponent(t)}
+const HOOK="https://hooks.zapier.com/hooks/catch/29715642/Cb9MNrugu7kqZNqUU/";
+function sendLink(){const a=document.getElementById("send");if(!a)return;const any=D.dishes.some((d,j)=>S["r"+j]);
+ a.classList.toggle("off",!any);if(S.sentSig&&S.sentSig===sig()){a.textContent="✓ وصل التقييم";a.classList.add("ok")}else{a.textContent=S.sentSig?"تحديث التقييم":"حفظ التقييم";a.classList.remove("ok")}}
+function sig(){return D.dishes.map((d,j)=>S["r"+j]||0).join("")}
+async function sendRating(){const a=document.getElementById("send");a.textContent="عم يبعت…";
+ const body=new URLSearchParams({type:"rating",report:id,ratings:sig(),names:D.dishes.map(d=>d.name).join("|"),sent_at:new Date().toISOString()});
+ try{await fetch(HOOK,{method:"POST",mode:"no-cors",body});S.sentSig=sig();save();sendLink()}catch(e){a.textContent="ما وصل، جرّبي كمان مرة"}}
 const IC={};try{Object.assign(IC,JSON.parse(localStorage.getItem("img-cache")||"{}"))}catch(e){}
 async function look(q){return window.pickImg?pickImg(q):null}
 function images(){document.querySelectorAll(".im").forEach(async e=>{let u=e.dataset.img;if(!u&&e.dataset.q)u=await look(e.dataset.q);if(u)e.style.backgroundImage=`url("${u}")`})}
@@ -139,6 +144,7 @@ document.addEventListener("click",e=>{
  const s=e.target.closest(".stars button");if(s){const j=s.dataset.j,v=+s.dataset.v;S["r"+j]=S["r"+j]===v?0:v;save();
   s.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v<=S["r"+j]));sendLink();return}
  const a=e.target.closest(".dishes a");if(a){e.preventDefault();const det=document.getElementById("d"+a.dataset.j);det.open=true;det.scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(e.target.id==="send"){sendRating();return}
  if(e.target.id==="reset"&&confirmReset())render();
 });
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("sec")){S["open_"+d.id]=d.open;save()}},true);
