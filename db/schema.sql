@@ -99,6 +99,9 @@ create policy "read ratings" on ratings for select to anon using (true);
 drop policy if exists "read pantry" on pantry;
 create policy "read pantry" on pantry for select to anon using (true);
 -- ما في سياسات كتابة للـ anon: الكتابة بس عن طريق الدوال تحت.
+grant usage on schema public to anon;
+grant select on dishes, rules, weeks, plan_slots, ratings, pantry to anon;
+revoke insert, update, delete, truncate on dishes, rules, weeks, plan_slots, ratings, pantry from anon, authenticated;
 
 -- لايك / دسلايك من صفحة التفضيلات
 create or replace function set_dish_status(p_names text[], p_status text[])

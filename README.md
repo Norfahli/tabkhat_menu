@@ -9,9 +9,9 @@
 | المنيو | `menu/` | `weeks` + `plan_slots` + `dishes` + `rules` | `choose_slot` ثم `approve_block` (وبعدها بيفتح تيليغرام) |
 | تقارير الطبخ | `r/` | ملفات `r/*.json` | `add_ratings` |
 
-## التشغيل لأول مرة
-1. بمشروع Supabase: SQL Editor ← شغّل `db/schema.sql` وبعدو `db/seed.sql` (الاتنين بينفع ينعادوا).
-2. حط عنوان المشروع والمفتاح العام (anon) بـ `config.js`.
-3. طول ما `config.js` فاضي، الصفحات بتضل شغالة من ملفات JSON القديمة (`data.json`, `prefs/pool.json`) ومن Zapier.
+## قاعدة البيانات
+- المشروع: `xlosbhrqobdohufthujb` (Supabase، الخطة المجانية). العنوان والمفتاح العام بـ `config.js`.
+- `db/schema.sql` ثم `db/seed.sql` (الاتنين بينفع ينعادوا بدون ما يخرّبوا شي).
+- إذا فضّيت `config.js`، الصفحات بترجع لملفات JSON القديمة (`data.json`, `prefs/pool.json`) ولـ Zapier.
 
 `db/seed.sql` مولّد من `tools/make_seed.py` (من آخر نسخة من الشيت + `tools/*.json`).

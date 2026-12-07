@@ -2,7 +2,8 @@
 (function () {
   const C = window.TABKHAT_DB || {};
   const on = !!(C.url && C.key);
-  const H = () => ({ apikey: C.key, Authorization: "Bearer " + C.key, "Content-Type": "application/json" });
+  // المفتاح الجديد (sb_publishable_) بينبعت بـ apikey بس؛ القديم (JWT) كمان بـ Authorization
+  const H = () => Object.assign({ apikey: C.key, "Content-Type": "application/json" }, /^eyJ/.test(C.key) ? { Authorization: "Bearer " + C.key } : {});
   async function get(path) {
     const r = await fetch(C.url.replace(/\/$/, "") + "/rest/v1/" + path, { headers: H() });
     if (!r.ok) throw new Error("db " + r.status);
