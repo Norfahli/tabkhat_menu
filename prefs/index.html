@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تفضيلات الأكل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#1a1611);--card:light-dark(#fff,#262019);--ink:light-dark(#2b1d14,#f1e6d8);--mut:light-dark(#7a6658,#b8a493);--line:light-dark(#eadfd2,#3a2f26);--oli:#5f6b2e;--pap:#b8461f;--ok:#3f8f55;--no:#c0452f;
+ --cw:calc((min(100vw,560px) - 52px) / 3)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Cairo,system-ui,sans-serif;padding-bottom:96px}
+header{position:sticky;top:0;z-index:5;background:var(--oli);color:#fbf6ee;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hw{max-width:560px;margin:0 auto;padding:12px 16px 12px}
+h1{margin:0;font:700 22px/1.3 "Reem Kufi",Cairo,sans-serif}
+.rule{font-size:12.5px;opacity:.85}
+.folds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.fold{min-height:48px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fbf6ee;padding:4px 6px;line-height:1.25;font:600 14px Cairo,sans-serif;cursor:pointer}
+.fold small{display:block;font-size:11px;opacity:.85;font-weight:400}
+.fold[aria-selected=true]{background:#fbf6ee;color:var(--oli);font-weight:700;border-color:#fbf6ee}
+main{max-width:560px;margin:0 auto;padding:12px 16px}
+.hint{font-size:12.5px;color:var(--mut);margin:2px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,var(--cw));gap:14px 10px;justify-content:center}
+.card{width:var(--cw)}
+.ph{position:relative;width:var(--cw);height:var(--cw);border-radius:14px;overflow:hidden;border:2px solid var(--line);background:linear-gradient(135deg,#c9a47e,#e8d2b4)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.y .ph{border-color:var(--ok);box-shadow:0 0 0 3px light-dark(#d6ecd9,#24402c)}
+.card.n .ph{border-color:var(--no)}
+.card.n .ph img{filter:grayscale(.85) brightness(.75)}
+.badge{position:absolute;top:5px;inset-inline-end:5px;width:24px;height:24px;border-radius:50%;display:none;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.card.y .badge{display:grid;background:var(--ok)}.card.y .badge:after{content:"✓"}
+.card.n .badge{display:grid;background:var(--no)}.card.n .badge:after{content:"✕"}
+.pr{position:absolute;bottom:5px;inset-inline-start:5px;font-size:9.5px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:0 6px}
+.nm{font-size:11.5px;font-weight:700;line-height:1.4;height:2.9em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-top:4px}
+.ct{font-size:9.5px;color:var(--mut);height:1.5em}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:3px}
+.btns button{border:1px solid var(--line);background:var(--card);border-radius:9px;height:28px;font-size:14px;cursor:pointer;padding:0}
+.card.y .btns .by{background:var(--ok);border-color:var(--ok)}
+.card.n .btns .bn{background:var(--no);border-color:var(--no)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .st{flex:1;font-size:13px;color:var(--mut)}
+.send{border:0;background:var(--pap);color:#fff;font:700 15px Cairo,sans-serif;border-radius:24px;padding:11px 22px;cursor:pointer}
+.send:disabled{opacity:.4}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ok);color:#fff;border-radius:20px;padding:8px 16px;font-size:13.5px;display:none;z-index:7}
+</style>
+</head>
+<body>
+<header><div class="hw"><h1>تفضيلات الأكل</h1><div class="rule">اختار 👍 أو 👎 لكل صنف، واضغط إرسال. اللي بتجاوب عليه بيختفي، وبينضاف أصناف جديدة كل يوم</div>
+<div class="folds" id="folds"></div></div></header>
+<main><div class="hint" id="hint"></div><div class="grid" id="grid"></div></main>
+<div class="bar"><div class="in"><span class="st" id="st"></span><button class="send" id="send" disabled>إرسال</button></div></div>
+<div class="toast" id="toast">✓ وصلت التفضيلات</div>
+<script>
+const HOOK="https://hooks.zapier.com/hooks/catch/29715642/Cb9MNrugu7kqZNqUU/";
+const MEALS=[["فطور","فطور","بعد الجيم، بروتين عالي"],["غدا","غدا","الطبخة الرئيسية"],["عشا","عشا","خفيف وبلا زيت"]];
+const KEY="prefs-v1";let S={tab:0,pick:{},done:[]};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const an=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+let POOL=[];
+const live=m=>POOL.filter(p=>p.meal===m&&!S.done.includes(p.name));
+function render(){
+ document.getElementById("folds").innerHTML=MEALS.map(([m,t],i)=>{const n=live(m).length,c=live(m).filter(p=>S.pick[p.name]).length;
+  return `<button class="fold" aria-selected="${S.tab===i}" data-t="${i}">${t}<small>${c?an(c)+" من "+an(n)+" مختار":an(n)+" صنف"}</small></button>`}).join("");
+ const [m,,sub]=MEALS[S.tab],items=live(m);
+ document.getElementById("hint").textContent=sub;
+ document.getElementById("grid").innerHTML=items.length?items.map(p=>{const v=S.pick[p.name]||"";
+  return `<div class="card ${v}" data-n="${esc(p.name)}"><div class="ph">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="badge"></span>${p.meal!=="فطور"?`<span class="pr">${esc(p.protein)}</span>`:""}</div>
+  <div class="nm">${esc(p.name)}</div><div class="ct">${esc(p.cuisine)}${p.prep?" · "+an(p.prep)+" د":""}</div>
+  <div class="btns"><button class="by" data-v="y" aria-label="بحبها">👍</button><button class="bn" data-v="n" aria-label="ما بحبها">👎</button></div></div>`}).join("")
+  :`<div class="empty" style="grid-column:1/-1">خلصت كل أصناف ${m} 👌<br>بينضاف أصناف جديدة بكرا الصبح</div>`;
+ const tot=Object.keys(S.pick).filter(k=>!S.done.includes(k)).length;
+ document.getElementById("st").textContent=tot?an(tot)+" صنف جاهز للإرسال":"ما في شي مختار";
+ document.getElementById("send").disabled=!tot;
+}
+document.addEventListener("click",e=>{
+ const f=e.target.closest(".fold");if(f){S.tab=+f.dataset.t;save();render();scrollTo(0,0);return}
+ const b=e.target.closest(".btns button");if(b){const n=b.closest(".card").dataset.n,v=b.dataset.v;S.pick[n]=S.pick[n]===v?"":v;if(!S.pick[n])delete S.pick[n];save();render();return}
+ if(e.target.id==="send")send();
+});
+async function send(){
+ const btn=document.getElementById("send");btn.disabled=true;btn.textContent="عم يبعت…";
+ const names=Object.keys(S.pick).filter(k=>!S.done.includes(k));
+ const meals=names.map(n=>(POOL.find(p=>p.name===n)||{}).meal||"");
+ const body=new URLSearchParams({type:"prefs",report:"prefs",names:names.join("|"),ratings:names.map(n=>S.pick[n]==="y"?"5":"1").join(""),note:meals.join("|"),sent_at:new Date().toISOString()});
+ try{await fetch(HOOK,{method:"POST",mode:"no-cors",body});S.done=S.done.concat(names);names.forEach(n=>delete S.pick[n]);save();
+  const t=document.getElementById("toast");t.style.display="block";setTimeout(()=>t.style.display="none",2500)}
+ catch(e){alert("ما وصل، جرّب كمان مرة")}
+ btn.textContent="إرسال";render();
+}
+fetch("pool.json?v="+Date.now()).then(r=>r.json()).then(j=>{POOL=j.pool;
+ // keep the local "answered" list short: forget names that are no longer in the pool
+ S.done=S.done.filter(n=>POOL.some(p=>p.name===n));save();render()})
+ .catch(()=>{document.getElementById("grid").innerHTML='<div class="empty" style="grid-column:1/-1">ما قدرت حمّل الأصناف، حدّث الصفحة</div>'});
+</script>
+</body>
+</html>
