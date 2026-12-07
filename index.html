@@ -1,218 +1,26 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>منيو الأسبوع</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE warm family kitchen, quick taps on a phone
-   IDEA a printed weekly menu in three folds (two days each), ticked off fold by fold
-   PICTURE the dish cards themselves, real photos, one meal slot per screen
-   COLOUR olive #5f6b2e lead, paprika #b8461f accent, approved green #3f8f55, flour #fbf6ee; night #1a1611
-   TYPE Reem Kufi titles, Tajawal body; LAYOUT sticky header with 3 fold tabs, one slot per screen, prev/next + send bar */
-:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#1a1611);--card:light-dark(#fff,#262019);--ink:light-dark(#2b1d14,#f1e6d8);--mut:light-dark(#7a6658,#b8a493);--line:light-dark(#eadfd2,#3a2f26);--oli:#5f6b2e;--pap:#b8461f;--saf:#e9a23b;--ok:#3f8f55}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
-h1,h2{font-family:"Reem Kufi",Tajawal,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,14px)}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.rep{display:block;text-align:center;background:var(--oli);color:#fff;font-weight:700;border-radius:12px;padding:12px;margin:12px 0;text-decoration:none;font-size:16px}
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>طبخات الأسبوع</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@600;700&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#1a1611);--card:light-dark(#fff,#262019);--ink:light-dark(#2b1d14,#f1e6d8);--mut:light-dark(#7a6658,#b8a493);--line:light-dark(#eadfd2,#3a2f26);--oli:#5f6b2e;--pap:#b8461f;--ok:#3f8f55}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Cairo,system-ui,sans-serif}
+header{background:var(--oli);color:#fbf6ee}
+.hw{max-width:560px;margin:0 auto;padding:18px 16px 16px}
+h1{margin:0;font:700 24px/1.3 "Reem Kufi",Cairo,sans-serif}
+.sub{font-size:13px;opacity:.85}
+.home{display:inline-block;color:#fbf6ee;opacity:.85;font-size:12.5px;text-decoration:none;margin-bottom:2px}
+main{max-width:560px;margin:0 auto;padding:16px}
 
-.card{border:0!important;background:transparent!important;overflow:visible!important;box-shadow:none!important}
-.card .ph{border-radius:14px;overflow:hidden;border:2px solid var(--line);color:transparent!important}
-.card[aria-pressed=true] .ph{border-color:var(--oli);box-shadow:0 0 0 3px light-dark(#dfe6c6,#3b4128)}
-.card.none .ph{color:#fff!important;font-size:13px}
-.card .nm{padding:6px 4px 0}.card .ct{padding:0 4px 4px}
-
-.grid{grid-template-columns:repeat(auto-fill,min(340px,100%))!important;justify-content:center;gap:16px!important}
-.card{width:min(340px,100%)}
-.card .ph{width:100%;aspect-ratio:1/1}
-.card .nm{font-size:15px!important;min-height:2.6em}
-
-.grid{display:grid!important;grid-template-columns:1fr!important;justify-items:stretch}
-@media (min-width:720px){.grid{grid-template-columns:repeat(2,340px)!important;justify-content:center}}
-@media (min-width:1080px){.grid{grid-template-columns:repeat(3,340px)!important}}
-.card{display:block!important;width:100%!important;max-width:none;padding:0!important;-webkit-appearance:none;appearance:none}
-.card .ph{display:block!important;position:relative!important;width:100%!important;height:0!important;padding:0!important;padding-bottom:100%!important;aspect-ratio:auto!important}
-.card .ph img{position:absolute!important;top:0;left:0;width:100%!important;height:100%!important;object-fit:cover}
-.card .nm,.card .ct{display:block;text-align:start}
-.card.none .ph{padding-bottom:40%!important}
-.card.none .ph{display:flex!important}
-
-.grid{grid-template-columns:1fr 1fr!important;gap:12px 10px!important}
-@media (min-width:720px){.grid{grid-template-columns:repeat(3,220px)!important;justify-content:center}}
-.card .ph{padding-bottom:70%!important}
-.card .nm{font-size:13px!important;min-height:2.5em;padding:5px 2px 0!important;line-height:1.25}
-.card .ct{font-size:10.5px!important;padding:0 2px 2px!important}
-.card.none .ph{padding-bottom:75%!important}
-
-:root{--cw:calc((min(100vw,560px) - 52px) / 3)}
-.grid{display:grid!important;grid-template-columns:repeat(3,var(--cw))!important;gap:12px 10px!important;justify-content:center!important}
-.card{display:block!important;width:var(--cw)!important;min-width:0!important;max-width:var(--cw)!important;padding:0!important;margin:0!important;-webkit-appearance:none;appearance:none;font:inherit}
-.card .ph,.card.none .ph{display:block!important;position:relative!important;width:var(--cw)!important;height:var(--cw)!important;padding:0!important;aspect-ratio:auto!important;box-sizing:border-box}
-.card.none .ph{display:flex!important;align-items:center;justify-content:center;text-align:center;font-size:11px!important;padding:6px!important}
-.card .ph img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover}
-.card .nm{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px!important;line-height:1.4!important;height:2.9em!important;min-height:0!important;padding:4px 1px 0!important;text-align:start;width:var(--cw)}
-.card .ct{display:block;font-size:9.5px!important;padding:0 1px!important;height:1.5em;overflow:hidden;width:var(--cw)}
-.card .tg,.card .mt{font-size:9px!important;padding:0 4px!important}
-.card[aria-pressed=true]::after{width:22px!important;height:22px!important;top:5px!important;font-size:12px}
-.hd{position:absolute;bottom:6px;inset-inline-start:6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;z-index:2;box-shadow:0 0 0 1px #0003}
-.hd.g{background:#4caf50}.hd.y{background:#f2b632}.hd.r{background:#e2523d}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin:4px 0 10px}
-.legend span{display:flex;align-items:center;gap:5px}.legend .hd{position:static;display:inline-block;border:0;box-shadow:none;width:10px;height:10px}
-.card.cap{opacity:.38}.card.cap .ct:after{content:" · في وحدة تقيلة بهاليومين"}
-</style>
-</head>
-<body>
-
-<style>
-header{position:sticky;top:0;z-index:5;background:var(--oli);color:#fbf6ee;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-header .wrap{padding-top:12px;padding-bottom:10px}
-header h1{font-size:clamp(20px,5vw,28px)}
-header .rule{font-size:12px;opacity:.85;margin-top:2px}
-.folds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-.fold{min-height:52px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fbf6ee;padding:4px 6px;line-height:1.25;font-size:14px}
-.fold small{display:block;font-size:11px;opacity:.85}
-.fold[aria-selected=true]{background:#fbf6ee;color:var(--oli);font-weight:700;border-color:#fbf6ee}
-.fold.done{background:var(--ok);border-color:var(--ok);color:#fff}
-.fold.done[aria-selected=true]{outline:3px solid #fbf6ee}
-</style>
-<header><div class="wrap">
-<h1 id="ttl">منيو الأسبوع</h1>
-<div class="rule" id="rule"></div>
-<div class="folds" id="folds" role="tablist"></div>
-</div></header>
-
-<style>
-main{padding-top:12px}
-.prog{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.prog .lbl{font-size:14px;color:var(--mut);white-space:nowrap}
-.dots{display:flex;gap:4px;flex:1}
-.dots button{flex:1;height:8px;border:0;border-radius:4px;background:var(--line);padding:0;min-width:0}
-.dots .ok{background:var(--ok)}.dots .pick{background:var(--saf)}.dots .cur{outline:2px solid var(--pap);outline-offset:1px}
-.slot h2{font-size:22px}
-.slot .sub{color:var(--mut);font-size:13px;margin:2px 0 8px}
-.locked{background:light-dark(#e6f2e8,#1f3325);border:1.5px solid var(--ok);border-radius:12px;padding:10px 12px;margin:8px 0 12px;font-weight:700;color:light-dark(#24543a,#bfe6c9)}
-.search{display:flex;gap:8px;margin:6px 0 10px}
-.search input{flex:1;min-height:44px;font-size:16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);padding:6px 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
-.card{position:relative;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);cursor:pointer;display:flex;flex-direction:column;text-align:start;padding:0}
-.card .ph{position:relative;aspect-ratio:1/1;font-size:0;background:linear-gradient(135deg,#b8461f,#e9a23b);display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:12px;font-weight:700}
-.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card .nm{padding:6px 8px 1px;font-weight:700;font-size:12.5px;line-height:1.3}
-.card .ct{padding:0 8px 6px;font-size:10.5px;color:var(--mut)}
-.card .tg{position:absolute;top:8px;inset-inline-end:8px;font-size:11px;background:var(--saf);color:#2b1d14;border-radius:8px;padding:0 6px;font-weight:700;z-index:1}
-.card .mt{position:absolute;bottom:8px;inset-inline-end:8px;font-size:11px;background:var(--oli);color:#fff;border-radius:8px;padding:1px 6px;font-weight:700;z-index:1}
-.card[aria-pressed=true]{border-color:var(--oli);box-shadow:0 0 0 3px light-dark(#dfe6c6,#3b4128)}
-.card[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;inset-inline-start:8px;background:var(--oli);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;z-index:1}
-.card.appr{border-color:var(--ok)}.card.appr::after{background:var(--ok)!important}
-.card:disabled{opacity:.35;cursor:default;filter:grayscale(.7)}
-.card.none .ph{background:var(--line);color:var(--ink);align-items:center;justify-content:center;text-align:center;font-size:14px}
-.empty{padding:30px 10px;text-align:center;color:var(--mut)}
-.nav{display:flex;gap:10px;margin:14px 0 8px}
-.nav button{flex:1;min-height:52px;border-radius:26px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
-.nav .nx{background:var(--oli);border-color:var(--oli);color:#fff}
-.nav button:disabled{opacity:.4}
-</style>
-<main class="wrap" id="main"><div class="empty">عم حمّل المنيو…</div></main>
-
-<style>
-.bar{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
-.bar .wrap{display:flex;gap:8px;align-items:center}
-.bar .s{flex:1;font-size:13px;color:var(--mut)}
-.go{min-height:48px;padding:10px 18px;border-radius:24px;background:var(--pap);color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
-.go[aria-disabled=true]{opacity:.45;pointer-events:none}
-.go.done{background:var(--ok)}
-</style>
-<div class="bar"><div class="wrap">
-<span class="s" id="stat"></span>
-<a class="go" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">إرسال</a>
-</div></div>
-
-<script src="img.js?v=3"></script>
-<script>
-{
-const NONE="بدي خيارات جديدة";
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const AR="٠١٢٣٤٥٦٧٨٩",an=n=>String(n).replace(/\d/g,d=>AR[d]);
-let D,st,ICACHE={};
-try{ICACHE=JSON.parse(localStorage.getItem("img-cache")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("menu2-"+D.week,JSON.stringify(st))}catch(e){}};
-const block=()=>D.blocks.find(b=>b.id===st.b);
-const appr=k=>D.approved[k];
-const val=k=>appr(k)||st.pick[k];
-const blockDone=b=>b.slots.every(s=>appr(s[0]));
-const findItem=n=>{for(const l of Object.values(D.lists))for(const o of l)if(o.name===n)return o};
-
-function options(slot){
- const [k,,,list,lunchKey]=slot;let opts=D.lists[list].slice();
- const lun=lunchKey&&findItem(val(lunchKey));
- if(lun){opts.sort((a,b)=>(b.cuisine===lun.cuisine)-(a.cuisine===lun.cuisine))}
- return {opts,lun};
-}
-function folds(){
- document.getElementById("folds").innerHTML=D.blocks.map(b=>{const n=b.slots.filter(s=>val(s[0])).length,done=blockDone(b);
-  return `<button class="fold${done?" done":""}" role="tab" data-b="${b.id}" aria-selected="${st.b===b.id}">${esc(b.t)}<small>${done?"✓ معتمد، التقرير جاهز":an(n)+" من "+an(b.slots.length)}</small></button>`}).join("");
-}
-function H(n){const h=D.health||{};return (h.r||[]).includes(n)?"r":(h.g||[]).includes(n)?"g":"y"}
-function redsIn(b,except){return b.slots.filter(s=>s[0]!==except).map(s=>val(s[0])).filter(v=>v&&H(v)==="r").length}
-function body(){
- const b=block(),slot=b.slots[st.i[b.id]||0],[k,t,sub]=slot,i=st.i[b.id]||0,lock=appr(k);
- const {opts,lun}=options(slot),q=(st.q||"").trim();
- const shown=lock?opts:opts.filter(o=>!q||o.name.includes(q)||o.cuisine.includes(q));
- const dots=b.slots.map((s,j)=>`<button data-go="${j}" aria-label="${esc(s[1])}" class="${j===i?"cur ":""}${appr(s[0])?"ok":st.pick[s[0]]?"pick":""}"></button>`).join("");
- const rep=(D.reports||{})[b.id];
- document.getElementById("main").innerHTML=`${rep&&blockDone(b)?`<a class="rep" href="${rep}">📄 افتح تقرير الطبخ لهاليومين</a>`:""}<div class="prog"><span class="lbl">${an(i+1)} من ${an(b.slots.length)}</span><div class="dots">${dots}</div></div>
- <section class="slot"><h2>${esc(t)}</h2>${sub?`<div class="sub">${esc(sub)}</div>`:""}
- ${lock?`<div class="locked">✓ معتمد: ${esc(lock)}</div>`:`<div class="search"><input id="q" type="search" placeholder="ابحث عن أكلة أو مطبخ…" value="${esc(q)}" aria-label="بحث"></div>`}
- <div class="legend"><span><i class="hd g"></i>خفيف</span><span><i class="hd y"></i>معتدل</span><span><i class="hd r"></i>تقيل، وحدة بس بكل يومين</span></div>
- ${lun&&!lock?`<div class="sub">الأكلات اللي بتمشي مع «${esc(lun.name)}» طالعة أول</div>`:""}
- <div class="grid">${shown.map(o=>{const on=val(k)===o.name;return `<button class="card${lock&&on?" appr":""}${!lock&&!on&&H(o.name)==="r"&&redsIn(b,k)?" cap":""}" data-k="${k}" data-v="${esc(o.name)}" aria-pressed="${on}" ${(lock&&!on)||(!lock&&!on&&H(o.name)==="r"&&redsIn(b,k))?"disabled":""}><div class="ph">${esc(o.cuisine)}<span class="hd ${H(o.name)}"></span><img data-n="${esc(o.name)}" alt="" hidden loading="lazy"></div>${o.tag?`<span class="tg">${esc(o.tag)}</span>`:""}${lun&&o.cuisine===lun.cuisine?'<span class="mt">بيمشي مع الغدا</span>':""}<div class="nm">${esc(o.name)}</div><div class="ct">${esc(o.cuisine)}</div></button>`}).join("")}
- ${lock?"":`<button class="card none" data-k="${k}" data-v="${NONE}" aria-pressed="${val(k)===NONE}"><div class="ph">ما في شي بيعجبني<br>بدي خيارات جديدة</div></button>`}</div>
- ${shown.length||lock?"":`<div class="empty">ما في نتيجة للبحث</div>`}</section>
- <div class="nav"><button class="pv" ${i===0?"disabled":""}>→ السابق</button><button class="nx">${i===b.slots.length-1?"خلصت هاليومين ✓":"التالي ←"}</button></div>`;
- const qi=document.getElementById("q");if(qi){qi.addEventListener("input",e=>{st.q=e.target.value;save();const p=e.target.selectionStart;body();const n=document.getElementById("q");n.focus();n.setSelectionRange(p,p)})}
- hydrate();
-}
-function text(b){return [`🍽️ ${D.title}`,`▪️ ${b.t}`,...b.slots.map(s=>`${s[1]}: ${val(s[0])||"—"}${appr(s[0])?" (معتمد)":""}`)].join("\n")}
-function bar(){
- const b=block(),go=document.getElementById("go"),s=document.getElementById("stat");
- if(blockDone(b)){go.textContent="✓ معتمد";go.className="go done";go.setAttribute("aria-disabled","true");s.textContent=`${b.t}: كل شي معتمد، والتقرير جاهز`;return}
- const open=b.slots.filter(x=>!appr(x[0])),n=open.filter(x=>st.pick[x[0]]).length;
- go.className="go";go.textContent=`إرسال ${b.t}`;
- s.textContent=`${an(n)} من ${an(open.length)} خانة مختارة`;
- go.setAttribute("aria-disabled",n?"false":"true");
- go.href="https://t.me/share/url?url="+encodeURIComponent(location.href.split("#")[0])+"&text="+encodeURIComponent(text(b));
-}
-function render(){folds();body();bar()}
-function hydrate(){document.querySelectorAll("img[data-n]").forEach(async im=>{const n=im.dataset.n;let u=D.fixed[n];
- if(!u&&window.pickImg)u=await pickImg(D.queries[n]);
- if(u&&/^https:\/\//.test(u)){im.onerror=()=>{im.hidden=true};im.src=u;im.hidden=false}})}
-
-document.addEventListener("click",e=>{
- const f=e.target.closest(".fold");if(f){st.b=f.dataset.b;st.q="";save();render();scrollTo({top:0});return}
- const d=e.target.closest("[data-go]");if(d){st.i[st.b]=+d.dataset.go;st.q="";save();render();return}
- const c=e.target.closest(".card");if(c&&!c.disabled&&!appr(c.dataset.k)){const k=c.dataset.k;st.pick[k]=st.pick[k]===c.dataset.v?undefined:c.dataset.v;if(!st.pick[k])delete st.pick[k];save();render();return}
- const b=block(),i=st.i[b.id]||0;
- if(e.target.closest(".nx")){if(i<b.slots.length-1){st.i[b.id]=i+1;st.q="";save();render();scrollTo({top:0})}else{const nb=D.blocks.find(x=>!blockDone(x)&&x.id!==b.id);document.getElementById("go").focus();if(nb&&blockDone(b)){st.b=nb.id;save();render()}}return}
- if(e.target.closest(".pv")&&i>0){st.i[b.id]=i-1;st.q="";save();render();scrollTo({top:0})}
-});
-function boot(data){
- D=data;document.getElementById("ttl").textContent=D.title;document.getElementById("rule").textContent=D.rule||"";
- st={b:(D.blocks.find(b=>!blockDone(b))||D.blocks[0]).id,i:{},pick:{},q:""};
- try{const x=JSON.parse(localStorage.getItem("menu2-"+D.week)||"null");if(x&&x.pick)st=Object.assign(st,x,{q:""})}catch(e){}
- for(const k in D.approved)delete st.pick[k];
- for(const b of D.blocks)if(st.i[b.id]==null){const j=b.slots.findIndex(s=>!appr(s[0]));st.i[b.id]=j<0?0:j}
- render();
-}
-fetch("data.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(boot).catch(()=>{document.getElementById("main").innerHTML='<div class="empty">ما قدرت حمّل المنيو، حدّث الصفحة</div>'});
-}
-</script>
-</body>
-</html>
+.nav{display:grid;gap:12px}
+.nav a{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit}
+.nav .ic{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:light-dark(#eef1e2,#2c3120)}
+.nav b{display:block;font-size:17px}.nav small{color:var(--mut);font-size:12.5px;line-height:1.4;display:block}
+.nav .ar{margin-inline-start:auto;color:var(--mut);font-size:20px}
+</style></head><body>
+<header><div class="hw"><h1>طبخات الأسبوع</h1><div class="sub">كل شي عن أكل العيلة بمكان واحد</div></div></header>
+<main><nav class="nav">
+<a href="prefs/"><span class="ic">👍</span><span><b>التفضيلات</b><small>لايك أو دسلايك على أصناف جديدة كل يوم</small></span><span class="ar">‹</span></a>
+<a href="menu/"><span class="ic">🍽️</span><span><b>المنيو</b><small>اختيار أكلات الأسبوع، يومين يومين</small></span><span class="ar">‹</span></a>
+<a href="r/"><span class="ic">📋</span><span><b>التقارير</b><small>تقارير الطبخ لكل أسبوع وبلوك، بنظام تشيك ليست</small></span><span class="ar">‹</span></a>
+</nav></main></body></html>

@@ -76,6 +76,7 @@ label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transpa
 .send{width:100%;border:0;font:inherit;font-weight:700;cursor:pointer}.send.ok{background:var(--accs);color:var(--acc)}
 .send.off{opacity:.45;pointer-events:none}
 .reset{display:block;margin:22px auto 0;background:none;border:0;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.home{color:var(--mut);font-size:12.5px;text-decoration:none}
 .err{text-align:center;color:var(--mut);padding:40px 10px}
 </style>
 </head>
@@ -100,7 +101,7 @@ function render(){
  D.dishes.forEach((d,j)=>d.steps.forEach((_,i)=>add("d"+j,"d"+j+"_"+i)));
  const firstOpen=["s2","s3",...D.dishes.map((_,j)=>"d"+j)].find(s=>secKeys[s].some(k=>!S[k]));
  const isOpen=s=>S["open_"+s]!=null?S["open_"+s]:s===firstOpen;
- let h=`<header><div class="w">${esc(D.week)}</div><h1>${esc(D.title)}</h1><div class="badges">${D.badges.map(b=>`<span>${esc(b)}</span>`).join("")}</div></header>
+ let h=`<header><a class="home" href="./">← كل التقارير</a> · <a class="home" href="../">⌂ الرئيسية</a><div class="w">${esc(D.week)}</div><h1>${esc(D.title)}</h1><div class="badges">${D.badges.map(b=>`<span>${esc(b)}</span>`).join("")}</div></header>
  <div class="bar"><div class="t"><span>الإنجاز</span><span id="pct"></span></div><div class="tr"><i id="pbar"></i></div></div>
  <div class="dishes">${D.dishes.map((d,j)=>`<a href="#d${j}" data-j="${j}"><div class="im" data-q="${esc(d.q)}" data-img="${esc(d.img)}"><span class="no">${an(d.n)}</span></div><b>${esc(d.name)}</b><small>${esc(d.slot)}</small></a>`).join("")}</div>`;
  h+=sec("s2","١","جمع الأغراض","حطّي كل شي عالبنك قبل ما تبلشي",secKeys.s2,
