@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تقرير الطبخ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#faf6f0,#17140f);--card:light-dark(#fff,#221d17);--ink:light-dark(#2e2620,#efe7dc);--mut:light-dark(#8c7f72,#a39585);
+ --line:light-dark(#eee3d6,#352d24);--acc:light-dark(#5f6b3a,#9fb06a);--accs:light-dark(#eef1e2,#2c3120);--warm:light-dark(#b5651d,#e0a15a);--warms:light-dark(#fff4e3,#33271a)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 80px}
+header{padding:6px 2px 10px}
+header .w{color:var(--mut);font-size:13px}
+header h1{margin:2px 0 8px;font-size:24px;line-height:1.3}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badges span{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:1px 10px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 2px 8px;margin:0 -2px}
+.bar .t{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:5px}
+.bar .tr{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.dishes{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.dishes a{flex:0 0 108px;scroll-snap-align:start;text-decoration:none;color:inherit;text-align:center}
+.dishes .im{width:108px;height:108px;border-radius:14px}
+.dishes b{display:block;font-size:12px;line-height:1.35;margin-top:5px;font-weight:600}
+.dishes small{display:block;font-size:10.5px;color:var(--mut);line-height:1.3}
+.im{background:linear-gradient(135deg,#c9a47e,#e8d2b4) center/cover no-repeat;position:relative}
+.im .no{position:absolute;top:6px;right:6px;background:var(--card);color:var(--ink);font-size:12px;font-weight:700;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px}
+details.sec>summary::-webkit-details-marker{display:none}
+summary .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accs);color:var(--acc);font-weight:700;display:grid;place-items:center;font-size:14px}
+summary h2{margin:0;font-size:17px;flex:1;line-height:1.35}
+summary h2 small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+summary .cnt{font-size:12.5px;color:var(--mut);white-space:nowrap}
+summary .cnt.done{color:var(--acc);font-weight:700}
+summary:after{content:"⌄";color:var(--mut);font-size:18px;transition:transform .2s}
+details[open]>summary:after{transform:rotate(180deg)}
+.list{padding:0 8px 8px}
+label.it{display:flex;align-items:flex-start;gap:12px;padding:11px 8px;border-top:1px solid var(--line);cursor:pointer}
+label.it:first-child{border-top:0}
+label.it input{appearance:none;-webkit-appearance:none;flex:0 0 24px;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--mut);border-radius:7px;display:grid;place-items:center;transition:.15s}
+label.it input:checked{background:var(--acc);border-color:var(--acc)}
+label.it input:checked:after{content:"✓";color:#fff;font-size:15px;font-weight:700}
+label.it .tx{flex:1;min-width:0}
+label.it .q{display:block;font-size:13px;color:var(--mut)}
+label.it .for{font-size:11px;color:var(--mut);white-space:nowrap;margin-top:3px}
+label.it:has(input:checked) .tx{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
+label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transparent}
+.when{display:inline-block;font-size:11.5px;color:var(--warm);font-weight:600}
+.dish .hero{height:170px;border-radius:0}
+.dish .hd{padding:12px 16px 4px}
+.dish .hd .slot{font-size:12px;color:var(--warm);font-weight:600}
+.dish .hd h3{margin:0;font-size:19px;line-height:1.35}
+.dish .hd .meta{font-size:12.5px;color:var(--mut)}
+.dish h4{margin:14px 16px 4px;font-size:13px;color:var(--mut);font-weight:600}
+.ing{margin:0 16px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ing li{font-size:13px;background:var(--bg);border-radius:10px;padding:3px 10px}
+.ing li span{color:var(--mut)}
+.step .n{flex:0 0 22px;font-weight:700;color:var(--acc);font-size:14px;text-align:center}
+.tip{margin:10px 16px 0;background:var(--warms);border-radius:12px;padding:9px 12px;font-size:13.5px}
+.yt{margin:10px 16px 14px;display:flex;flex-wrap:wrap;gap:8px}
+.yt a{font-size:13px;color:var(--warm);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.rate{padding:4px 16px 14px}
+.rate .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.rate .r:first-child{border-top:0}
+.rate .r b{font-size:14px;font-weight:600;flex:1}
+.stars button{background:none;border:0;font-size:22px;padding:0 1px;color:var(--line);cursor:pointer}
+.stars button.on{color:var(--warm)}
+.send{display:block;text-align:center;margin:12px 0 0;background:var(--acc);color:#fff;text-decoration:none;border-radius:12px;padding:11px;font-weight:700}
+.reset{display:block;margin:22px auto 0;background:none;border:0;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.err{text-align:center;color:var(--mut);padding:40px 10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="err">عم حمّل التقرير…</div></div>
+<script>
+const id=new URLSearchParams(location.search).get("r")||"w20261213-b1";
+const KEY="rep-"+id;let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const an=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+let D;
+function item(k,html,cls=""){return `<label class="it ${cls}"><input type="checkbox" data-k="${k}" ${S[k]?"checked":""}><span class="tx">${html}</span></label>`}
+function sec(id,num,title,sub,keys,body,open){
+ const d=keys.filter(k=>S[k]).length;
+ return `<details class="sec" id="${id}" ${open?"open":""}><summary><span class="num">${num}</span><h2>${title}${sub?`<small>${sub}</small>`:""}</h2>${keys.length?`<span class="cnt ${d===keys.length?"done":""}" data-c="${id}">${d===keys.length?"✓ خلص":an(d)+" / "+an(keys.length)}</span>`:""}</summary>${body}</details>`}
+function render(){
+ const all=[],secKeys={};
+ const add=(s,k)=>{(secKeys[s]=secKeys[s]||[]).push(k);all.push(k)};
+ D.all.forEach((_,i)=>add("s2","a"+i));D.prep.forEach((_,i)=>add("s3","p"+i));
+ D.dishes.forEach((d,j)=>d.steps.forEach((_,i)=>add("d"+j,"d"+j+"_"+i)));
+ const firstOpen=["s2","s3",...D.dishes.map((_,j)=>"d"+j)].find(s=>secKeys[s].some(k=>!S[k]));
+ const isOpen=s=>S["open_"+s]!=null?S["open_"+s]:s===firstOpen;
+ let h=`<header><div class="w">${esc(D.week)}</div><h1>${esc(D.title)}</h1><div class="badges">${D.badges.map(b=>`<span>${esc(b)}</span>`).join("")}</div></header>
+ <div class="bar"><div class="t"><span>الإنجاز</span><span id="pct"></span></div><div class="tr"><i id="pbar"></i></div></div>
+ <div class="dishes">${D.dishes.map((d,j)=>`<a href="#d${j}" data-j="${j}"><div class="im" data-q="${esc(d.q)}" data-img="${esc(d.img)}"><span class="no">${an(d.n)}</span></div><b>${esc(d.name)}</b><small>${esc(d.slot)}</small></a>`).join("")}</div>`;
+ h+=sec("s2","١","جمع الأغراض","حطّي كل شي عالبنك قبل ما تبلشي",secKeys.s2,
+  `<div class="list">${D.all.map((a,i)=>item("a"+i,`${esc(a[0])}<span class="q">${esc(a[1])}</span>`)).join("")}</div>`,isOpen("s2"));
+ h+=sec("s3","٢","التجهيز","الأشيا اللي بتنعمل قبل الطبخ",secKeys.s3,
+  `<div class="list">${D.prep.map((p,i)=>item("p"+i,`${p[3]?'<span class="when">🔔 ':'<span class="when">'}${esc(p[1])}</span><br>${esc(p[0])}`,p[3]?"rem":"")).join("")}</div>`,isOpen("s3"));
+ D.dishes.forEach((d,j)=>{
+  const body=`<div class="im hero" data-q="${esc(d.q)}" data-img="${esc(d.img)}"></div>
+  <div class="hd"><div class="slot">${esc(d.slot)}</div><div class="meta">⏱ ${esc(d.time)} · ${esc(d.effort)} · ${esc(d.cuisine)}</div></div>
+  <h4>المكونات</h4><ul class="ing">${d.ing.map(x=>`<li>${esc(x[0])} <span>${esc(x[1])}</span></li>`).join("")}</ul>
+  <h4>الخطوات</h4><div class="list">${d.steps.map((s,i)=>item("d"+j+"_"+i,`<span style="display:flex;gap:8px"><span class="n step">${an(i+1)}</span><span>${esc(s)}</span></span>`)).join("")}</div>
+  ${d.tip?`<div class="tip">💡 ${esc(d.tip)}</div>`:""}
+  ${d.yt&&d.yt.length?`<div class="yt">${d.yt.map(y=>`<a href="${esc(y[1])}" target="_blank" rel="noopener">▶ ${esc(y[0])}</a>`).join("")}</div>`:""}`;
+  h+=sec("d"+j,an(d.n),esc(d.name),"",secKeys["d"+j],body,isOpen("d"+j)).replace('class="sec"','class="sec dish"');
+ });
+ h+=sec("rt","⭐","بعد الأكل","قيّموا كل طبخة وابعتوا عالغروب",[],
+  `<div class="rate">${D.dishes.map((d,j)=>`<div class="r"><b>${esc(d.name)}</b><span class="stars" data-j="${j}">${[1,2,3,4,5].map(v=>`<button data-j="${j}" data-v="${v}" class="${(S["r"+j]||0)>=v?"on":""}" aria-label="${v}">★</button>`).join("")}</span></div>`).join("")}<a class="send" id="send" target="_blank" rel="noopener">إرسال التقييم عالغروب</a></div>`,S.open_rt);
+ h+=`<button class="reset" id="reset">ابدأ من جديد (مسح كل العلامات)</button>`;
+ document.getElementById("app").innerHTML=h;
+ window.__all=all;progress();images();sendLink();
+}
+function progress(){const a=window.__all,d=a.filter(k=>S[k]).length,p=a.length?Math.round(d*100/a.length):0;
+ document.getElementById("pbar").style.width=p+"%";document.getElementById("pct").textContent=an(p)+"٪";}
+function counts(){document.querySelectorAll("details.sec").forEach(det=>{const c=det.querySelector(".cnt");if(!c)return;
+ const ins=det.querySelectorAll("input[type=checkbox]"),d=[...ins].filter(i=>i.checked).length;
+ c.textContent=d===ins.length?"✓ خلص":an(d)+" / "+an(ins.length);c.classList.toggle("done",d===ins.length);
+ if(d===ins.length&&det.open&&det.dataset.auto!=="1"){det.dataset.auto="1";setTimeout(()=>{det.open=false;const nx=det.nextElementSibling;if(nx&&nx.tagName==="DETAILS"&&!nx.open){nx.open=true;nx.scrollIntoView({behavior:"smooth",block:"start"})}},350)}})}
+function sendLink(){const lines=D.dishes.map((d,j)=>`${d.name}: ${S["r"+j]?"★".repeat(S["r"+j])+"☆".repeat(5-S["r"+j]):"ما انقيّمت"}`);
+ const t="⭐ تقييم "+D.title+"\n"+lines.join("\n");const a=document.getElementById("send");if(a)a.href="https://t.me/share/url?url="+encodeURIComponent(location.href)+"&text="+encodeURIComponent(t)}
+const IC={};try{Object.assign(IC,JSON.parse(localStorage.getItem("img-cache")||"{}"))}catch(e){}
+async function look(q){if(IC[q])return IC[q];try{const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=600&gsrsearch="+encodeURIComponent(q+" food filetype:bitmap"));const j=await r.json();const p=j.query&&Object.values(j.query.pages)[0];const u=p&&p.imageinfo&&p.imageinfo[0].thumburl;if(u){IC[q]=u;try{localStorage.setItem("img-cache",JSON.stringify(IC))}catch(e){}}return u}catch(e){}}
+function images(){document.querySelectorAll(".im").forEach(async e=>{let u=e.dataset.img;if(!u&&e.dataset.q)u=await look(e.dataset.q);if(u)e.style.backgroundImage=`url("${u}")`})}
+document.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();progress();counts()});
+document.addEventListener("click",e=>{
+ const s=e.target.closest(".stars button");if(s){const j=s.dataset.j,v=+s.dataset.v;S["r"+j]=S["r"+j]===v?0:v;save();
+  s.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v<=S["r"+j]));sendLink();return}
+ const a=e.target.closest(".dishes a");if(a){e.preventDefault();const det=document.getElementById("d"+a.dataset.j);det.open=true;det.scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(e.target.id==="reset"&&confirmReset())render();
+});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("sec")){S["open_"+d.id]=d.open;save()}},true);
+let armed=0;function confirmReset(){const b=document.getElementById("reset");if(!armed){armed=1;b.textContent="اضغطي كمان مرة للتأكيد";setTimeout(()=>{armed=0;b.textContent="ابدأ من جديد (مسح كل العلامات)"},3000);return false}S={};save();armed=0;return true}
+fetch(id+".json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;document.title=j.title;render()}).catch(()=>{document.getElementById("app").innerHTML='<div class="err">ما قدرت حمّل التقرير، حدّثي الصفحة</div>'});
+</script>
+</body>
+</html>
