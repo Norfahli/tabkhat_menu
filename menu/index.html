@@ -137,6 +137,7 @@ main{padding-top:12px}
 <a class="go" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">إرسال</a>
 </div></div>
 
+<script src="../config.js?v=1"></script><script src="../db.js?v=1"></script>
 <script src="../img.js?v=3"></script>
 <script>
 const an=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
@@ -194,6 +195,16 @@ function bar(){
  go.href="https://t.me/share/url?url="+encodeURIComponent(location.href.split("#")[0])+"&text="+encodeURIComponent(text(b));
 }
 function render(){folds();body();bar()}
+// Supabase: الإرسال بيحفظ الاختيارات ويعتمد اليومين، وبعدين بيفتح تيليغرام متل قبل
+document.getElementById("go").addEventListener("click",async e=>{
+ if(!D||!D.db)return;const go=e.currentTarget;if(go.getAttribute("aria-disabled")==="true"||go.dataset.busy)return;
+ e.preventDefault();const b=block(),href=go.href,tab=window.open("","_blank");go.dataset.busy=1;go.textContent="عم يحفظ…";
+ try{for(const s of b.slots){const k=s[0],v=st.pick[k];if(appr(k)||!v||v===NONE||!D.ids[v])continue;await DB.rpc("choose_slot",{p_week:D.week,p_slot:k,p_dish:D.ids[v]})}
+  await DB.rpc("approve_block",{p_week:D.week,p_block:b.id});
+  if(tab)tab.location.href=href;else location.href=href;
+  const nd=await DB.menu("../");delete go.dataset.busy;boot(nd)}
+ catch(err){if(tab)tab.close();delete go.dataset.busy;alert("ما انحفظ، جرّب كمان مرة");bar()}
+});
 function hydrate(){document.querySelectorAll("img[data-n]").forEach(async im=>{const n=im.dataset.n;let u=D.fixed[n];
  if(!u&&window.pickImg)u=await pickImg(D.queries[n]);
  if(u&&/^https:\/\//.test(u)){im.onerror=()=>{im.hidden=true};im.src=u;im.hidden=false}})}
@@ -210,11 +221,12 @@ function boot(data){
  D=data;document.getElementById("ttl").textContent=D.title;document.getElementById("rule").textContent=D.rule||"";
  st={b:(D.blocks.find(b=>!blockDone(b))||D.blocks[0]).id,i:{},pick:{},q:""};
  try{const x=JSON.parse(localStorage.getItem("menu2-"+D.week)||"null");if(x&&x.pick)st=Object.assign(st,x,{q:""})}catch(e){}
+ for(const k in D.chosen||{})if(!st.pick[k])st.pick[k]=D.chosen[k];
  for(const k in D.approved)delete st.pick[k];
  for(const b of D.blocks)if(st.i[b.id]==null){const j=b.slots.findIndex(s=>!appr(s[0]));st.i[b.id]=j<0?0:j}
  render();
 }
-fetch("../data.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(boot).catch(()=>{document.getElementById("main").innerHTML='<div class="empty">ما قدرت حمّل المنيو، حدّث الصفحة</div>'});
+(DB.on?DB.menu("../"):fetch("../data.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})).then(boot).catch(()=>{document.getElementById("main").innerHTML='<div class="empty">ما قدرت حمّل المنيو، حدّث الصفحة</div>'});
 }
 </script>
 </body>

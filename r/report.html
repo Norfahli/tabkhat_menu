@@ -82,6 +82,7 @@ label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transpa
 </head>
 <body>
 <div class="wrap" id="app"><div class="err">عم حمّل التقرير…</div></div>
+<script src="../config.js?v=1"></script><script src="../db.js?v=1"></script>
 <script src="../img.js?v=3"></script>
 <script>
 const id=new URLSearchParams(location.search).get("r")||"w20261213-b1";
@@ -136,7 +137,8 @@ function sendLink(){const a=document.getElementById("send");if(!a)return;const a
 function sig(){return D.dishes.map((d,j)=>S["r"+j]||0).join("")}
 async function sendRating(){const a=document.getElementById("send");a.textContent="عم يبعت…";
  const body=new URLSearchParams({type:"rating",report:id,ratings:sig(),names:D.dishes.map(d=>d.name).join("|"),sent_at:new Date().toISOString()});
- try{await fetch(HOOK,{method:"POST",mode:"no-cors",body});S.sentSig=sig();save();sendLink()}catch(e){a.textContent="ما وصل، جرّبي كمان مرة"}}
+ try{if(DB.on){const m=await DB.ids(D.dishes.map(d=>d.name)),ds=[],sv=[];D.dishes.forEach((d,j)=>{if(S["r"+j]&&m[d.name]){ds.push(m[d.name]);sv.push(S["r"+j])}});
+   if(ds.length)await DB.rpc("add_ratings",{p_week:id.split("-")[0],p_dishes:ds,p_stars:sv})}else await fetch(HOOK,{method:"POST",mode:"no-cors",body});S.sentSig=sig();save();sendLink()}catch(e){a.textContent="ما وصل، جرّبي كمان مرة"}}
 const IC={};try{Object.assign(IC,JSON.parse(localStorage.getItem("img-cache")||"{}"))}catch(e){}
 async function look(q){return window.pickImg?pickImg(q):null}
 function images(){document.querySelectorAll(".im").forEach(async e=>{let u=e.dataset.img;if(!u&&e.dataset.q)u=await look(e.dataset.q);if(u)e.style.backgroundImage=`url("${u}")`})}

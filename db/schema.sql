@@ -1,5 +1,5 @@
 -- طبخات الأسبوع — قاعدة البيانات (Supabase / PostgreSQL)
--- شغّل هالملف مرة وحدة. بيعمل الجداول والقيود والفهارس وسياسات الأمان (RLS).
+-- بينفع ينشغّل أكتر من مرة بدون ما يخرّب شي (بعدو شغّل db/seed.sql). بيعمل الجداول والقيود والفهارس وسياسات الأمان (RLS).
 -- الصفحات بتستعمل المفتاح العام (anon) فقط: قراءة كل شي، وتعديل محدود عن طريق دوال (RPC).
 -- الإضافة والمسح الكامل بيصيروا من لوحة Supabase أو من Claude بس.
 
@@ -18,8 +18,10 @@ create table if not exists dishes (
   image_url   text not null default '',
   health      text not null default 'أصفر' check (health in ('أخضر','أصفر','أحمر')),
   swap        text not null default '',          -- نسخة أخف للأكلات التقيلة
+  img_query   text not null default '',          -- كلمات البحث عن صورة إذا ما في image_url
   updated_at  timestamptz not null default now()
 );
+alter table dishes add column if not exists img_query text not null default '';
 create index if not exists dishes_status_idx on dishes (status);
 create index if not exists dishes_meal_protein_idx on dishes (meal, protein);
 
@@ -84,12 +86,18 @@ alter table ratings    enable row level security;
 alter table pantry     enable row level security;
 
 -- القراءة مسموحة للصفحات
-create policy "read dishes"     on dishes     for select to anon using (true);
-create policy "read rules"      on rules      for select to anon using (true);
-create policy "read weeks"      on weeks      for select to anon using (true);
+drop policy if exists "read dishes" on dishes;
+create policy "read dishes" on dishes for select to anon using (true);
+drop policy if exists "read rules" on rules;
+create policy "read rules" on rules for select to anon using (true);
+drop policy if exists "read weeks" on weeks;
+create policy "read weeks" on weeks for select to anon using (true);
+drop policy if exists "read plan_slots" on plan_slots;
 create policy "read plan_slots" on plan_slots for select to anon using (true);
-create policy "read ratings"    on ratings    for select to anon using (true);
-create policy "read pantry"     on pantry     for select to anon using (true);
+drop policy if exists "read ratings" on ratings;
+create policy "read ratings" on ratings for select to anon using (true);
+drop policy if exists "read pantry" on pantry;
+create policy "read pantry" on pantry for select to anon using (true);
 -- ما في سياسات كتابة للـ anon: الكتابة بس عن طريق الدوال تحت.
 
 -- لايك / دسلايك من صفحة التفضيلات
