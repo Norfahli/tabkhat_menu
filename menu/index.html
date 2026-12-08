@@ -69,6 +69,7 @@ button{cursor:pointer}
 .card.cap{opacity:.38}.card.cap .ct:after{content:" · في وحدة تقيلة بهاليومين"}
 .home{display:inline-block;color:#fbf6ee;opacity:.85;font-size:12.5px;text-decoration:none;margin-bottom:2px}
 .hid{font-size:11.5px;color:var(--mut);margin:2px 0 4px}
+.unlock{display:block;width:100%;margin:0 0 12px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -140,10 +141,10 @@ main{padding-top:12px}
 </style>
 <div class="bar"><div class="wrap">
 <span class="s" id="stat"></span>
-<a class="go" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">إرسال</a>
+<a class="go" id="go" href="#" aria-disabled="true">ترحيل</a>
 </div></div>
 
-<script src="../config.js?v=3"></script><script src="../db.js?v=3"></script>
+<script src="../config.js?v=4"></script><script src="../db.js?v=4"></script>
 <script src="../img.js?v=3"></script>
 <script>
 const an=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
@@ -168,7 +169,7 @@ function options(slot){
 }
 function folds(){
  document.getElementById("folds").innerHTML=D.blocks.map(b=>{const n=b.slots.filter(s=>val(s[0])).length,done=blockDone(b);
-  return `<button class="fold${done?" done":""}" role="tab" data-b="${b.id}" aria-selected="${st.b===b.id}">${esc(b.t)}<small>${done?"✓ معتمد، التقرير جاهز":an(n)+" من "+an(b.slots.length)}</small></button>`}).join("");
+  return `<button class="fold${done?" done":""}" role="tab" data-b="${b.id}" aria-selected="${st.b===b.id}">${esc(b.t)}<small>${done?"✓ مرحّل، التقرير جاهز":an(n)+" من "+an(b.slots.length)}</small></button>`}).join("");
 }
 function H(n){const h=D.health||{};return (h.r||[]).includes(n)?"r":(h.g||[]).includes(n)?"g":"y"}
 function redsIn(b,except){return b.slots.filter(s=>s[0]!==except).map(s=>val(s[0])).filter(v=>v&&H(v)==="r").length}
@@ -178,9 +179,9 @@ function body(){
  const shown=lock?opts:opts.filter(o=>!q||o.name.includes(q)||o.cuisine.includes(q));
  const dots=b.slots.map((s,j)=>`<button data-go="${j}" aria-label="${esc(s[1])}" class="${j===i?"cur ":""}${appr(s[0])?"ok":st.pick[s[0]]?"pick":""}"></button>`).join("");
  const rep=(D.reports||{})[b.id];
- document.getElementById("main").innerHTML=`${rep&&blockDone(b)?`<a class="rep" href="../${rep}">📄 افتح تقرير الطبخ لهاليومين</a>`:""}<div class="prog"><span class="lbl">${an(i+1)} من ${an(b.slots.length)}</span><div class="dots">${dots}</div></div>
+ document.getElementById("main").innerHTML=`${rep&&blockDone(b)?`<a class="rep" href="../${rep}">📄 افتح تقرير الطبخ لهاليومين</a>`:""}${D.db&&b.slots.some(x=>appr(x[0]))?`<button class="unlock" id="unlock" type="button">🔓 فك الترحيل لعدّل هاليومين</button>`:""}<div class="prog"><span class="lbl">${an(i+1)} من ${an(b.slots.length)}</span><div class="dots">${dots}</div></div>
  <section class="slot"><h2>${esc(t)}</h2>${sub?`<div class="sub">${esc(sub)}</div>`:""}
- ${lock?`<div class="locked">✓ معتمد: ${esc(lock)}</div>`:`<div class="search"><input id="q" type="search" placeholder="ابحث عن أكلة أو مطبخ…" value="${esc(q)}" aria-label="بحث"></div>`}
+ ${lock?`<div class="locked">✓ مرحّل: ${esc(lock)}</div>`:`<div class="search"><input id="q" type="search" placeholder="ابحث عن أكلة أو مطبخ…" value="${esc(q)}" aria-label="بحث"></div>`}
  ${(D.hidden||{})[slot[3]]?`<div class="hid">+ ${an((D.hidden||{})[slot[3]])} أصناف شامية مخفية لحد ٧ كانون الثاني</div>`:""}<div class="legend"><span><i class="hd g"></i>خفيف</span><span><i class="hd y"></i>معتدل</span><span><i class="hd r"></i>تقيل، وحدة بس بكل يومين</span></div>
  ${lun&&!lock?`<div class="sub">الأكلات اللي بتمشي مع «${esc(lun.name)}» طالعة أول</div>`:""}
  <div class="grid">${shown.map(o=>{const on=val(k)===o.name;return `<button class="card${lock&&on?" appr":""}${!lock&&!on&&H(o.name)==="r"&&redsIn(b,k)?" cap":""}" data-k="${k}" data-v="${esc(o.name)}" aria-pressed="${on}" ${(lock&&!on)||(!lock&&!on&&H(o.name)==="r"&&redsIn(b,k))?"disabled":""}><div class="ph">${esc(o.cuisine)}<span class="hd ${H(o.name)}"></span><img data-n="${esc(o.name)}" alt="" hidden loading="lazy"></div>${o.tag?`<span class="tg">${esc(o.tag)}</span>`:""}${lun&&o.cuisine===lun.cuisine?'<span class="mt">بيمشي مع الغدا</span>':""}<div class="nm">${esc(o.name)}</div><div class="ct">${esc(o.cuisine)}</div></button>`}).join("")}
@@ -193,24 +194,28 @@ function body(){
 function text(b){return [`🍽️ ${D.title}`,`▪️ ${b.t}`,...b.slots.map(s=>`${s[1]}: ${val(s[0])||"—"}${appr(s[0])?" (معتمد)":""}`)].join("\n")}
 function bar(){
  const b=block(),go=document.getElementById("go"),s=document.getElementById("stat");
- if(blockDone(b)){go.textContent="✓ معتمد";go.className="go done";go.setAttribute("aria-disabled","true");s.textContent=`${b.t}: كل شي معتمد، والتقرير جاهز`;return}
+ if(blockDone(b)){go.textContent="✓ مرحّل";go.className="go done";go.setAttribute("aria-disabled","true");s.textContent=`${b.t}: مرحّل، والتقرير جاهز`;return}
  const open=b.slots.filter(x=>!appr(x[0])),n=open.filter(x=>st.pick[x[0]]).length;
- go.className="go";go.textContent=`إرسال ${b.t}`;
+ go.className="go";go.textContent=`ترحيل ${b.t}`;
  s.textContent=`${an(n)} من ${an(open.length)} خانة مختارة`;
  go.setAttribute("aria-disabled",n?"false":"true");
- go.href="https://t.me/share/url?url="+encodeURIComponent(location.href.split("#")[0])+"&text="+encodeURIComponent(text(b));
 }
 function render(){folds();body();bar()}
-// Supabase: الإرسال بيحفظ الاختيارات ويعتمد اليومين، وبعدين بيفتح تيليغرام متل قبل
+// الترحيل بيحفظ الاختيارات ويعتمد اليومين بالداتابيز، وبيطلع التقرير لحاله
 document.getElementById("go").addEventListener("click",async e=>{
  if(!D||!D.db)return;const go=e.currentTarget;if(go.getAttribute("aria-disabled")==="true"||go.dataset.busy)return;
- e.preventDefault();const b=block(),href=go.href,tab=window.open("","_blank");go.dataset.busy=1;go.textContent="عم يحفظ…";
+ e.preventDefault();const b=block();go.dataset.busy=1;go.textContent="عم يرحّل…";
  try{for(const s of b.slots){const k=s[0],v=st.pick[k];if(appr(k)||!v||v===NONE||!D.ids[v])continue;await DB.rpc("choose_slot",{p_week:D.week,p_slot:k,p_dish:D.ids[v]})}
   await DB.rpc("approve_block",{p_week:D.week,p_block:b.id});
-  if(tab)tab.location.href=href;else location.href=href;
   const nd=await DB.menu("../");delete go.dataset.busy;boot(nd)}
- catch(err){if(tab)tab.close();delete go.dataset.busy;alert("ما انحفظ، جرّب كمان مرة");bar()}
+ catch(err){delete go.dataset.busy;alert("ما انحفظ، جرّب كمان مرة");bar()}
 });
+// فك الترحيل: كبسة للتأكيد، والاختيارات بتضل متل ما هي بس بترجع قابلة للتغيير
+let unArm=0;
+document.addEventListener("click",async e=>{const u=e.target.closest("#unlock");if(!u)return;
+ if(!unArm){unArm=1;u.textContent="اكبس كمان مرة للتأكيد";setTimeout(()=>{unArm=0;if(u.isConnected)u.textContent="🔓 فك الترحيل لعدّل هاليومين"},3000);return}
+ unArm=0;u.disabled=true;u.textContent="عم يفك…";
+ try{await DB.rpc("unapprove_block",{p_week:D.week,p_block:block().id});boot(await DB.menu("../"))}catch(err){alert("ما زبط، جرّب كمان مرة");u.disabled=false}});
 function hydrate(){document.querySelectorAll("img[data-n]").forEach(async im=>{const n=im.dataset.n;let u=D.fixed[n];
  if(!u&&window.pickImg)u=await pickImg(D.queries[n]);
  if(u&&/^https:\/\//.test(u)){im.onerror=()=>{im.hidden=true};im.src=u;im.hidden=false}})}

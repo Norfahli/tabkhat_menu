@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الإعدادات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Cairo,system-ui,sans-serif}
+header{background:var(--oli);color:#fbf6ee}
+.hw{max-width:560px;margin:0 auto;padding:14px 16px 14px}
+.home{color:#fbf6ee;opacity:.85;font-size:12.5px;text-decoration:none}
+h1{margin:2px 0 0;font:700 23px/1.3 "Reem Kufi",Cairo,sans-serif}
+.sub{font-size:13px;opacity:.85}
+main{max-width:560px;margin:0 auto;padding:14px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.card h2{margin:0 0 6px;font-size:16px}
+label{display:block;font-weight:600;margin:12px 0 3px}
+label:first-of-type{margin-top:0}
+.hint{display:block;font-size:12.5px;color:var(--mut);font-weight:400;line-height:1.5}
+input[type=text],input[type=password],input[type=date],input[type=url]{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);direction:ltr;text-align:left}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.row span{flex:1}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--oli)}
+.btns{display:flex;gap:8px;margin-top:4px}
+button{flex:1;font:inherit;font-weight:700;padding:11px;border:0;border-radius:12px;background:var(--oli);color:#fff;cursor:pointer}
+button.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5}
+#msg{min-height:22px;margin:10px 2px 0;font-size:14px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.st{font-size:13px;color:var(--mut)}
+:root{--bg:#fbf6ee;--card:#fff;--ink:#2b1d14;--mut:#7a6658;--line:#eadfd2;--oli:#5f6b2e;--ok:#3f8f55;--bad:#b8461f}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1611;--card:#262019;--ink:#f1e6d8;--mut:#b8a493;--line:#3a2f26;--oli:#4a5424;--ok:#5fae73;--bad:#e07a55}}
+</style>
+</head>
+<body>
+<header><div class="hw"><a class="home" href="../">⌂ الرئيسية</a><h1>الإعدادات</h1><div class="sub">الشغلات اللي بيحتاجها النظام منك مرة وحدة</div></div></header>
+<main>
+<div class="card">
+ <h2>🔐 الرمز السري</h2>
+ <label for="pin">الرمز<span class="hint" id="pinHint">أول مرة: اكتب رمز جديد (٤ أرقام أو أكتر) وبيصير هو رمزك. بعدها كل تعديل بدو ياه.</span></label>
+ <input type="password" id="pin" inputmode="numeric" autocomplete="off">
+</div>
+<div class="card">
+ <h2>🤖 بوت تيليغرام للتذكيرات</h2>
+ <div class="st" id="botSt"></div>
+ <label for="token">رمز البوت (Token)<span class="hint">من BotFather بتيليغرام: ‎/mybots ← البوت ← API Token. بيضل مخفي بالداتابيز، والصفحات ما بتقدر تقراه. اتركه فاضي إذا ما بدك تغيّره.</span></label>
+ <input type="password" id="token" autocomplete="off" placeholder="123456:ABC...">
+ <label for="chat">رقم الغروب (Chat ID)<span class="hint">رقم غروب «طبخات الاسبوع». البوت لازم يكون عضو فيه.</span></label>
+ <input type="text" id="chat" autocomplete="off">
+</div>
+<div class="card">
+ <h2>⏰ شو بيوصل للغروب</h2>
+ <div class="row"><span>تذكيرات التحضير قبل بيوم<span class="hint">كل يوم ٦ المسا: تتبيل، تنزيل لحمة من الفريزر… من وصفات الأكلات المرحّلة.</span></span><input type="checkbox" id="rem"></div>
+ <div class="row"><span>رابط قائمة التسوق<span class="hint">يوم الخميس ٦ المسا، قبل أسبوع الطبخ.</span></span><input type="checkbox" id="shop"></div>
+ <label for="from">التذكيرات بتبلّش من أسبوع<span class="hint">أسبوع ١٣ كانون الأول إلو تذكيرات قديمة شغّالة، فالجديدة من بعده.</span></label>
+ <input type="date" id="from">
+ <label for="site">رابط الموقع<span class="hint">بيستعمله البوت بالرسائل.</span></label>
+ <input type="url" id="site">
+</div>
+<div class="btns"><button id="save" type="button">حفظ</button><button id="test" class="sec" type="button">جرّب البوت</button></div>
+<div id="msg"></div>
+</main>
+<script src="../config.js?v=4"></script><script src="../db.js?v=4"></script>
+<script>
+const $=id=>document.getElementById(id),msg=(t,ok)=>{$("msg").textContent=t;$("msg").className=ok?"ok":"bad"};
+const err=e=>{const m=String(e&&e.message||e);try{return JSON.parse(m).message}catch(x){return m}};
+async function load(){const s=await DB.rpc("public_settings",{});
+ $("pinHint").textContent=s.has_pin?"اكتب رمزك لتحفظ أي تعديل.":"أول مرة: اكتب رمز جديد (٤ أرقام أو أكتر) وبيصير هو رمزك. بعدها كل تعديل بدو ياه.";
+ $("botSt").textContent=s.has_token?"✓ في رمز بوت محفوظ":"لسا ما في رمز بوت، فالتذكيرات ما عم توصل";
+ $("chat").value=s.chat_id||"";$("site").value=s.site_url||"";$("from").value=s.reminders_from||"";
+ $("rem").checked=s.reminders_on==="yes";$("shop").checked=s.shop_reminder==="yes"}
+$("save").onclick=async()=>{const b=$("save");b.disabled=true;msg("عم يحفظ…",true);
+ try{await DB.rpc("save_settings",{p_pin:$("pin").value,p_values:{bot_token:$("token").value.trim(),chat_id:$("chat").value.trim(),site_url:$("site").value.trim(),
+   reminders_on:$("rem").checked?"yes":"no",shop_reminder:$("shop").checked?"yes":"no",reminders_from:$("from").value}});
+  $("token").value="";msg("✓ انحفظ",true);load()}catch(e){msg(err(e),false)}b.disabled=false};
+$("test").onclick=async()=>{const b=$("test");b.disabled=true;
+ try{const r=await DB.rpc("test_bot",{p_pin:$("pin").value});msg(r==null?"لسا ما في رمز بوت أو رقم غروب":"انبعتت رسالة تجربة للغروب، شوف إذا وصلت",r!=null)}catch(e){msg(err(e),false)}b.disabled=false};
+DB.on?load().catch(()=>msg("ما قدرت حمّل الإعدادات",false)):msg("الإعدادات بتشتغل مع الداتابيز بس",false);
+</script>
+</body>
+</html>

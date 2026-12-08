@@ -183,3 +183,6 @@ alter table dishes add column if not exists recipe_on date;
 -- ما في أكلة بتدخل التفضيلات أو المنيو بدون وصفتها كاملة (إلا المرفوضة)
 alter table dishes drop constraint if exists dish_has_recipe;
 alter table dishes add constraint dish_has_recipe check (status = 'مرفوضة' or (jsonb_array_length(ingredients) > 0 and jsonb_array_length(steps) > 0));
+
+-- ───────────── النظام الكامل (ecosystem) ─────────────
+-- الكود الكامل بـ db/ecosystem.sql (مطبّق على Supabase كـ migrations: ecosystem_core, unlock_block)

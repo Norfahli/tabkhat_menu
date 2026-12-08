@@ -21,12 +21,16 @@
   // نفس منطق tools/build.py، بس بيشتغل بالمتصفح كل ما تنفتح الصفحة
   async function menu(base) {
     const [weeks, dishes, rulesRows] = await Promise.all([
-      get("weeks?select=id,title,starts_on&order=starts_on.desc&limit=1"),
+      get("weeks?select=id,title,starts_on&order=starts_on.desc&limit=4"),
       get("dishes?select=id,meal,name,cuisine,protein,status,prep_min,image_url,health,swap,img_query&limit=5000"),
       get("rules?select=key,value")]);
-    const wk = weeks[0];
-    if (!wk) throw new Error("no week");
-    const slots = await get("plan_slots?select=slot_key,block,position,title,subtitle,list_key,lunch_slot,dish_id,approved&week_id=eq." + encodeURIComponent(wk.id) + "&order=position");
+    if (!weeks.length) throw new Error("no week");
+    // أقرب أسبوع لسا ما خلص وفيه خانات مش مرحّلة، وإلا آخر أسبوع
+    const allSlots = await get("plan_slots?select=week_id,slot_key,block,position,title,subtitle,list_key,lunch_slot,dish_id,approved&week_id=in.(" + weeks.map(w => '"' + w.id + '"').join(",") + ")&order=position");
+    const now = new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);
+    const end = w => { const d = new Date(w.starts_on + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 5); return d.toISOString().slice(0, 10); };
+    const wk = [...weeks].reverse().find(w => end(w) >= now && allSlots.some(s => s.week_id === w.id && !s.approved)) || weeks[0];
+    const slots = allSlots.filter(s => s.week_id === wk.id);
     // كل يومين إلهن تقرير بيتركّب من الداتابيز
     const reps = {};
     slots.forEach(s => { reps[s.block] = "r/report.html?w=" + encodeURIComponent(wk.id) + "&b=" + s.block; });

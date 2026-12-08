@@ -79,6 +79,9 @@ label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transpa
 .home{color:var(--mut);font-size:12.5px;text-decoration:none}
 .err{text-align:center;color:var(--mut);padding:40px 10px}
 
+.qf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 10px;font-size:12.5px;color:var(--mut)}
+.qf button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:16px;padding:2px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.qf button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 /* light + dark colours through a media query, so older browsers keep them */
 :root{--bg:#faf6f0;--card:#fff;--ink:#2e2620;--mut:#8c7f72;--line:#eee3d6;--acc:#5f6b3a;--accs:#eef1e2;--warm:#b5651d;--warms:#fff4e3}
 @media (prefers-color-scheme:dark){:root{--bg:#17140f;--card:#221d17;--ink:#efe7dc;--mut:#a39585;--line:#352d24;--acc:#9fb06a;--accs:#2c3120;--warm:#e0a15a;--warms:#33271a}}
@@ -88,7 +91,7 @@ label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transpa
 </head>
 <body>
 <div class="wrap" id="app"><div class="err">عم حمّل التقرير…</div></div>
-<script src="../config.js?v=3"></script><script src="../db.js?v=3"></script>
+<script src="../config.js?v=4"></script><script src="../db.js?v=4"></script>
 <script src="../img.js?v=3"></script>
 <script>
 const QS=new URLSearchParams(location.search);
@@ -127,8 +130,8 @@ function render(){
   ${d.yt&&d.yt.length?`<div class="yt">${d.yt.map(y=>`<a href="${esc(y[1])}" target="_blank" rel="noopener">▶ ${esc(y[0])}</a>`).join("")}</div>`:""}`;
   h+=sec("d"+j,an(d.n),esc(d.name),"",secKeys["d"+j],body,isOpen("d"+j)).replace('class="sec"','class="sec dish"');
  });
- h+=sec("rt","⭐","بعد الأكل","قيّموا كل طبخة واضغطوا حفظ، والتقييم بيوصلني وبيرتّب الأكلات",[],
-  `<div class="rate">${D.dishes.map((d,j)=>`<div class="r"><b>${esc(d.name)}</b><span class="stars" data-j="${j}">${[1,2,3,4,5].map(v=>`<button data-j="${j}" data-v="${v}" class="${(S["r"+j]||0)>=v?"on":""}" aria-label="${v}">★</button>`).join("")}</span></div>`).join("")}<button class="send" id="send" type="button">حفظ التقييم</button></div>`,S.open_rt);
+ h+=sec("rt","⭐","بعد الأكل","قيّموا كل طبخة واضغطوا حفظ. والكمية بتتعدّل لحالها المرة الجاية حسب جوابكم",[],
+  `<div class="rate">${D.dishes.map((d,j)=>`<div class="r"><b>${esc(d.name)}</b><span class="stars" data-j="${j}">${[1,2,3,4,5].map(v=>`<button data-j="${j}" data-v="${v}" class="${(S["r"+j]||0)>=v?"on":""}" aria-label="${v}">★</button>`).join("")}</span></div>${d.id?`<div class="qf"><span>الكمية:</span>${[[1,"كانت كتير"],[0,"مظبوطة"],[-1,"كانت قليلة"]].map(([v,t])=>`<button type="button" data-qf="${j}" data-qv="${v}" class="${S["qf"+j]===v?"on":""}">${t}</button>`).join("")}</div>`:""}`).join("")}<button class="send" id="send" type="button">حفظ التقييم</button></div>`,S.open_rt);
  h+=`<button class="reset" id="reset">ابدأ من جديد (مسح كل العلامات)</button>`;
  document.getElementById("app").innerHTML=h;
  window.__all=all;progress();images();sendLink();
@@ -156,6 +159,10 @@ document.addEventListener("click",e=>{
   s.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v<=S["r"+j]));sendLink();return}
  const a=e.target.closest(".dishes a");if(a){e.preventDefault();const det=document.getElementById("d"+a.dataset.j);det.open=true;det.scrollIntoView({behavior:"smooth",block:"start"});return}
  if(e.target.id==="send"){sendRating();return}
+ const qf=e.target.closest("[data-qf]");if(qf){const j=+qf.dataset.qf,v=+qf.dataset.qv;if(S["qf"+j]===v)return;
+  qf.parentNode.querySelectorAll("button").forEach(b=>b.disabled=true);
+  DB.rpc("qty_feedback",{p_dish:D.dishes[j].id,p_v:v}).then(()=>{S["qf"+j]=v;save();qf.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=false;b.classList.toggle("on",+b.dataset.qv===v)})})
+   .catch(()=>{qf.parentNode.querySelectorAll("button").forEach(b=>b.disabled=false);alert("ما انحفظ، جرّب كمان مرة")});return}
  if(e.target.id==="reset"&&confirmReset())render();
 });
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("sec")){S["open_"+d.id]=d.open;save()}},true);
@@ -175,17 +182,17 @@ async function fromDB(){
  const [wk]=await DB.get("weeks?select=id,title,starts_on&id=eq."+encodeURIComponent(WK));
  const slots=await DB.get("plan_slots?select=slot_key,title,dish_id,approved&week_id=eq."+encodeURIComponent(WK)+"&block=eq."+encodeURIComponent(BK)+"&dish_id=not.is.null&order=position");
  if(!wk||!slots.length)throw 0;
- const ds=await DB.get("dishes?select=id,name,cuisine,protein,prep_min,image_url,img_query,ingredients,steps,prep,tip,portion,effort,youtube&id=in.("+slots.map(s=>s.dish_id).join(",")+")");
+ const ds=await DB.get("dishes?select=id,qty_factor,name,cuisine,protein,prep_min,image_url,img_query,ingredients,steps,prep,tip,portion,effort,youtube&id=in.("+slots.map(s=>s.dish_id).join(",")+")");
  const byId={};ds.forEach(d=>byId[d.id]=d);
  const all=[],idx={},prep=[];
- const dishes=slots.map((s,j)=>{const d=byId[s.dish_id],m=mult(s.slot_key),n=an(j+1),md=makeDay(s.slot_key);
+ const dishes=slots.map((s,j)=>{const d=byId[s.dish_id],m=mult(s.slot_key)*(+d.qty_factor||1),n=an(j+1),md=makeDay(s.slot_key);
   (d.ingredients||[]).forEach(i=>{const key=i.n+"|"+(i.a!=null&&i.a!==""?i.u||"":"~");
    if(!(key in idx)){idx[key]=all.length;all.push({n:i.n,a:null,u:i.u,t:i.t,f:[]})}
    const g=all[idx[key]];if(i.a!=null&&i.a!=="")g.a=(g.a||0)+i.a*m;else if(i.t&&!g.t)g.t=i.t;if(!g.f.includes(n))g.f.push(n)});
   (d.prep||[]).forEach(p=>{const day=md+(p.d||0);prep.push({t:p.t,day,ord:p.d||0,
    when:(p.d||0)<0?(day<0?"السبت":DAYS[day])+" مسا (قبل بيوم)":(s.slot_key.endsWith("_bf")?DAYS[md]+" الصبح، قبل التحضير":DAYS[md]+"، قبل الطبخ"),rem:(p.d||0)<0,f:n})});
-  const por=[d.portion,m>1?"الكميات محسوبة ليومين":""].filter(Boolean).join(" · ");
-  return {n,slot:s.title+(s.slot_key.endsWith("_bf")?" · بيتحضّر "+DAYS[md]+" الصبح":""),name:d.name,dish:d.name,cuisine:d.cuisine,
+  const por=[d.portion,mult(s.slot_key)>1?"الكميات محسوبة ليومين":""].filter(Boolean).join(" · ");
+  return {id:d.id,n,slot:s.title+(s.slot_key.endsWith("_bf")?" · بيتحضّر "+DAYS[md]+" الصبح":""),name:d.name,dish:d.name,cuisine:d.cuisine,
    time:d.prep_min?an(d.prep_min)+" د":"—",effort:d.effort||"—",q:d.img_query||d.name,img:d.image_url||"",
    ing:(d.ingredients||[]).map(i=>[i.n,amt(i,m)]),steps:(d.steps&&d.steps.length)?d.steps:["الوصفة لسا عم تنكتب، بتطلع هون أول ما تجهز."],
    tip:d.tip,portion:por,yt:(d.youtube||[]).map(y=>[y[0],"https://www.youtube.com/results?search_query="+encodeURIComponent(y[1]||y[0])])}});

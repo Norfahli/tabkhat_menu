@@ -1,0 +1,16 @@
+-- طبخات الأسبوع: الأجزاء اللي بتشتغل لحالها جوّا Supabase (مجاني)
+--
+-- كل يوم ٦:٠٥ الصبح دبي  (cron: tabkhat-week)       ensure_next_week(): بيفتح أسبوع الأحد الجاي إذا مش موجود، بنفس خانات آخر أسبوع
+-- كل يوم ٦:٠٥ المسا دبي  (cron: tabkhat-reminders)  daily_reminders(): تذكيرات «قبل بيوم» من وصفات الأكلات المرحّلة،
+--                                                    ويوم الخميس رابط قائمة التسوق، عن طريق البوت لغروب تيليغرام
+--
+-- دوال الصفحات (anon):
+--   shopping_list(week)            قائمة التسوق من الخانات المرحّلة × عدد الأيام × qty_factor، مصنّفة بـ shop_rules
+--   set_check(week, key, bool)     علامة التشيك ليست (مشتركة بين الموبايلات)
+--   set_low(item, bool)            «خلص» من المونة → بينضاف للقائمة، وبيرجع لما ينشرى
+--   qty_feedback(dish, -1|0|1)     قليل / مظبوط / كتير → الكمية بتتعدّل ±١٥٪ (بين ٠٫٥ و٢)
+--   unapprove_block(week, block)   فك الترحيل للتعديل
+--   save_settings(pin, json) / public_settings() / test_bot(pin)   صفحة الإعدادات (الرمز السري محفوظ مشفّر)
+--
+-- جداول: shop_rules (تصنيف المكونات حسب أول كلمة)، shopping_checks، settings (مخفي عن الصفحات)، pantry.low، dishes.qty_factor
+-- لتعديل التصنيف: update shop_rules set pattern = '...' where prio = N;
