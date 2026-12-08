@@ -180,3 +180,6 @@ alter table dishes add column if not exists effort text not null default '';
 alter table dishes add column if not exists youtube jsonb not null default '[]'::jsonb;     -- [[عنوان, كلمات بحث]]
 alter table dishes add column if not exists recipe_on date;
 -- import_recipes(text): بتقرا الصيغة المختصرة (شوف tools/recipes/01_plan.txt) وبتعبّي الأعمدة. مسكّرة عن الصفحات.
+-- ما في أكلة بتدخل التفضيلات أو المنيو بدون وصفتها كاملة (إلا المرفوضة)
+alter table dishes drop constraint if exists dish_has_recipe;
+alter table dishes add constraint dish_has_recipe check (status = 'مرفوضة' or (jsonb_array_length(ingredients) > 0 and jsonb_array_length(steps) > 0));
