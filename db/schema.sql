@@ -65,15 +65,14 @@ create table if not exists ratings (
 );
 create index if not exists ratings_dish_idx on ratings (dish_id);
 
--- ───────────── المخزون ─────────────
+-- ───────────── المونة (بدون جرد: كل شي معتبر موجود لحتى ينكبس «خلص») ─────────────
 create table if not exists pantry (
   id        bigint generated always as identity primary key,
   item      text not null unique,
   category  text not null default '',
   unit      text not null default '',
-  qty       numeric,
-  min_qty   numeric,
-  used      boolean not null default true,
+  core      boolean not null default false,  -- مونة أساسية: بتظهر دايماً بقسم المونة
+  sort      int not null default 0,
   updated_at timestamptz not null default now()
 );
 

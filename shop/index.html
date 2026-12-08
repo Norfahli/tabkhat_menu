@@ -90,7 +90,7 @@ function render(){
   for(const c of cats){const ci=its.filter(i=>i.cat===c).sort((a,b)=>a.checked-b.checked);if(!ci.length)continue;
    h+=`<h3>${esc(c)}</h3><div class="list">${ci.map(i=>`<label class="it${i.checked?" done":""}"><input type="checkbox" data-k="${esc(i.key)}" ${i.checked?"checked":""}><span class="tx"><span class="q">${esc(i.q)}</span><b>${esc(i.item)}</b>${i.low?'<span class="tag">خلص من البيت</span>':""}<span class="for">${esc(i.dishes.join(" · "))}</span></span></label>`).join("")}</div>`}
   h+=`</section>`}
- if(stap.length)h+=`<section class="store"><h2>🧂 المونة<small>${an(stap.length)} صنف</small></h2><p>بتلزم بهالأسبوع وغالباً موجودة بالبيت. إذا شي خلص اكبس «خلص» وبينضاف للقائمة فوق.</p><div class="list">${stap.map(i=>`<div class="stp"><span class="tx"><b>${esc(i.item)}</b> <span class="for">${esc(i.q)}</span></span><button type="button" data-low="${esc(i.item)}">خلص</button></div>`).join("")}</div></section>`;
+ if(stap.length)h+=`<section class="store"><h2>🧂 المونة<small>${an(stap.length)} صنف</small></h2><p>معتبرة موجودة بالبيت دايماً، ما في جرد. شيكي عليها بسرعة، وإذا شي خلص اكبسي «خلص» وبيطلع للقائمة فوق.</p><div class="list">${stap.map(i=>`<div class="stp"><span class="tx"><b>${esc(i.item)}</b> <span class="for">${i.dishes.length?esc(i.q):"مونة أساسية"}</span></span><button type="button" data-low="${esc(i.item)}">خلص</button></div>`).join("")}</div></section>`;
  main.innerHTML=h;
 }
 async function load(){
