@@ -27,9 +27,9 @@
     const wk = weeks[0];
     if (!wk) throw new Error("no week");
     const slots = await get("plan_slots?select=slot_key,block,position,title,subtitle,list_key,lunch_slot,dish_id,approved&week_id=eq." + encodeURIComponent(wk.id) + "&order=position");
-    let reps = {};
-    try { const w = await (await fetch(base + "r/weeks.json?v=" + Date.now())).json();
-      (w.weeks.find(x => x.id === wk.id) || { blocks: [] }).blocks.forEach((b, i) => { if (b.r) reps["b" + (i + 1)] = "r/report.html?r=" + b.r; }); } catch (e) {}
+    // كل يومين إلهن تقرير بيتركّب من الداتابيز
+    const reps = {};
+    slots.forEach(s => { reps[s.block] = "r/report.html?w=" + encodeURIComponent(wk.id) + "&b=" + s.block; });
     const R = {}; rulesRows.forEach(r => R[r.key] = r.value);
     const today = new Date().toISOString().slice(0, 10);
     const NO_LEV = !!R["المنع لحد"] && today <= R["المنع لحد"];
@@ -84,5 +84,19 @@
     const rows = await get("dishes?select=id,name&name=in.(" + encodeURIComponent(q) + ")");
     const m = {}; rows.forEach(r => m[r.name] = r.id); return m;
   }
-  window.DB = { on, get, rpc, menu, pool, ids };
+    // قائمة التقارير: كل أسبوع وكل يومين، وجاهز إذا انعتمد شي منهن
+  async function reports() {
+    const weeks = await get("weeks?select=id,title,starts_on&order=starts_on.desc&limit=8");
+    if (!weeks.length) return [];
+    const slots = await get("plan_slots?select=week_id,block,approved,dish_id,lunch_slot,slot_key,position&week_id=in.(" + weeks.map(w => '"' + w.id + '"').join(",") + ")&order=position");
+    const ds = {}; const ids = [...new Set(slots.filter(s => s.dish_id).map(s => s.dish_id))];
+    if (ids.length) (await get("dishes?select=id,name,meal&id=in.(" + ids.join(",") + ")")).forEach(d => ds[d.id] = d);
+    const COOK = { b1: "بينطبخ الأحد", b2: "بينطبخ الاثنين مسا", b3: "بينطبخ الأربعاء مسا" }, N = { b1: "١", b2: "٢", b3: "٣" };
+    return weeks.map(w => ({ id: w.id, title: w.title, blocks: ["b1", "b2", "b3"].filter(b => slots.some(s => s.week_id === w.id && s.block === b)).map(b => {
+      const ss = slots.filter(s => s.week_id === w.id && s.block === b), ok = ss.some(s => s.approved);
+      const main = ss.filter(s => s.approved && ds[s.dish_id] && /_(lun|din)$/.test(s.slot_key) && ds[s.dish_id].meal !== "عشا").map(s => ds[s.dish_id].name);
+      return { n: N[b], t: BLOCK_T[b], cook: COOK[b], dish: main.join(" · "), r: ok ? w.id + "-" + b : null, w: w.id, b };
+    }) }));
+  }
+  window.DB = { on, get, rpc, menu, pool, ids, reports };
 })();

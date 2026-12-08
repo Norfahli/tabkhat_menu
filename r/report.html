@@ -88,10 +88,12 @@ label.it.rem{background:var(--warms);border-radius:10px;border-top-color:transpa
 </head>
 <body>
 <div class="wrap" id="app"><div class="err">عم حمّل التقرير…</div></div>
-<script src="../config.js?v=2"></script><script src="../db.js?v=2"></script>
+<script src="../config.js?v=3"></script><script src="../db.js?v=3"></script>
 <script src="../img.js?v=3"></script>
 <script>
-const id=new URLSearchParams(location.search).get("r")||"w20261213-b1";
+const QS=new URLSearchParams(location.search);
+const id=QS.get("w")&&QS.get("b")?QS.get("w")+"-"+QS.get("b"):(QS.get("r")||"w20261213-b1");
+const [WK,BK]=id.split("-");
 const KEY="rep-"+id;let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -158,7 +160,44 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("sec")){S["open_"+d.id]=d.open;save()}},true);
 let armed=0;function confirmReset(){const b=document.getElementById("reset");if(!armed){armed=1;b.textContent="اضغطي كمان مرة للتأكيد";setTimeout(()=>{armed=0;b.textContent="ابدأ من جديد (مسح كل العلامات)"},3000);return false}S={};save();armed=0;return true}
-fetch(id+".json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;document.title=j.title;render()}).catch(()=>{document.getElementById("app").innerHTML='<div class="err">ما قدرت حمّل التقرير، حدّثي الصفحة</div>'});
+// التقرير بيتركّب من الداتابيز: الأكلات المختارة لليومين + وصفة كل أكلة
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const COOK={b1:0,b2:1,b3:3},COOKT={b1:"بينطبخ الأحد",b2:"بينطبخ الاثنين مسا",b3:"بينطبخ الأربعاء مسا"};
+const BT={b1:"الأحد والاثنين",b2:"الثلاثاء والأربعاء",b3:"الخميس والجمعة"},BN={b1:"١",b2:"٢",b3:"٣"};
+const DPRE={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5};
+const mult=k=>/^(tw|tf|sm)_/.test(k)?2:1;
+const makeDay=k=>{const p=k.split("_");return p[1]==="bf"&&p[0] in DPRE?DPRE[p[0]]:COOK[BK]};
+function num(x){x=Math.round(x*100)/100;if(x===0.5)return "نص";if(x===0.25)return "ربع";if(x===0.75)return "تلات تربع";
+ const r=x>=10?Math.round(x):Math.round(x*10)/10;return an(r).replace(".","٫")}
+const q=(a,u)=>u==="غ"&&a>=1000?num(a/1000)+" كغ":num(a)+(u?" "+u:"");
+const amt=(i,m)=>i.a!=null&&i.a!==""?q(i.a*m,i.u):(i.t||"حسب الطعم");
+async function fromDB(){
+ const [wk]=await DB.get("weeks?select=id,title,starts_on&id=eq."+encodeURIComponent(WK));
+ const slots=await DB.get("plan_slots?select=slot_key,title,dish_id,approved&week_id=eq."+encodeURIComponent(WK)+"&block=eq."+encodeURIComponent(BK)+"&dish_id=not.is.null&order=position");
+ if(!wk||!slots.length)throw 0;
+ const ds=await DB.get("dishes?select=id,name,cuisine,protein,prep_min,image_url,img_query,ingredients,steps,prep,tip,portion,effort,youtube&id=in.("+slots.map(s=>s.dish_id).join(",")+")");
+ const byId={};ds.forEach(d=>byId[d.id]=d);
+ const all=[],idx={},prep=[];
+ const dishes=slots.map((s,j)=>{const d=byId[s.dish_id],m=mult(s.slot_key),n=an(j+1),md=makeDay(s.slot_key);
+  (d.ingredients||[]).forEach(i=>{const key=i.n+"|"+(i.a!=null&&i.a!==""?i.u||"":"~");
+   if(!(key in idx)){idx[key]=all.length;all.push({n:i.n,a:null,u:i.u,t:i.t,f:[]})}
+   const g=all[idx[key]];if(i.a!=null&&i.a!=="")g.a=(g.a||0)+i.a*m;else if(i.t&&!g.t)g.t=i.t;if(!g.f.includes(n))g.f.push(n)});
+  (d.prep||[]).forEach(p=>{const day=md+(p.d||0);prep.push({t:p.t,day,ord:p.d||0,
+   when:(p.d||0)<0?(day<0?"السبت":DAYS[day])+" مسا (قبل بيوم)":(s.slot_key.endsWith("_bf")?DAYS[md]+" الصبح، قبل التحضير":DAYS[md]+"، قبل الطبخ"),rem:(p.d||0)<0,f:n})});
+  const por=[d.portion,m>1?"الكميات محسوبة ليومين":""].filter(Boolean).join(" · ");
+  return {n,slot:s.title+(s.slot_key.endsWith("_bf")?" · بيتحضّر "+DAYS[md]+" الصبح":""),name:d.name,dish:d.name,cuisine:d.cuisine,
+   time:d.prep_min?an(d.prep_min)+" د":"—",effort:d.effort||"—",q:d.img_query||d.name,img:d.image_url||"",
+   ing:(d.ingredients||[]).map(i=>[i.n,amt(i,m)]),steps:(d.steps&&d.steps.length)?d.steps:["الوصفة لسا عم تنكتب، بتطلع هون أول ما تجهز."],
+   tip:d.tip,portion:por,yt:(d.youtube||[]).map(y=>[y[0],"https://www.youtube.com/results?search_query="+encodeURIComponent(y[1]||y[0])])}});
+ prep.sort((a,b)=>a.day-b.day||a.ord-b.ord);
+ const uniq=a=>[...new Set(a.filter(Boolean))];
+ return {title:"الخطة "+BN[BK]+" — "+BT[BK],week:wk.title,
+  badges:[uniq(ds.map(d=>d.protein)).join(" + "),uniq(ds.map(d=>d.cuisine)).join(" + "),"🔥 "+COOKT[BK]],
+  dishes,all:all.map(g=>[g.n,g.a!=null?q(g.a,g.u):g.t||"حسب الطعم",g.f.join(" ، ")]),
+  prep:prep.map(p=>[p.t,p.when,p.f,p.rem])};
+}
+(DB.on?fromDB():fetch(id+".json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}))
+ .then(j=>{D=j;document.title=j.title;render()}).catch(()=>{document.getElementById("app").innerHTML='<div class="err">ما قدرت حمّل التقرير، حدّثي الصفحة</div>'});
 </script>
 </body>
 </html>

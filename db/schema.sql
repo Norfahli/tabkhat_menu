@@ -169,3 +169,14 @@ grant execute on function set_dish_status(text[], text[]) to anon;
 grant execute on function choose_slot(text, text, bigint) to anon;
 grant execute on function approve_block(text, text) to anon;
 grant execute on function add_ratings(text, bigint[], int[]) to anon;
+
+-- ───────────── الوصفات (مرة وحدة لكل أكلة، والتقرير بيقرا منها) ─────────────
+alter table dishes add column if not exists ingredients jsonb not null default '[]'::jsonb; -- [{n,a,u,t}] لـ ٣ أشخاص، وجبة وحدة
+alter table dishes add column if not exists steps jsonb not null default '[]'::jsonb;       -- خطوات بدون كميات
+alter table dishes add column if not exists prep jsonb not null default '[]'::jsonb;        -- [{t, d}] d=-1 قبل بيوم، 0 يوم التحضير
+alter table dishes add column if not exists tip text not null default '';
+alter table dishes add column if not exists portion text not null default '';
+alter table dishes add column if not exists effort text not null default '';
+alter table dishes add column if not exists youtube jsonb not null default '[]'::jsonb;     -- [[عنوان, كلمات بحث]]
+alter table dishes add column if not exists recipe_on date;
+-- import_recipes(text): بتقرا الصيغة المختصرة (شوف tools/recipes/01_plan.txt) وبتعبّي الأعمدة. مسكّرة عن الصفحات.
