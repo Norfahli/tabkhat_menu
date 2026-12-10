@@ -48,6 +48,19 @@ label.it.done .q{color:var(--mut)}
 .stp button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:3px 12px;font:inherit;font-size:12.5px;cursor:pointer}
 .stp button.on{background:var(--warm);border-color:var(--warm);color:#fff}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}
+.add{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;margin:8px 0 4px}
+.add h2{margin:0 4px 8px;font-size:15.5px}
+.add form{display:flex;gap:6px}
+.add input{min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 11px;font:inherit;font-size:15px}
+.add input[name=it]{flex:1 1 auto}.add input[name=q]{flex:0 0 92px}
+.add button{flex:0 0 auto;border:0;background:var(--oli);color:#fbf6ee;border-radius:12px;padding:0 15px;font:inherit;font-weight:700;cursor:pointer}
+.add button:disabled{opacity:.5}
+.add p{margin:7px 4px 0;font-size:12px;color:var(--mut)}
+.xrow{display:flex;align-items:center;border-top:1px solid var(--line)}
+h3+.list .xrow:first-child{border-top:0}
+.xrow label.it{flex:1;border-top:0}
+.xrow .del{flex:0 0 34px;height:34px;border:0;background:none;color:var(--mut);font-size:17px;cursor:pointer;border-radius:10px}
+.tag.me{background:var(--line);color:var(--mut)}
 :root{--bg:#fbf6ee;--card:#fff;--ink:#2b1d14;--mut:#7a6658;--line:#eadfd2;--oli:#5f6b2e;--ok:#3f8f55;--warm:#b5651d;--warms:#fff4e3}
 @media (prefers-color-scheme:dark){:root{--bg:#1a1611;--card:#262019;--ink:#f1e6d8;--mut:#b8a493;--line:#3a2f26;--oli:#4a5424;--ok:#5fae73;--warm:#e0a15a;--warms:#33271a}}
 </style>
@@ -68,31 +81,37 @@ function fmt(a,u){if(u==="غ"&&a>=1000)return an(Math.round(a/50)*50/1000)+" ك�
  if(COUNT.has(u))return an(Math.ceil(a-1e-9))+" "+u;return an(Math.round(a*10)/10)+(u?" "+u:"")}
 // بيجمع نفس الصنف إذا إجى بوحدات مختلفة (معالق وكاسات)
 function merge(rows){const by={};
- rows.forEach(r=>{(by[r.item]=by[r.item]||[]).push(r)});
+ rows.forEach(r=>{const g=r.item_key.startsWith("x:")?r.item_key:r.item;(by[g]=by[g]||[]).push(r)});
  return Object.values(by).map(rs=>{const f=rs[0],u={};let note=[];
   rs.forEach(r=>{if(r.amount==null){if(r.note)note.push(r.note);return}let a=+r.amount,un=r.unit;
    if(un==="م.ص"){a/=3;un="م.ك"}u[un]=(u[un]||0)+a});
   if(u["م.ك"]&&u["كاسة"]){u["كاسة"]+=u["م.ك"]/16;delete u["م.ك"]}
   if(u["م.ك"]>=16){u["كاسة"]=(u["كاسة"]||0)+u["م.ك"]/16;delete u["م.ك"]}
   const q=Object.entries(u).map(([un,a])=>fmt(a,un)).join(" + ")||[...new Set(note.join("، ").split("، "))].join("، ")||"حسب الحاجة";
+  if(f.item_key.startsWith("x:"))return {key:f.item_key,keys:[f.item_key],item:f.item,q:f.note||"",store:f.store,cat:f.category,staple:false,low:false,dishes:[],checked:!!f.checked,x:true};
   return {key:rs.length>1?f.item+"|*":f.item_key,keys:rs.map(r=>r.item_key),item:f.item,q,store:f.store,cat:f.category,staple:f.staple,low:f.low,
    dishes:[...new Set(rs.flatMap(r=>r.dishes||[]))],checked:rs.every(r=>r.checked)}})}
+const ADD=`<section class="add"><h2>➕ ضيف غرض مش من المنيو</h2><form id="addf" autocomplete="off"><input name="it" placeholder="شو بدك تشتري؟ (مثلاً مناديل)" maxlength="120" required><input name="q" placeholder="الكمية" maxlength="60"><button>ضيف</button></form><p>بيتصنّف لحاله بالمحل والقسم الصح، وبيضل لهالأسبوع بس.</p></section>`;
+function row(i){const lab=`<label class="it${i.checked?" done":""}"><input type="checkbox" data-k="${esc(i.key)}" ${i.checked?"checked":""}><span class="tx"><span class="q">${esc(i.q)}</span><b>${esc(i.item)}</b>${i.low?'<span class="tag">خلص من البيت</span>':""}${i.x?'<span class="tag me">إضافة</span>':""}<span class="for">${esc(i.dishes.join(" · "))}</span></span></label>`;
+ return i.x?`<div class="xrow">${lab}<button type="button" class="del" data-del="${esc(i.key.slice(2))}" aria-label="احذف ${esc(i.item)}">✕</button></div>`:lab}
 function render(){
- const items=merge(ROWS),main=document.getElementById("main");
+ const items=merge(ROWS),main=document.getElementById("main"),keep=document.querySelector("#addf [name=it]");
+ const draft=keep?[keep.value,document.querySelector("#addf [name=q]").value,document.activeElement===keep]:null;
  const buy=items.filter(i=>!i.staple),stap=items.filter(i=>i.staple);
- if(!items.length){main.innerHTML=`<div class="empty">ما في أكلات مرحّلة لهالأسبوع لسا.<br><a href="../menu/">روح عالمنيو واختار ‹</a></div>`;return}
+ if(!items.length){main.innerHTML=ADD+`<div class="empty">ما في أكلات مرحّلة لهالأسبوع لسا.<br><a href="../menu/">روح عالمنيو واختار ‹</a></div>`;fillDraft(draft);return}
  const done=buy.filter(i=>i.checked).length;
- let h=`<div class="bar"><div class="t"><span>اشتريت ${an(done)} من ${an(buy.length)}</span><span>${an(buy.length?Math.round(done*100/buy.length):0)}٪</span></div><div class="tr"><i style="width:${buy.length?done*100/buy.length:0}%"></i></div></div>`;
+ let h=`<div class="bar"><div class="t"><span>اشتريت ${an(done)} من ${an(buy.length)}</span><span>${an(buy.length?Math.round(done*100/buy.length):0)}٪</span></div><div class="tr"><i style="width:${buy.length?done*100/buy.length:0}%"></i></div></div>`+ADD;
  if(UNAPPR)h+=`<div class="warn">لسا في ${an(UNAPPR)} خانة مش مرحّلة بالمنيو، أغراضها بتنضاف هون أول ما تترحّل. <a href="../menu/">المنيو ‹</a></div>`;
  for(const [st,t,sub] of STORES){const its=buy.filter(i=>i.store===st);if(!its.length)continue;
   h+=`<section class="store"><h2>${t}<small>${an(its.filter(i=>i.checked).length)} / ${an(its.length)}</small></h2><p>${sub}</p>`;
   const cats=[...new Set([...ORDER[st],...its.map(i=>i.cat)])];
   for(const c of cats){const ci=its.filter(i=>i.cat===c).sort((a,b)=>a.checked-b.checked);if(!ci.length)continue;
-   h+=`<h3>${esc(c)}</h3><div class="list">${ci.map(i=>`<label class="it${i.checked?" done":""}"><input type="checkbox" data-k="${esc(i.key)}" ${i.checked?"checked":""}><span class="tx"><span class="q">${esc(i.q)}</span><b>${esc(i.item)}</b>${i.low?'<span class="tag">خلص من البيت</span>':""}<span class="for">${esc(i.dishes.join(" · "))}</span></span></label>`).join("")}</div>`}
+   h+=`<h3>${esc(c)}</h3><div class="list">${ci.map(row).join("")}</div>`}
   h+=`</section>`}
  if(stap.length)h+=`<section class="store"><h2>🧂 المونة<small>${an(stap.length)} صنف</small></h2><p>معتبرة موجودة بالبيت دايماً، ما في جرد. شيكي عليها بسرعة، وإذا شي خلص اكبسي «خلص» وبيطلع للقائمة فوق.</p><div class="list">${stap.map(i=>`<div class="stp"><span class="tx"><b>${esc(i.item)}</b> <span class="for">${i.dishes.length?esc(i.q):"مونة أساسية"}</span></span><button type="button" data-low="${esc(i.item)}">خلص</button></div>`).join("")}</div></section>`;
- main.innerHTML=h;
+ main.innerHTML=h;fillDraft(draft);
 }
+function fillDraft(d){if(!d)return;const f=document.getElementById("addf");if(!f)return;f.it.value=d[0];f.q.value=d[1];if(d[2])f.it.focus()}
 async function load(){
  try{const [rows,sl]=await Promise.all([DB.rpc("shopping_list",{p_week:W}),DB.get("plan_slots?select=approved&week_id=eq."+encodeURIComponent(W))]);
   ROWS=rows||[];UNAPPR=sl.filter(s=>!s.approved).length;render()}
@@ -105,6 +124,12 @@ document.addEventListener("change",async e=>{const k=e.target.dataset.k;if(!k)re
 document.addEventListener("click",async e=>{
  const w=e.target.closest("[data-w]");if(w){W=w.dataset.w;history.replaceState(null,"","?w="+W);weeks();load();return}
  const l=e.target.closest("[data-low]");if(l){l.disabled=true;try{await DB.rpc("set_low",{p_item:l.dataset.low,p_low:true});load()}catch(err){l.disabled=false;alert("ما زبط، جرّب كمان مرة")}}});
+document.addEventListener("submit",async e=>{if(e.target.id!=="addf")return;e.preventDefault();const f=e.target,b=f.querySelector("button");
+ const it=f.it.value.trim(),q=f.q.value.trim();if(!it||!W)return;b.disabled=true;
+ try{await DB.rpc("add_extra",{p_week:W,p_item:it,p_qty:q});f.it.value="";f.q.value="";await load();const n=document.querySelector("#addf [name=it]");if(n)n.focus()}
+ catch(err){b.disabled=false;alert("ما انضاف، جرّب كمان مرة")}});
+document.addEventListener("click",async e=>{const d=e.target.closest("[data-del]");if(!d)return;d.disabled=true;
+ try{await DB.rpc("del_extra",{p_id:+d.dataset.del});ROWS=ROWS.filter(r=>r.item_key!=="x:"+d.dataset.del);render()}catch(err){d.disabled=false;alert("ما انحذف، جرّب كمان مرة")}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&W)load()});
 (async()=>{
  if(!DB.on){document.getElementById("main").innerHTML='<div class="empty">القائمة بتشتغل مع الداتابيز بس</div>';return}
