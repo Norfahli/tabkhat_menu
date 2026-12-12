@@ -7,7 +7,7 @@
 | الرئيسية | `/` | — | — |
 | التفضيلات | `prefs/` | `dishes` (الحالة «جديد») | `set_dish_status` |
 | المنيو | `menu/` | `weeks` + `plan_slots` + `dishes` + `rules` | `choose_slot` ثم `approve_block` (زر «ترحيل»، و«فك الترحيل» للتعديل: `unapprove_block`) |
-| قائمة التسوق | `shop/` | `shopping_list()` | `set_check`, `set_low`, `add_extra`, `del_extra` (أغراض يدوية مش من المنيو) |
+| قائمة التسوق | `shop/` | `shopping_list()` (مقسّمة حسب المحل + عروض `shop_offers`، شوف `db/stores.sql`) | `set_check`, `set_low`, `add_extra`, `del_extra` (أغراض يدوية مش من المنيو) |
 | الإعدادات | `settings/` | `public_settings()` | `save_settings`, `test_bot` |
 | تقارير الطبخ | `r/report.html?w=…&b=…` | `plan_slots` + وصفات `dishes` (بيتركّب لحاله لكل يومين) | `add_ratings` |
 
